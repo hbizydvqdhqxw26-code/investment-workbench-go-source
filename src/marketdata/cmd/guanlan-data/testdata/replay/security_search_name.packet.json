@@ -1,0 +1,18 @@
+{
+  "as_of": null,
+  "data": null,
+  "errors": {
+    "证券名单": "本次在线名单不含证券名称，按名称检索不可用；可改用代码检索"
+  },
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "证券目录为本次读取时可见内容，as_of 无统一源日期。东方财富补源仅在明确开启且本地基金候选为空时只读查询。没有本机证券目录时只查在线 A 股名单与内置指数目录（不含港美股、基金与拼音检索）。",
+  "params": {
+    "limit": 20,
+    "online_etf": false,
+    "query": "茅台"
+  },
+  "projection": "security_search",
+  "provider": "在线证券名单",
+  "status": "unavailable"
+}

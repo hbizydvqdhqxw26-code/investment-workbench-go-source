@@ -1,0 +1,161 @@
+{
+  "as_of": "2026-12-04",
+  "data": {
+    "current_state": {
+      "counts": {
+        "break_rate": 42.1875,
+        "dt": 57,
+        "lian_ban": 10,
+        "max_board": 3,
+        "seal_rate": 57.8125,
+        "y_avg_change": null,
+        "y_rate": null,
+        "y_red_rate": null,
+        "yzt": null,
+        "zb": 27,
+        "zt": 37
+      },
+      "date": "2026-12-04",
+      "dt": null,
+      "ladder": [
+        {
+          "boards": 1,
+          "count": 27
+        },
+        {
+          "boards": 2,
+          "count": 7
+        },
+        {
+          "boards": 3,
+          "count": 3
+        }
+      ],
+      "promotion": null,
+      "selection": {
+        "code": null,
+        "member_details": {
+          "dt": {
+            "returned_rows": null,
+            "status": "not_requested"
+          },
+          "yzt": {
+            "returned_rows": null,
+            "status": "not_requested"
+          },
+          "zb": {
+            "returned_rows": null,
+            "status": "not_requested"
+          },
+          "zt": {
+            "returned_rows": null,
+            "status": "not_requested"
+          }
+        },
+        "pool": null,
+        "stats_scope": "whole_archive",
+        "view": "summary"
+      },
+      "yzt": null,
+      "zb": null,
+      "zt": null
+    },
+    "evidence": {
+      "DT": {
+        "as_of": "2026-12-04",
+        "fetched_at": "\u003cvaries\u003e",
+        "provider": "ths-datacenter",
+        "rows": 57,
+        "status": "ok"
+      },
+      "THS": {
+        "as_of": "2026-12-04",
+        "fetched_at": "\u003cvaries\u003e",
+        "status": "ok"
+      },
+      "YZT": {
+        "as_of": "2026-12-04",
+        "fetched_at": "\u003cvaries\u003e",
+        "provider": "ths-datacenter",
+        "rows": null,
+        "status": "unavailable"
+      },
+      "ZB": {
+        "as_of": "2026-12-04",
+        "fetched_at": "\u003cvaries\u003e",
+        "provider": "ths-datacenter",
+        "rows": 27,
+        "status": "ok"
+      },
+      "ZT": {
+        "as_of": "2026-12-04",
+        "fetched_at": "\u003cvaries\u003e",
+        "provider": "ths-datacenter",
+        "rows": 37,
+        "status": "ok"
+      },
+      "scope": "沪深非 ST，不含北交所"
+    },
+    "gaps": [
+      "YZT 池归档不可用"
+    ],
+    "process": null
+  },
+  "errors": {
+    "YZT": "下载通达信 20261204 盘后包：replay: 通达信盘后日线包不进回放磁带"
+  },
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "已定稿交易日读定稿库，其余按来源能力在线取；采集时点见 fetched_at。四池口径默认覆盖沪深非 ST（北交所 30cm 涨停以 stock_screener 或 board_members 为准）。",
+  "params": {
+    "date": "2026-12-04",
+    "view": "summary"
+  },
+  "projection": "pool_snapshot",
+  "provider": "ths-datacenter",
+  "status": "partial",
+  "units": {
+    "amount": "元",
+    "amount_yi": "亿元",
+    "amplitude": "百分数（3.5 表示 3.5%）",
+    "amt_ratio_1d": "倍",
+    "avg_change": "百分数（3.5 表示 3.5%）",
+    "board_count": "次",
+    "boards": "次",
+    "break_rate": "百分数（3.5 表示 3.5%）",
+    "change_pct": "百分数（3.5 表示 3.5%）",
+    "count": "家",
+    "cys13_pct": "百分数（3.5 表示 3.5%）",
+    "days": "天",
+    "dt": "家",
+    "float_mv": "元",
+    "ladder[].boards": "连续涨停板数（板）",
+    "lian_ban": "家",
+    "limit_price": "元",
+    "max_board": "次",
+    "prev_board": "次",
+    "price": "元",
+    "promoted": "家",
+    "rate": "百分数（3.5 表示 3.5%）",
+    "red_rate": "百分数（3.5 表示 3.5%）",
+    "returned_rows": "家",
+    "rows": "家",
+    "seal_amount_ratio": "倍",
+    "seal_breaks": "次",
+    "seal_fund": "元",
+    "seal_fund_wan": "万元",
+    "seal_mv_ratio_pct": "百分数（3.5 表示 3.5%）",
+    "seal_rate": "百分数（3.5 表示 3.5%）",
+    "suc_rate": "百分数（3.5 表示 3.5%）",
+    "total": "家",
+    "turnover": "百分数（3.5 表示 3.5%）",
+    "vol_ratio_20d": "倍",
+    "y_avg_change": "百分数（3.5 表示 3.5%）",
+    "y_rate": "百分数（3.5 表示 3.5%）",
+    "y_red_rate": "百分数（3.5 表示 3.5%）",
+    "yzt": "家",
+    "zb": "家",
+    "zt": "家",
+    "zt[].boards": "区间内累计涨停次数（板）"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "streaming",
+  "source": "按 ACP v1 官方 schema 手写（SessionUpdate.oneOf：agent_message_chunk / agent_thought_chunk / tool_call / tool_call_update / plan，外加一个未知 update 负例）；不是真实适配器录制",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "agentInfo": { "name": "acp-probe-fake-agent", "version": "0.1.0" },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-stream" } },
+    {
+      "on": "session/prompt",
+      "emit": [
+        { "update": { "sessionUpdate": "agent_message_chunk", "content": { "type": "text", "text": "第一段" } } },
+        { "update": { "sessionUpdate": "agent_message_chunk", "content": { "type": "text", "text": "第二段" } } },
+        { "update": { "sessionUpdate": "agent_thought_chunk", "content": { "type": "text", "text": "先看再写" } } },
+        { "update": { "sessionUpdate": "tool_call", "toolCallId": "call-1", "title": "写入 a.txt", "kind": "edit", "status": "pending" } },
+        { "update": { "sessionUpdate": "tool_call_update", "toolCallId": "call-1", "status": "completed" } },
+        { "update": { "sessionUpdate": "plan", "entries": [
+          { "content": "读文件", "priority": "high", "status": "completed" },
+          { "content": "写文件", "priority": "medium", "status": "pending" }
+        ] } },
+        { "update": { "sessionUpdate": "future_extension_update", "x": 1 } }
+      ],
+      "reply": { "stopReason": "end_turn" }
+    }
+  ]
+}

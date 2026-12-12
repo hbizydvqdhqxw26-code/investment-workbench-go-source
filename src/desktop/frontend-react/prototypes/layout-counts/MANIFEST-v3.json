@@ -1,0 +1,224 @@
+{
+  "batch": "R-WB-040-v3",
+  "generatedAt": "2026-11-07T19:31:07.065Z",
+  "codeCommit": "ef611d033b66507274758a5ac3ec93cff6e4cc0c",
+  "commitDate": "2026-11-08T03:28:47+08:00",
+  "codeTree": "0e9aa0e26fa8c0fffdef5966dafdb115625aa716",
+  "prototypeTree": "1eda49d44463be2b81eb5abf88d87584dd5b6ea1",
+  "identityNote": "原型导入共享前端，冻结身份是 codeTree（整棵仓库树）。prototypeTree 是本目录在 codeCommit 下的树哈希；直接导入文件另列 blob。",
+  "history": {
+    "v2": {
+      "codeCommit": "a20dd4c046ee9df464f7dfdfd9c8c50bf6f3a7b3",
+      "manifestCommit": "4225512",
+      "manifest": "frontend-react/prototypes/layout-counts/MANIFEST.json",
+      "artifactJs": "index-Cslrv6lD.js",
+      "artifactJsSha256": "5d596bb699d1310ed14974dd65a253228e3b75879475931149b13b5ad6484ee9",
+      "evidence": {
+        "json": "frontend-react/tmp/layout-counts/evidence-v2.json",
+        "jsonSha256": "8509cc612c3a62a3b3e6c0545b52abdfbf1726401c0d1fd7dff49f4d768fa7da",
+        "log": "frontend-react/tmp/layout-counts/evidence-v2.log",
+        "logSha256": "73db406bf21871c3c495d664ec287292430f4081824e1b8ea4f634f845b8b8a7"
+      },
+      "status": "保留不改写；v3 只换 S2 5/7 目标与追加落位规则，v2 证据作为历史。"
+    }
+  },
+  "sharedInputs": {
+    "files": {
+      "package-lock.json": "2e44eeabb30477d38998cb06720ea48a58f39655",
+      "package.json": "abaa4e72df5cb8c33e1445d2dc55c5b494a70582",
+      "prototypes/layout-counts/vite.build.config.ts": "926f03b5d04b10d234480ca3bfacdb291d1d40d0",
+      "src/commands/canvas.ts": "363fd02b28cc618ba9cee9d50c7fc0f8d7b4fdfe",
+      "src/commands/index.ts": "6abf9f2dde32840248fc8d77e84deffc76fdcd17",
+      "src/core/appState.ts": "7fbf88a9f523c4f5314ef9c7a9448f8ccc87c9a2",
+      "src/core/panels.ts": "52e3c403513b0d846e9431f4fcdef7182ffc5706",
+      "src/panels/index.ts": "8e55719432b57e368f3c9e59f6a22794862a35ca",
+      "src/styles/base.css": "837ff1af56911807f75ee01f172f689177217c60",
+      "src/styles/theme.css": "648ef496572eb9242dbfd4a7576981373a29c509"
+    },
+    "prototypeFiles": {
+      "MANIFEST.json": "1aca52b715323cc16ad09bde852e209b8c7939ec",
+      "Prototype.tsx": "7eb984e9c8aa2311f54a7250ae444f972f21a6f1",
+      "README.md": "fbb26c697e4fb4d4b16c1d55928925e6f26b0f7a",
+      "evidence.mjs": "5f2dbf342980d9288f5e545712ed6f89eb3794e2",
+      "geometry.ts": "a971522e5519290b01f63a6717488e6bfd6b29a8",
+      "index.html": "c8861694e44ba003a5a8fd12af90f1daa98009bd",
+      "main.tsx": "2d795dab7b89d52087b4872620afac70b8204b85",
+      "proto.css": "a870a641bd28f7a7fb3ddc9126d8de4b693efc12",
+      "vite.build.config.ts": "926f03b5d04b10d234480ca3bfacdb291d1d40d0"
+    },
+    "excludedUncommitted": [
+      "M src/ai/ChatPane.tsx",
+      " M src/ai/Composer.tsx",
+      " M src/ai/chatClient.ts",
+      " M src/commands/ai.ts",
+      " M src/core/appState.ts",
+      " M src/core/backend.ts",
+      "?? src/ai/WorkspaceFolder.tsx"
+    ],
+    "excludedNote": "工作区有其他会话未提交的 src 改动（上列）；本产物从 git archive codeCommit 的干净树构建，不包含它们。tmp/ 为证据与产物目录，不入库也不参与构建。"
+  },
+  "build": {
+    "command": "npx vite build --config prototypes/layout-counts/vite.build.config.ts",
+    "cwd": ".",
+    "method": "git archive codeCommit | tar -x 到干净目录；node_modules 用 junction 接入；构建不读工作区 src",
+    "node": "v22.23.2",
+    "vite": "8.3.6",
+    "os": "Windows 11 Pro 10.0.26200",
+    "artifactDir": "frontend-react/tmp/layout-counts/frozen-dist-v3",
+    "entry": "index.html",
+    "files": [
+      {
+        "path": "index-CBAAu857.js",
+        "size": 1578885,
+        "sha256": "11f457a5fc1acefa6e1a445f7c8a912860210e3b5e4fabe8f9cd7e4319235efd"
+      },
+      {
+        "path": "index-zGXieBvz.css",
+        "size": 38453,
+        "sha256": "7dc62c7c655b56b0570749e259d9aa63e9ef18d37b9ea7b26f51469dd7b847a8"
+      },
+      {
+        "path": "index.html",
+        "size": 416,
+        "sha256": "e52a3f7bc590f1b51f052e81494495c97d0e2c5564b4e689bb0777d97b0cef59"
+      }
+    ],
+    "totalBytes": 1617754,
+    "contentHashNote": "index-CBAAu857.js / index-zGXieBvz.css 是 Vite 的内容哈希文件名；重建应得到同名同 SHA-256。"
+  },
+  "canvasMeasure": {
+    "measuredAt": "2026-11-08",
+    "source": "4700d5d 干净导出的独立预览，量 main[aria-label^=\"画布 · \"] 的 clientWidth/clientHeight；v3 未改共享布局，尺寸沿用同一实测。",
+    "fullFile": "frontend-react/tmp/layout-counts/canvas-measure.json",
+    "fullSha256": "a5bdf9071b341bf16a917ad18e87f06b5396d8eddce5b3ef759c5fad54218cd8",
+    "samples": [
+      {
+        "id": "1366-default",
+        "nav": "mini 56",
+        "library": "open 176",
+        "ai": "open 384",
+        "canvas": {
+          "w": 742,
+          "h": 720
+        }
+      },
+      {
+        "id": "1366-narrow",
+        "nav": "full 200",
+        "library": "open 176",
+        "ai": "open 384",
+        "canvas": {
+          "w": 598,
+          "h": 720
+        }
+      },
+      {
+        "id": "1366-ai-off",
+        "nav": "mini 56",
+        "library": "open 176",
+        "ai": "closed",
+        "canvas": {
+          "w": 1134,
+          "h": 720
+        }
+      },
+      {
+        "id": "1366-lib-off",
+        "nav": "mini 56",
+        "library": "closed 30",
+        "ai": "open 384",
+        "canvas": {
+          "w": 888,
+          "h": 720
+        }
+      },
+      {
+        "id": "1366-wide",
+        "nav": "mini 56",
+        "library": "closed 30",
+        "ai": "closed",
+        "canvas": {
+          "w": 1280,
+          "h": 720
+        }
+      },
+      {
+        "id": "1920-default",
+        "nav": "full 200",
+        "library": "open 176",
+        "ai": "open 384",
+        "canvas": {
+          "w": 1152,
+          "h": 1032
+        }
+      },
+      {
+        "id": "1920-ai-off",
+        "nav": "full 200",
+        "library": "open 176",
+        "ai": "closed",
+        "canvas": {
+          "w": 1544,
+          "h": 1032
+        }
+      },
+      {
+        "id": "1920-wide",
+        "nav": "mini 56",
+        "library": "closed 30",
+        "ai": "closed",
+        "canvas": {
+          "w": 1834,
+          "h": 1032
+        }
+      }
+    ],
+    "deprecated": {
+      "values": [
+        "926",
+        "1336"
+      ],
+      "note": "旧估算漏了组件库 176，已作废；926/1336 只作历史说明。"
+    }
+  },
+  "verification": {
+    "against": "静态产物",
+    "url": "http://127.0.0.1:5188/index.html",
+    "servedWith": "python -m http.server 5188 --directory frontend-react/tmp/layout-counts/frozen-dist-v3",
+    "loadedAsset": "./assets/index-CBAAu857.js",
+    "assertions": 506,
+    "fails": 0,
+    "canvases": [
+      "1366-default",
+      "1366-narrow",
+      "1366-wide",
+      "1920-default",
+      "1920-wide"
+    ],
+    "screenshots": 80,
+    "screenshotDir": "frontend-react/tmp/layout-counts",
+    "evidenceFile": "frontend-react/tmp/layout-counts/evidence-v3.json",
+    "evidenceSha256": "7b53f63cd99d5e7af22ccf6654b4b4c1480780d32e0d7c3e26a6d2fc2a8be4a7",
+    "logFile": "frontend-react/tmp/layout-counts/evidence-v3.log",
+    "logSha256": "1dc416bf1230d56e3994f71147e227aa6a88bb358060a310db8f22fdbd9ecb1a",
+    "append": {
+      "steps": 27,
+      "perCandidate": 9,
+      "detail": "3 候选 × S2 1→9 共 27 步；每步断言新格落在被扩展一排最右，4→8 旧格不右移；真实按钮 B/S2 3→9 另测 4→5、5→6、6→7、7→8。"
+    },
+    "result": "ALL PASS：5 个画布 ×（54 序列 + 22 结构）几何；A/B/C 三候选 S2 1→9 共 27 步追加断言；真实按钮 B/S2 3→9 重点步；9→8 撤销；空白/换位；71 个 DOM 宽度对照；无控制台错误。"
+  },
+  "rebuild": [
+    "git archive <codeCommit> | tar -x -C <clean-dir>",
+    "把工作树的 node_modules 以 junction 接到 <clean-dir>/node_modules（只为依赖，不读源码）",
+    "cd <clean-dir> && npx vite build --config prototypes/layout-counts/vite.build.config.ts",
+    "产物：<clean-dir>/tmp/layout-counts/frozen-dist-v3/index.html（对表内 SHA-256）"
+  ],
+  "notes": [
+    "926/1336 是旧估算，不是生产测量；本轮全部按实测矩形计算。",
+    "静态产物不入库；tmp 可能被清理，按 build.command 与 files 的 SHA-256 重建核对。",
+    "证据 JSON 的 artifact 字段应等于 build.files 中的 JS 文件名；不等说明跑的不是这份产物。",
+    "测试会话独立验收时请从 codeCommit 重新导出，不要直接相信工作区的 dev server。",
+    "v2 证据与 MANIFEST 保留在 4225512 与 tmp/layout-counts/evidence-v2.*，未改写。"
+  ]
+}

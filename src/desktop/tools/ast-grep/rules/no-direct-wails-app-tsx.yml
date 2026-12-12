@@ -1,0 +1,19 @@
+id: no-direct-wails-app-tsx
+language: Tsx
+severity: error
+message: 请通过 core/backend.ts 使用 Wails，保留浏览器 mock 和宿主检测。
+files: ['frontend-react/src/**/*.tsx']
+ignores: ['frontend-react/src/shell/WindowChrome.tsx', 'frontend-react/src/pages/SettingsPage.tsx']
+rule:
+  any:
+    - pattern: window.go
+    - pattern: window?.go
+    - pattern: "window['go']"
+    - pattern: 'window["go"]'
+    - pattern: "window?.['go']"
+    - pattern: 'window?.["go"]'
+    - all:
+        - kind: import_statement
+        - has:
+            field: source
+            regex: '(^|/)wailsjs/go/main/App(\.js)?["'']$'

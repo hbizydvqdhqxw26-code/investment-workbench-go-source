@@ -1,0 +1,11 @@
+{
+  "name": "disconnect-eof",
+  "source": "负例：prompt 未回响应，agent 直接关掉 stdout（EOF）；验客户端把断连当中断/未知",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-eof" } },
+    { "on": "session/prompt", "closeStdout": true }
+  ]
+}

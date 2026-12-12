@@ -1,0 +1,90 @@
+{
+  "issued": "2026-12-03",
+  "as_of": "2026-12-03",
+  "origin": "reconstruction",
+  "facts": {
+    "mkt_pressure_rule_v1": false,
+    "mkt_pressure_quantile_v1": false,
+    "mkt_fall5_pct": 2.0066,
+    "mkt_fall5_q75_60d_pct": 5.5981,
+    "prev_strong_hurt5_pct": 4.918,
+    "prev_strong_hurt5_q75_60d_pct": 11.1842,
+    "prev_strong_edge_pp": -0.4098,
+    "head_body_median_pct": 0.0,
+    "tail_above_vwap_pct": 56.25,
+    "tail_above_vwap_prev_pct": 81.25,
+    "tail_below_half": false,
+    "tail_falling": true,
+    "rotation_3d_changed": false,
+    "rotation_dip_exists": false,
+    "mkt_dry_accel_drop_v1": false
+  },
+  "evidence": [
+    "结果/逐日市场.csv",
+    "契约/2026-12-03依据.json",
+    "结果/方向路径.csv"
+  ],
+  "regime_note": "原方向收窄，风险尚未普遍扩大",
+  "flip": "同一批核心与同伴的开收差、市场重亏比例，下一收盘核对",
+  "risk_stance": "limited",
+  "rules": [
+    "risk@1",
+    "breadth@1",
+    "exit@2",
+    "rotate@1",
+    "rebound@1"
+  ],
+  "active": [],
+  "watch": [
+    {
+      "name": "旧方向观察",
+      "priority": 1,
+      "pool_id": null,
+      "cohort_id": "theme_fixed_head",
+      "choice_action": "watch_only",
+      "settlement_method_id": "research_trade_v1",
+      "codes": ["sz000158", "sz000062", "sz002642"],
+      "reason": "固定对象，用来结算若不等而在次开买入的代价",
+      "evidence": "3日按前排候选，4日按3日成交前五"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "放弃直接追安全",
+      "priority": 1,
+      "pool_id": "theme_chase",
+      "cohort_id": "custom_frozen",
+      "choice_action": "wait_cash",
+      "settlement_method_id": "research_trade_v1",
+      "codes": [
+        "sh603232",
+        "sz002065",
+        "sz002642",
+        "sh600198",
+        "sz002232",
+        "sz003029",
+        "sz002104",
+        "sz002017"
+      ],
+      "reason": "对照其开盘溢价、可买性和剩余价值",
+      "evidence": "12月3日收盘的8只相关涨停"
+    }
+  ],
+  "plans": [
+    {
+      "layer": "market",
+      "digest": "e0482c631cf44375d0af30e6f1ccb631b8c562c52c01fb1509bc4cdcbd232c1b",
+      "record": "原生/2026-12-03market.json",
+      "issued": "2026-12-03",
+      "due": "2026-12-04"
+    },
+    {
+      "layer": "group",
+      "digest": "267204b7ecb0ed354e1107c6c432f4dd29f4791ebee75578d637406ce5de20e1",
+      "record": "原生/2026-12-03group.json",
+      "issued": "2026-12-03",
+      "due": "2026-12-04"
+    }
+  ],
+  "positions_ref": null
+}

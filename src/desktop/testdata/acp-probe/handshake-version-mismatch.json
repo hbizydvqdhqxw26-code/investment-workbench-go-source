@@ -1,0 +1,11 @@
+{
+  "name": "handshake-version-mismatch",
+  "source": "负例：agent 回协议版本 2，验客户端按 ACP v1 必须断开而不是继续（schema/v1/meta.json version=1，版本协商规则见 docs/protocol/v1/initialization.mdx）",
+  "protocolVersion": 2,
+  "capabilities": { "loadSession": false },
+  "agentInfo": { "name": "acp-probe-fake-agent-future", "version": "9.9.9" },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-should-not-exist" } }
+  ]
+}

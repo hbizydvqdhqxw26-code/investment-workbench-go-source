@@ -1,0 +1,221 @@
+{
+  "as_of": "2026-11-28",
+  "data": {
+    "current_state": {
+      "broker_research": [
+        {
+          "code": "sh600519",
+          "document_id": "eastmoney:AP202611191831864270",
+          "id": "AP202611191831864270",
+          "organization": "中邮证券",
+          "published_date": "2026-11-19",
+          "rating": "买入",
+          "research": {
+            "eps_next_year": "70.6600000000",
+            "eps_this_year": "66.8700000000",
+            "pe_next_year": "20.4200000000",
+            "pe_this_year": "21.5700000000",
+            "previous_rating": "买入",
+            "rating_change": 3,
+            "researcher": "蔡雪昱,张子健",
+            "target_high": null,
+            "target_low": null
+          },
+          "source": "东方财富研报",
+          "title": "利润略超预期，盈利筑底企稳",
+          "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611191831864270"
+        },
+        {
+          "code": "sh600519",
+          "document_id": "eastmoney:AP202611131831700667",
+          "id": "AP202611131831700667",
+          "organization": "太平洋",
+          "published_date": "2026-11-13",
+          "rating": "增持",
+          "research": {
+            "eps_next_year": "69.4500000000",
+            "eps_this_year": "67.0300000000",
+            "pe_next_year": "20.1900000000",
+            "pe_this_year": "20.9200000000",
+            "previous_rating": "增持",
+            "rating_change": 3,
+            "researcher": "郭梦婕",
+            "target_high": null,
+            "target_low": null
+          },
+          "source": "东方财富研报",
+          "title": "三季度业绩增速转正，市场化改革重塑渠道和价格体系",
+          "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611131831700667"
+        },
+        {
+          "code": "sh600519",
+          "document_id": "eastmoney:AP202611101831583829",
+          "id": "AP202611101831583829",
+          "organization": "西南证券",
+          "published_date": "2026-11-10",
+          "rating": "买入",
+          "research": {
+            "eps_next_year": "77.06",
+            "eps_this_year": "70.79",
+            "pe_next_year": "18.67",
+            "pe_this_year": "20.33",
+            "previous_rating": "买入",
+            "rating_change": 3,
+            "researcher": "朱会振,舒尚立",
+            "target_high": null,
+            "target_low": null
+          },
+          "source": "东方财富研报",
+          "title": "2026年三季报点评：茅台酒增长平稳，直销占比持续提升",
+          "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611101831583829"
+        },
+        {
+          "code": "sh600519",
+          "document_id": "eastmoney:AP202611081831533384",
+          "id": "AP202611081831533384",
+          "organization": "华安证券",
+          "published_date": "2026-11-08",
+          "rating": "买入",
+          "research": {
+            "eps_next_year": "70.6400000000",
+            "eps_this_year": "66.8300000000",
+            "pe_next_year": "20.5700000000",
+            "pe_this_year": "21.7400000000",
+            "previous_rating": "买入",
+            "rating_change": 3,
+            "researcher": "邓欣,郑少轩",
+            "target_high": null,
+            "target_low": null
+          },
+          "source": "东方财富研报",
+          "title": "贵州茅台26Q3点评：市场化改革持续兑现",
+          "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611081831533384"
+        },
+        {
+          "code": "sh600519",
+          "document_id": "eastmoney:AP202611041831416424",
+          "id": "AP202611041831416424",
+          "organization": "国信证券",
+          "published_date": "2026-11-04",
+          "rating": "增持",
+          "research": {
+            "eps_next_year": "70.01",
+            "eps_this_year": "64.62",
+            "pe_next_year": "21.1",
+            "pe_this_year": "22.9",
+            "previous_rating": "增持",
+            "rating_change": 3,
+            "researcher": "张向伟,王新雨",
+            "target_high": null,
+            "target_low": null
+          },
+          "source": "东方财富研报",
+          "title": "2026Q3收入同比增长3%，以销定产、全面向C持续推进",
+          "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611041831416424"
+        }
+      ],
+      "code": "sh600519",
+      "company": null,
+      "financial": null,
+      "notable_notices": [
+        {
+          "category": "资本事项",
+          "code": "sh600519",
+          "document_id": "eastmoney:AN202611271832113728",
+          "id": "AN202611271832113728",
+          "published_date": "2026-11-28",
+          "source": "东方财富公告",
+          "title": "贵州茅台:贵州茅台2026年中期利润分配方案公告",
+          "url": "https://data.eastmoney.com/notices/detail/600519/AN202611271832113728.html"
+        },
+        {
+          "category": "财务披露",
+          "code": "sh600519",
+          "document_id": "eastmoney:AN202610301831245500",
+          "id": "AN202610301831245500",
+          "published_date": "2026-10-31",
+          "source": "东方财富公告",
+          "title": "贵州茅台:贵州茅台2026年第三季度报告",
+          "url": "https://data.eastmoney.com/notices/detail/600519/AN202610301831245500.html"
+        },
+        {
+          "category": "财务披露",
+          "code": "sh600519",
+          "document_id": "eastmoney:AN202608141827994408",
+          "id": "AN202608141827994408",
+          "published_date": "2026-08-15",
+          "source": "东方财富公告",
+          "title": "贵州茅台:贵州茅台2026年半年度报告",
+          "url": "https://data.eastmoney.com/notices/detail/600519/AN202608141827994408.html"
+        },
+        {
+          "category": "资本事项",
+          "code": "sh600519",
+          "document_id": "eastmoney:AN202606211823708334",
+          "id": "AN202606211823708334",
+          "published_date": "2026-06-22",
+          "source": "东方财富公告",
+          "title": "贵州茅台:贵州茅台2025年年度权益分派实施公告",
+          "url": "https://data.eastmoney.com/notices/detail/600519/AN202606211823708334.html"
+        }
+      ]
+    },
+    "evidence": {
+      "notices": [
+        {
+          "complete": false,
+          "error": "巨潮证券目录：Get \"https://www.cninfo.com.cn/new/data/szse_stock.json\": Forbidden (agent proxy: no rule or network setting allows this host)",
+          "pages": 0,
+          "rows_scanned": 0,
+          "scope": "请求窗口的公告标题、披露日期和链接",
+          "source": "巨潮资讯",
+          "source_total": 0
+        },
+        {
+          "complete": true,
+          "pages": 1,
+          "rows_scanned": 50,
+          "scope": "标题、日期和链接；源总数为该证券全部公告",
+          "source": "东方财富公告",
+          "source_total": 1081
+        }
+      ],
+      "research": {
+        "complete": false,
+        "pages": 1,
+        "rows_scanned": 10,
+        "scope": "标题、机构、评级和源预测字段；摘要优先取最近的不同机构",
+        "source": "东方财富研报",
+        "source_total": 25,
+        "summary_sufficient": true
+      }
+    },
+    "gaps": [
+      "Get \"https://datacenter.eastmoney.com/securities/api/data/v1/get?client=PC\u0026columns=SECUCODE%2CSECURITY_NAME_ABBR%2CORG_NAME%2CMAIN_BUSINESS%2CCSRC_INDUSTRY_NAME\u0026filter=%28SECUCODE%3D%22600519.SH%22%29\u0026pageNumber=1\u0026pageSize=1\u0026reportName=RPT_F10_ORG_BASICINFO\u0026source=HSF10\": Forbidden (agent proxy: no rule or network setting allows this host)",
+      "Get \"https://datacenter.eastmoney.com/securities/api/data/v1/get?client=PC\u0026columns=SECUCODE%2CREPORT_DATE%2CREPORT_TYPE%2CTOTAL_OPERATEINCOME%2CPARENT_NETPROFIT%2CKCFJCXSYJLR%2CTOTALOPERATEREVETZ%2CPARENTNETPROFITTZ\u0026filter=%28SECUCODE%3D%22600519.SH%22%29\u0026pageNumber=1\u0026pageSize=1\u0026reportName=RPT_PCF10_FINANCEMAINFINADATA\u0026sortColumns=REPORT_DATE\u0026sortTypes=-1\u0026source=HSF10\": Forbidden (agent proxy: no rule or network setting allows this host)"
+    ],
+    "process": null
+  },
+  "errors": {
+    "company": "Get \"https://datacenter.eastmoney.com/securities/api/data/v1/get?client=PC\u0026columns=SECUCODE%2CSECURITY_NAME_ABBR%2CORG_NAME%2CMAIN_BUSINESS%2CCSRC_INDUSTRY_NAME\u0026filter=%28SECUCODE%3D%22600519.SH%22%29\u0026pageNumber=1\u0026pageSize=1\u0026reportName=RPT_F10_ORG_BASICINFO\u0026source=HSF10\": Forbidden (agent proxy: no rule or network setting allows this host)",
+    "financial": "Get \"https://datacenter.eastmoney.com/securities/api/data/v1/get?client=PC\u0026columns=SECUCODE%2CREPORT_DATE%2CREPORT_TYPE%2CTOTAL_OPERATEINCOME%2CPARENT_NETPROFIT%2CKCFJCXSYJLR%2CTOTALOPERATEREVETZ%2CPARENTNETPROFITTZ\u0026filter=%28SECUCODE%3D%22600519.SH%22%29\u0026pageNumber=1\u0026pageSize=1\u0026reportName=RPT_PCF10_FINANCEMAINFINADATA\u0026sortColumns=REPORT_DATE\u0026sortTypes=-1\u0026source=HSF10\": Forbidden (agent proxy: no rule or network setting allows this host)"
+  },
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "财务为东财 F10 当前标准化报表值，累计与单季不混接。公告和研报为公开元数据；机构预测为研报原字段，不能代替实绩。历史截止查询保留日期可验证的文档记录，不能还原源的历史版本。",
+  "params": {
+    "as_of": "2026-12-05",
+    "code": "sh600519",
+    "start_date": "2026-06-09"
+  },
+  "projection": "stock_fundamentals",
+  "provider": "巨潮资讯 / 东方财富 F10、公告与研报",
+  "status": "partial",
+  "units": {
+    "adjusted_parent_net_profit": "元",
+    "operating_revenue": "元",
+    "operating_revenue_yoy": "百分数（3.5 表示 3.5%）",
+    "parent_net_profit": "元",
+    "parent_net_profit_yoy": "百分数（3.5 表示 3.5%）"
+  }
+}

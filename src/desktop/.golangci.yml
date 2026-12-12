@@ -1,0 +1,39 @@
+version: "2"
+
+run:
+  build-tags: [custom, reactui]
+
+linters:
+  default: none
+  enable:
+    - depguard
+    - forbidigo
+  settings:
+    depguard:
+      rules:
+        product-command-boundary:
+          files: ['$all']
+          deny:
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/cmd/'
+              desc: 通过 marketdata 的产品包取数。CLI 命令入口只用于构建独立可执行文件。
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: '^time\.Now$'
+          msg: 用 resolve.Clock 取得当前时点和交易日，测试时注入固定时钟。
+        - pattern: '^financials\.LatestStored$'
+          pkg: '^github\.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/datasets/financials$'
+          msg: 用 screener.FinancialRowsOn 按评估日及财报披露边界选历史版本。
+  exclusions:
+    generated: strict
+    rules:
+      # Fixtures may make wall-clock assertions or wire both public entry points.
+      - path: '_test\.go$'
+        linters: [forbidigo]
+      # Legacy application code is covered by the repository's agentcheck baselines.
+      - path-except: '(^|/)backend/data/screener[^/]*\.go$'
+        linters: [forbidigo]
+      # Saved draft IDs and audit timestamps are not trading-date decisions.
+      - path: '(^|/)backend/data/screener_store\.go$'
+        linters: [forbidigo]
+        text: 'time\.Now'

@@ -1,0 +1,3479 @@
+{
+  "built_at": "2026-11-09 04:48:11",
+  "source": "eastmoney clist fs=m:90+t:2（枚举）+ push2 成分股（样本与家数）+ datacenter RPT_F10_CORETHEME_BOARDTYPE（层级）",
+  "nodes": {
+    "BK0420": {
+      "code": "BK0420",
+      "name": "航空机场",
+      "rank": 2,
+      "parent": "BK1210",
+      "stock_count": 14
+    },
+    "BK0421": {
+      "code": "BK0421",
+      "name": "铁路公路",
+      "rank": 2,
+      "parent": "BK1210",
+      "stock_count": 36
+    },
+    "BK0422": {
+      "code": "BK0422",
+      "name": "物流",
+      "rank": 2,
+      "parent": "BK1210",
+      "stock_count": 47
+    },
+    "BK0424": {
+      "code": "BK0424",
+      "name": "水泥",
+      "rank": 2,
+      "parent": "BK1208",
+      "stock_count": 23
+    },
+    "BK0427": {
+      "code": "BK0427",
+      "name": "公用事业",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 143
+    },
+    "BK0428": {
+      "code": "BK0428",
+      "name": "电力",
+      "rank": 2,
+      "parent": "BK0427",
+      "stock_count": 112
+    },
+    "BK0433": {
+      "code": "BK0433",
+      "name": "农林牧渔",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 114
+    },
+    "BK0436": {
+      "code": "BK0436",
+      "name": "纺织服饰",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 110
+    },
+    "BK0437": {
+      "code": "BK0437",
+      "name": "煤炭",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 34
+    },
+    "BK0438": {
+      "code": "BK0438",
+      "name": "食品饮料",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 132
+    },
+    "BK0440": {
+      "code": "BK0440",
+      "name": "家居用品",
+      "rank": 2,
+      "parent": "BK1212",
+      "stock_count": 76
+    },
+    "BK0448": {
+      "code": "BK0448",
+      "name": "通信设备",
+      "rank": 2,
+      "parent": "BK1215",
+      "stock_count": 94
+    },
+    "BK0450": {
+      "code": "BK0450",
+      "name": "航运港口",
+      "rank": 2,
+      "parent": "BK1210",
+      "stock_count": 37
+    },
+    "BK0451": {
+      "code": "BK0451",
+      "name": "房地产开发",
+      "rank": 2,
+      "parent": "BK1202",
+      "stock_count": 89
+    },
+    "BK0454": {
+      "code": "BK0454",
+      "name": "塑料",
+      "rank": 2,
+      "parent": "BK1206",
+      "stock_count": 78
+    },
+    "BK0456": {
+      "code": "BK0456",
+      "name": "家用电器",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 108
+    },
+    "BK0457": {
+      "code": "BK0457",
+      "name": "电网设备",
+      "rank": 2,
+      "parent": "BK1200",
+      "stock_count": 143
+    },
+    "BK0458": {
+      "code": "BK0458",
+      "name": "仪器仪表",
+      "rank": 3,
+      "parent": "BK0545",
+      "stock_count": 65
+    },
+    "BK0459": {
+      "code": "BK0459",
+      "name": "元件",
+      "rank": 2,
+      "parent": "BK1201",
+      "stock_count": 67
+    },
+    "BK0464": {
+      "code": "BK0464",
+      "name": "石油石化",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 49
+    },
+    "BK0465": {
+      "code": "BK0465",
+      "name": "化学制药",
+      "rank": 2,
+      "parent": "BK1216",
+      "stock_count": 161
+    },
+    "BK0471": {
+      "code": "BK0471",
+      "name": "化学纤维",
+      "rank": 2,
+      "parent": "BK1206",
+      "stock_count": 27
+    },
+    "BK0473": {
+      "code": "BK0473",
+      "name": "证券Ⅱ",
+      "rank": 2,
+      "parent": "BK1203",
+      "stock_count": 48
+    },
+    "BK0474": {
+      "code": "BK0474",
+      "name": "保险Ⅱ",
+      "rank": 2,
+      "parent": "BK1203",
+      "stock_count": 5
+    },
+    "BK0475": {
+      "code": "BK0475",
+      "name": "银行Ⅱ",
+      "rank": 2,
+      "parent": "BK1283",
+      "stock_count": 42
+    },
+    "BK0476": {
+      "code": "BK0476",
+      "name": "装修建材",
+      "rank": 2,
+      "parent": "BK1208",
+      "stock_count": 38
+    },
+    "BK0478": {
+      "code": "BK0478",
+      "name": "有色金属",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 146
+    },
+    "BK0479": {
+      "code": "BK0479",
+      "name": "钢铁",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 46
+    },
+    "BK0481": {
+      "code": "BK0481",
+      "name": "汽车零部件",
+      "rank": 2,
+      "parent": "BK1211",
+      "stock_count": 282
+    },
+    "BK0482": {
+      "code": "BK0482",
+      "name": "一般零售",
+      "rank": 2,
+      "parent": "BK1213",
+      "stock_count": 60
+    },
+    "BK0484": {
+      "code": "BK0484",
+      "name": "贸易Ⅱ",
+      "rank": 2,
+      "parent": "BK1213",
+      "stock_count": 14
+    },
+    "BK0486": {
+      "code": "BK0486",
+      "name": "传媒",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 128
+    },
+    "BK0538": {
+      "code": "BK0538",
+      "name": "化学制品",
+      "rank": 2,
+      "parent": "BK1206",
+      "stock_count": 186
+    },
+    "BK0539": {
+      "code": "BK0539",
+      "name": "综合Ⅱ",
+      "rank": 2,
+      "parent": "BK1217",
+      "stock_count": 22
+    },
+    "BK0545": {
+      "code": "BK0545",
+      "name": "通用设备",
+      "rank": 2,
+      "parent": "BK1205",
+      "stock_count": 258
+    },
+    "BK0546": {
+      "code": "BK0546",
+      "name": "玻璃玻纤",
+      "rank": 2,
+      "parent": "BK1208",
+      "stock_count": 17
+    },
+    "BK0725": {
+      "code": "BK0725",
+      "name": "装修装饰Ⅱ",
+      "rank": 2,
+      "parent": "BK1209",
+      "stock_count": 21
+    },
+    "BK0726": {
+      "code": "BK0726",
+      "name": "工程咨询服务Ⅱ",
+      "rank": 2,
+      "parent": "BK1209",
+      "stock_count": 45
+    },
+    "BK0727": {
+      "code": "BK0727",
+      "name": "医疗服务",
+      "rank": 2,
+      "parent": "BK1216",
+      "stock_count": 54
+    },
+    "BK0728": {
+      "code": "BK0728",
+      "name": "环保",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 134
+    },
+    "BK0731": {
+      "code": "BK0731",
+      "name": "农化制品",
+      "rank": 2,
+      "parent": "BK1206",
+      "stock_count": 63
+    },
+    "BK0732": {
+      "code": "BK0732",
+      "name": "贵金属",
+      "rank": 2,
+      "parent": "BK0478",
+      "stock_count": 13
+    },
+    "BK0734": {
+      "code": "BK0734",
+      "name": "饰品",
+      "rank": 2,
+      "parent": "BK0436",
+      "stock_count": 18
+    },
+    "BK0735": {
+      "code": "BK0735",
+      "name": "计算机设备",
+      "rank": 2,
+      "parent": "BK1207",
+      "stock_count": 89
+    },
+    "BK0736": {
+      "code": "BK0736",
+      "name": "通信服务",
+      "rank": 2,
+      "parent": "BK1215",
+      "stock_count": 38
+    },
+    "BK0737": {
+      "code": "BK0737",
+      "name": "软件开发",
+      "rank": 2,
+      "parent": "BK1207",
+      "stock_count": 134
+    },
+    "BK0738": {
+      "code": "BK0738",
+      "name": "多元金融",
+      "rank": 2,
+      "parent": "BK1203",
+      "stock_count": 25
+    },
+    "BK0739": {
+      "code": "BK0739",
+      "name": "工程机械",
+      "rank": 2,
+      "parent": "BK1205",
+      "stock_count": 35
+    },
+    "BK0740": {
+      "code": "BK0740",
+      "name": "教育",
+      "rank": 2,
+      "parent": "BK1214",
+      "stock_count": 17
+    },
+    "BK0910": {
+      "code": "BK0910",
+      "name": "专用设备",
+      "rank": 2,
+      "parent": "BK1205",
+      "stock_count": 209
+    },
+    "BK1015": {
+      "code": "BK1015",
+      "name": "能源金属",
+      "rank": 2,
+      "parent": "BK0478",
+      "stock_count": 12
+    },
+    "BK1016": {
+      "code": "BK1016",
+      "name": "汽车服务",
+      "rank": 2,
+      "parent": "BK1211",
+      "stock_count": 9
+    },
+    "BK1018": {
+      "code": "BK1018",
+      "name": "橡胶",
+      "rank": 2,
+      "parent": "BK1206",
+      "stock_count": 23
+    },
+    "BK1019": {
+      "code": "BK1019",
+      "name": "化学原料",
+      "rank": 2,
+      "parent": "BK1206",
+      "stock_count": 65
+    },
+    "BK1020": {
+      "code": "BK1020",
+      "name": "非金属材料Ⅱ",
+      "rank": 2,
+      "parent": "BK1206",
+      "stock_count": 16
+    },
+    "BK1027": {
+      "code": "BK1027",
+      "name": "小金属",
+      "rank": 2,
+      "parent": "BK0478",
+      "stock_count": 27
+    },
+    "BK1028": {
+      "code": "BK1028",
+      "name": "燃气Ⅱ",
+      "rank": 2,
+      "parent": "BK0427",
+      "stock_count": 31
+    },
+    "BK1030": {
+      "code": "BK1030",
+      "name": "电机Ⅱ",
+      "rank": 2,
+      "parent": "BK1200",
+      "stock_count": 27
+    },
+    "BK1031": {
+      "code": "BK1031",
+      "name": "光伏设备",
+      "rank": 2,
+      "parent": "BK1200",
+      "stock_count": 69
+    },
+    "BK1032": {
+      "code": "BK1032",
+      "name": "风电设备",
+      "rank": 2,
+      "parent": "BK1200",
+      "stock_count": 31
+    },
+    "BK1033": {
+      "code": "BK1033",
+      "name": "电池",
+      "rank": 2,
+      "parent": "BK1200",
+      "stock_count": 108
+    },
+    "BK1034": {
+      "code": "BK1034",
+      "name": "其他电源设备Ⅱ",
+      "rank": 2,
+      "parent": "BK1200",
+      "stock_count": 36
+    },
+    "BK1035": {
+      "code": "BK1035",
+      "name": "美容护理",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 34
+    },
+    "BK1036": {
+      "code": "BK1036",
+      "name": "半导体",
+      "rank": 2,
+      "parent": "BK1201",
+      "stock_count": 188
+    },
+    "BK1037": {
+      "code": "BK1037",
+      "name": "消费电子",
+      "rank": 2,
+      "parent": "BK1201",
+      "stock_count": 99
+    },
+    "BK1038": {
+      "code": "BK1038",
+      "name": "光学光电子",
+      "rank": 2,
+      "parent": "BK1201",
+      "stock_count": 99
+    },
+    "BK1039": {
+      "code": "BK1039",
+      "name": "电子化学品Ⅱ",
+      "rank": 2,
+      "parent": "BK1201",
+      "stock_count": 37
+    },
+    "BK1040": {
+      "code": "BK1040",
+      "name": "中药Ⅱ",
+      "rank": 2,
+      "parent": "BK1216",
+      "stock_count": 66
+    },
+    "BK1041": {
+      "code": "BK1041",
+      "name": "医疗器械",
+      "rank": 2,
+      "parent": "BK1216",
+      "stock_count": 141
+    },
+    "BK1042": {
+      "code": "BK1042",
+      "name": "医药商业",
+      "rank": 2,
+      "parent": "BK1216",
+      "stock_count": 32
+    },
+    "BK1043": {
+      "code": "BK1043",
+      "name": "专业服务",
+      "rank": 2,
+      "parent": "BK1214",
+      "stock_count": 33
+    },
+    "BK1044": {
+      "code": "BK1044",
+      "name": "生物制品",
+      "rank": 2,
+      "parent": "BK1216",
+      "stock_count": 58
+    },
+    "BK1045": {
+      "code": "BK1045",
+      "name": "房地产服务",
+      "rank": 2,
+      "parent": "BK1202",
+      "stock_count": 16
+    },
+    "BK1046": {
+      "code": "BK1046",
+      "name": "游戏Ⅱ",
+      "rank": 2,
+      "parent": "BK0486",
+      "stock_count": 24
+    },
+    "BK1200": {
+      "code": "BK1200",
+      "name": "电力设备",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 414
+    },
+    "BK1201": {
+      "code": "BK1201",
+      "name": "电子",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 523
+    },
+    "BK1202": {
+      "code": "BK1202",
+      "name": "房地产",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 105
+    },
+    "BK1203": {
+      "code": "BK1203",
+      "name": "非银金融",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 78
+    },
+    "BK1204": {
+      "code": "BK1204",
+      "name": "国防军工",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 141
+    },
+    "BK1205": {
+      "code": "BK1205",
+      "name": "机械设备",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 629
+    },
+    "BK1206": {
+      "code": "BK1206",
+      "name": "基础化工",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 458
+    },
+    "BK1207": {
+      "code": "BK1207",
+      "name": "计算机",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 360
+    },
+    "BK1208": {
+      "code": "BK1208",
+      "name": "建筑材料",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 78
+    },
+    "BK1209": {
+      "code": "BK1209",
+      "name": "建筑装饰",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 158
+    },
+    "BK1210": {
+      "code": "BK1210",
+      "name": "交通运输",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 134
+    },
+    "BK1211": {
+      "code": "BK1211",
+      "name": "汽车",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 334
+    },
+    "BK1212": {
+      "code": "BK1212",
+      "name": "轻工制造",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 170
+    },
+    "BK1213": {
+      "code": "BK1213",
+      "name": "商贸零售",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 101
+    },
+    "BK1214": {
+      "code": "BK1214",
+      "name": "社会服务",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 90
+    },
+    "BK1215": {
+      "code": "BK1215",
+      "name": "通信",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 132
+    },
+    "BK1216": {
+      "code": "BK1216",
+      "name": "医药生物",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 512
+    },
+    "BK1217": {
+      "code": "BK1217",
+      "name": "综合",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 22
+    },
+    "BK1218": {
+      "code": "BK1218",
+      "name": "出版",
+      "rank": 2,
+      "parent": "BK0486",
+      "stock_count": 28
+    },
+    "BK1219": {
+      "code": "BK1219",
+      "name": "电视广播Ⅱ",
+      "rank": 2,
+      "parent": "BK0486",
+      "stock_count": 13
+    },
+    "BK1220": {
+      "code": "BK1220",
+      "name": "广告营销",
+      "rank": 2,
+      "parent": "BK0486",
+      "stock_count": 30
+    },
+    "BK1221": {
+      "code": "BK1221",
+      "name": "数字媒体",
+      "rank": 2,
+      "parent": "BK0486",
+      "stock_count": 15
+    },
+    "BK1222": {
+      "code": "BK1222",
+      "name": "影视院线",
+      "rank": 2,
+      "parent": "BK0486",
+      "stock_count": 18
+    },
+    "BK1223": {
+      "code": "BK1223",
+      "name": "其他电子Ⅱ",
+      "rank": 2,
+      "parent": "BK1201",
+      "stock_count": 33
+    },
+    "BK1224": {
+      "code": "BK1224",
+      "name": "纺织制造",
+      "rank": 2,
+      "parent": "BK0436",
+      "stock_count": 33
+    },
+    "BK1225": {
+      "code": "BK1225",
+      "name": "服装家纺",
+      "rank": 2,
+      "parent": "BK0436",
+      "stock_count": 59
+    },
+    "BK1226": {
+      "code": "BK1226",
+      "name": "普钢",
+      "rank": 2,
+      "parent": "BK0479",
+      "stock_count": 24
+    },
+    "BK1227": {
+      "code": "BK1227",
+      "name": "特钢Ⅱ",
+      "rank": 2,
+      "parent": "BK0479",
+      "stock_count": 12
+    },
+    "BK1228": {
+      "code": "BK1228",
+      "name": "冶钢原料",
+      "rank": 2,
+      "parent": "BK0479",
+      "stock_count": 10
+    },
+    "BK1229": {
+      "code": "BK1229",
+      "name": "地面兵装Ⅱ",
+      "rank": 2,
+      "parent": "BK1204",
+      "stock_count": 12
+    },
+    "BK1230": {
+      "code": "BK1230",
+      "name": "航海装备Ⅱ",
+      "rank": 2,
+      "parent": "BK1204",
+      "stock_count": 10
+    },
+    "BK1231": {
+      "code": "BK1231",
+      "name": "航空装备Ⅱ",
+      "rank": 2,
+      "parent": "BK1204",
+      "stock_count": 49
+    },
+    "BK1232": {
+      "code": "BK1232",
+      "name": "航天装备Ⅱ",
+      "rank": 2,
+      "parent": "BK1204",
+      "stock_count": 9
+    },
+    "BK1233": {
+      "code": "BK1233",
+      "name": "军工电子Ⅱ",
+      "rank": 2,
+      "parent": "BK1204",
+      "stock_count": 61
+    },
+    "BK1234": {
+      "code": "BK1234",
+      "name": "环保设备Ⅱ",
+      "rank": 2,
+      "parent": "BK0728",
+      "stock_count": 26
+    },
+    "BK1235": {
+      "code": "BK1235",
+      "name": "环境治理",
+      "rank": 2,
+      "parent": "BK0728",
+      "stock_count": 108
+    },
+    "BK1236": {
+      "code": "BK1236",
+      "name": "轨交设备Ⅱ",
+      "rank": 2,
+      "parent": "BK1205",
+      "stock_count": 31
+    },
+    "BK1237": {
+      "code": "BK1237",
+      "name": "自动化设备",
+      "rank": 2,
+      "parent": "BK1205",
+      "stock_count": 96
+    },
+    "BK1238": {
+      "code": "BK1238",
+      "name": "IT服务Ⅱ",
+      "rank": 2,
+      "parent": "BK1207",
+      "stock_count": 137
+    },
+    "BK1239": {
+      "code": "BK1239",
+      "name": "白色家电",
+      "rank": 2,
+      "parent": "BK0456",
+      "stock_count": 12
+    },
+    "BK1240": {
+      "code": "BK1240",
+      "name": "厨卫电器",
+      "rank": 2,
+      "parent": "BK0456",
+      "stock_count": 9
+    },
+    "BK1241": {
+      "code": "BK1241",
+      "name": "黑色家电",
+      "rank": 2,
+      "parent": "BK0456",
+      "stock_count": 9
+    },
+    "BK1242": {
+      "code": "BK1242",
+      "name": "家电零部件Ⅱ",
+      "rank": 2,
+      "parent": "BK0456",
+      "stock_count": 36
+    },
+    "BK1243": {
+      "code": "BK1243",
+      "name": "其他家电Ⅱ",
+      "rank": 2,
+      "parent": "BK0456",
+      "stock_count": 3
+    },
+    "BK1244": {
+      "code": "BK1244",
+      "name": "小家电",
+      "rank": 2,
+      "parent": "BK0456",
+      "stock_count": 24
+    },
+    "BK1245": {
+      "code": "BK1245",
+      "name": "照明设备Ⅱ",
+      "rank": 2,
+      "parent": "BK0456",
+      "stock_count": 15
+    },
+    "BK1246": {
+      "code": "BK1246",
+      "name": "房屋建设Ⅱ",
+      "rank": 2,
+      "parent": "BK1209",
+      "stock_count": 8
+    },
+    "BK1247": {
+      "code": "BK1247",
+      "name": "基础建设",
+      "rank": 2,
+      "parent": "BK1209",
+      "stock_count": 44
+    },
+    "BK1248": {
+      "code": "BK1248",
+      "name": "专业工程",
+      "rank": 2,
+      "parent": "BK1209",
+      "stock_count": 40
+    },
+    "BK1249": {
+      "code": "BK1249",
+      "name": "焦炭Ⅱ",
+      "rank": 2,
+      "parent": "BK0437",
+      "stock_count": 7
+    },
+    "BK1250": {
+      "code": "BK1250",
+      "name": "煤炭开采",
+      "rank": 2,
+      "parent": "BK0437",
+      "stock_count": 27
+    },
+    "BK1251": {
+      "code": "BK1251",
+      "name": "个护用品",
+      "rank": 2,
+      "parent": "BK1035",
+      "stock_count": 13
+    },
+    "BK1252": {
+      "code": "BK1252",
+      "name": "化妆品",
+      "rank": 2,
+      "parent": "BK1035",
+      "stock_count": 16
+    },
+    "BK1253": {
+      "code": "BK1253",
+      "name": "医疗美容",
+      "rank": 2,
+      "parent": "BK1035",
+      "stock_count": 5
+    },
+    "BK1254": {
+      "code": "BK1254",
+      "name": "动物保健Ⅱ",
+      "rank": 2,
+      "parent": "BK0433",
+      "stock_count": 12
+    },
+    "BK1255": {
+      "code": "BK1255",
+      "name": "林业Ⅱ",
+      "rank": 2,
+      "parent": "BK0433",
+      "stock_count": 4
+    },
+    "BK1256": {
+      "code": "BK1256",
+      "name": "农产品加工",
+      "rank": 2,
+      "parent": "BK0433",
+      "stock_count": 28
+    },
+    "BK1257": {
+      "code": "BK1257",
+      "name": "农业综合Ⅱ",
+      "rank": 2,
+      "parent": "BK0433",
+      "stock_count": 3
+    },
+    "BK1258": {
+      "code": "BK1258",
+      "name": "饲料",
+      "rank": 2,
+      "parent": "BK0433",
+      "stock_count": 17
+    },
+    "BK1259": {
+      "code": "BK1259",
+      "name": "养殖业",
+      "rank": 2,
+      "parent": "BK0433",
+      "stock_count": 22
+    },
+    "BK1260": {
+      "code": "BK1260",
+      "name": "渔业",
+      "rank": 2,
+      "parent": "BK0433",
+      "stock_count": 7
+    },
+    "BK1261": {
+      "code": "BK1261",
+      "name": "种植业",
+      "rank": 2,
+      "parent": "BK0433",
+      "stock_count": 21
+    },
+    "BK1262": {
+      "code": "BK1262",
+      "name": "乘用车",
+      "rank": 2,
+      "parent": "BK1211",
+      "stock_count": 9
+    },
+    "BK1263": {
+      "code": "BK1263",
+      "name": "摩托车及其他",
+      "rank": 2,
+      "parent": "BK1211",
+      "stock_count": 20
+    },
+    "BK1264": {
+      "code": "BK1264",
+      "name": "商用车",
+      "rank": 2,
+      "parent": "BK1211",
+      "stock_count": 14
+    },
+    "BK1265": {
+      "code": "BK1265",
+      "name": "包装印刷",
+      "rank": 2,
+      "parent": "BK1212",
+      "stock_count": 47
+    },
+    "BK1266": {
+      "code": "BK1266",
+      "name": "文娱用品",
+      "rank": 2,
+      "parent": "BK1212",
+      "stock_count": 21
+    },
+    "BK1267": {
+      "code": "BK1267",
+      "name": "造纸",
+      "rank": 2,
+      "parent": "BK1212",
+      "stock_count": 26
+    },
+    "BK1268": {
+      "code": "BK1268",
+      "name": "互联网电商",
+      "rank": 2,
+      "parent": "BK1213",
+      "stock_count": 18
+    },
+    "BK1269": {
+      "code": "BK1269",
+      "name": "旅游零售Ⅱ",
+      "rank": 2,
+      "parent": "BK1213",
+      "stock_count": 2
+    },
+    "BK1270": {
+      "code": "BK1270",
+      "name": "专业连锁Ⅱ",
+      "rank": 2,
+      "parent": "BK1213",
+      "stock_count": 7
+    },
+    "BK1271": {
+      "code": "BK1271",
+      "name": "酒店餐饮",
+      "rank": 2,
+      "parent": "BK1214",
+      "stock_count": 10
+    },
+    "BK1272": {
+      "code": "BK1272",
+      "name": "旅游及景区",
+      "rank": 2,
+      "parent": "BK1214",
+      "stock_count": 27
+    },
+    "BK1273": {
+      "code": "BK1273",
+      "name": "体育Ⅱ",
+      "rank": 2,
+      "parent": "BK1214",
+      "stock_count": 3
+    },
+    "BK1274": {
+      "code": "BK1274",
+      "name": "炼化及贸易",
+      "rank": 2,
+      "parent": "BK0464",
+      "stock_count": 30
+    },
+    "BK1275": {
+      "code": "BK1275",
+      "name": "油服工程",
+      "rank": 2,
+      "parent": "BK0464",
+      "stock_count": 14
+    },
+    "BK1276": {
+      "code": "BK1276",
+      "name": "油气开采Ⅱ",
+      "rank": 2,
+      "parent": "BK0464",
+      "stock_count": 5
+    },
+    "BK1277": {
+      "code": "BK1277",
+      "name": "白酒Ⅱ",
+      "rank": 2,
+      "parent": "BK0438",
+      "stock_count": 20
+    },
+    "BK1278": {
+      "code": "BK1278",
+      "name": "调味发酵品Ⅱ",
+      "rank": 2,
+      "parent": "BK0438",
+      "stock_count": 15
+    },
+    "BK1279": {
+      "code": "BK1279",
+      "name": "非白酒",
+      "rank": 2,
+      "parent": "BK0438",
+      "stock_count": 18
+    },
+    "BK1280": {
+      "code": "BK1280",
+      "name": "食品加工",
+      "rank": 2,
+      "parent": "BK0438",
+      "stock_count": 27
+    },
+    "BK1281": {
+      "code": "BK1281",
+      "name": "休闲食品",
+      "rank": 2,
+      "parent": "BK0438",
+      "stock_count": 23
+    },
+    "BK1282": {
+      "code": "BK1282",
+      "name": "饮料乳品",
+      "rank": 2,
+      "parent": "BK0438",
+      "stock_count": 29
+    },
+    "BK1283": {
+      "code": "BK1283",
+      "name": "银行",
+      "rank": 1,
+      "parent": null,
+      "stock_count": 42
+    },
+    "BK1287": {
+      "code": "BK1287",
+      "name": "工业金属",
+      "rank": 2,
+      "parent": "BK0478",
+      "stock_count": 58
+    },
+    "BK1288": {
+      "code": "BK1288",
+      "name": "金属新材料",
+      "rank": 2,
+      "parent": "BK0478",
+      "stock_count": 36
+    },
+    "BK1289": {
+      "code": "BK1289",
+      "name": "大众出版",
+      "rank": 3,
+      "parent": "BK1218",
+      "stock_count": 18
+    },
+    "BK1290": {
+      "code": "BK1290",
+      "name": "教育出版",
+      "rank": 3,
+      "parent": "BK1218",
+      "stock_count": 10
+    },
+    "BK1291": {
+      "code": "BK1291",
+      "name": "电视广播Ⅲ",
+      "rank": 3,
+      "parent": "BK1219",
+      "stock_count": 13
+    },
+    "BK1292": {
+      "code": "BK1292",
+      "name": "广告媒体",
+      "rank": 3,
+      "parent": "BK1220",
+      "stock_count": 3
+    },
+    "BK1293": {
+      "code": "BK1293",
+      "name": "营销代理",
+      "rank": 3,
+      "parent": "BK1220",
+      "stock_count": 27
+    },
+    "BK1294": {
+      "code": "BK1294",
+      "name": "门户网站",
+      "rank": 3,
+      "parent": "BK1221",
+      "stock_count": 9
+    },
+    "BK1295": {
+      "code": "BK1295",
+      "name": "其他数字媒体",
+      "rank": 3,
+      "parent": "BK1221",
+      "stock_count": 2
+    },
+    "BK1296": {
+      "code": "BK1296",
+      "name": "视频媒体",
+      "rank": 3,
+      "parent": "BK1221",
+      "stock_count": 1
+    },
+    "BK1297": {
+      "code": "BK1297",
+      "name": "图片媒体",
+      "rank": 3,
+      "parent": "BK1221",
+      "stock_count": 1
+    },
+    "BK1298": {
+      "code": "BK1298",
+      "name": "文字媒体",
+      "rank": 3,
+      "parent": "BK1221",
+      "stock_count": 2
+    },
+    "BK1299": {
+      "code": "BK1299",
+      "name": "影视动漫制作",
+      "rank": 3,
+      "parent": "BK1222",
+      "stock_count": 14
+    },
+    "BK1300": {
+      "code": "BK1300",
+      "name": "院线",
+      "rank": 3,
+      "parent": "BK1222",
+      "stock_count": 4
+    },
+    "BK1301": {
+      "code": "BK1301",
+      "name": "游戏Ⅲ",
+      "rank": 3,
+      "parent": "BK1046",
+      "stock_count": 24
+    },
+    "BK1302": {
+      "code": "BK1302",
+      "name": "电池化学品",
+      "rank": 3,
+      "parent": "BK1033",
+      "stock_count": 45
+    },
+    "BK1303": {
+      "code": "BK1303",
+      "name": "锂电池",
+      "rank": 3,
+      "parent": "BK1033",
+      "stock_count": 33
+    },
+    "BK1304": {
+      "code": "BK1304",
+      "name": "锂电专用设备",
+      "rank": 3,
+      "parent": "BK1033",
+      "stock_count": 19
+    },
+    "BK1305": {
+      "code": "BK1305",
+      "name": "燃料电池",
+      "rank": 3,
+      "parent": "BK1033",
+      "stock_count": 1
+    },
+    "BK1306": {
+      "code": "BK1306",
+      "name": "蓄电池及其他电池",
+      "rank": 3,
+      "parent": "BK1033",
+      "stock_count": 10
+    },
+    "BK1307": {
+      "code": "BK1307",
+      "name": "电机Ⅲ",
+      "rank": 3,
+      "parent": "BK1030",
+      "stock_count": 27
+    },
+    "BK1308": {
+      "code": "BK1308",
+      "name": "电工仪器仪表",
+      "rank": 3,
+      "parent": "BK0457",
+      "stock_count": 14
+    },
+    "BK1309": {
+      "code": "BK1309",
+      "name": "电网自动化设备",
+      "rank": 3,
+      "parent": "BK0457",
+      "stock_count": 30
+    },
+    "BK1310": {
+      "code": "BK1310",
+      "name": "配电设备",
+      "rank": 3,
+      "parent": "BK0457",
+      "stock_count": 28
+    },
+    "BK1311": {
+      "code": "BK1311",
+      "name": "输变电设备",
+      "rank": 3,
+      "parent": "BK0457",
+      "stock_count": 31
+    },
+    "BK1312": {
+      "code": "BK1312",
+      "name": "线缆部件及其他",
+      "rank": 3,
+      "parent": "BK0457",
+      "stock_count": 40
+    },
+    "BK1313": {
+      "code": "BK1313",
+      "name": "风电零部件",
+      "rank": 3,
+      "parent": "BK1032",
+      "stock_count": 26
+    },
+    "BK1314": {
+      "code": "BK1314",
+      "name": "风电整机",
+      "rank": 3,
+      "parent": "BK1032",
+      "stock_count": 5
+    },
+    "BK1315": {
+      "code": "BK1315",
+      "name": "光伏电池组件",
+      "rank": 3,
+      "parent": "BK1031",
+      "stock_count": 22
+    },
+    "BK1316": {
+      "code": "BK1316",
+      "name": "光伏辅材",
+      "rank": 3,
+      "parent": "BK1031",
+      "stock_count": 19
+    },
+    "BK1317": {
+      "code": "BK1317",
+      "name": "光伏加工设备",
+      "rank": 3,
+      "parent": "BK1031",
+      "stock_count": 11
+    },
+    "BK1318": {
+      "code": "BK1318",
+      "name": "光伏主材",
+      "rank": 3,
+      "parent": "BK1031",
+      "stock_count": 2
+    },
+    "BK1319": {
+      "code": "BK1319",
+      "name": "硅料硅片",
+      "rank": 3,
+      "parent": "BK1031",
+      "stock_count": 5
+    },
+    "BK1320": {
+      "code": "BK1320",
+      "name": "逆变器",
+      "rank": 3,
+      "parent": "BK1031",
+      "stock_count": 10
+    },
+    "BK1321": {
+      "code": "BK1321",
+      "name": "火电设备",
+      "rank": 3,
+      "parent": "BK1034",
+      "stock_count": 4
+    },
+    "BK1322": {
+      "code": "BK1322",
+      "name": "其他电源设备Ⅲ",
+      "rank": 3,
+      "parent": "BK1034",
+      "stock_count": 30
+    },
+    "BK1323": {
+      "code": "BK1323",
+      "name": "综合电力设备商",
+      "rank": 3,
+      "parent": "BK1034",
+      "stock_count": 2
+    },
+    "BK1325": {
+      "code": "BK1325",
+      "name": "半导体材料",
+      "rank": 3,
+      "parent": "BK1036",
+      "stock_count": 32
+    },
+    "BK1326": {
+      "code": "BK1326",
+      "name": "半导体设备",
+      "rank": 3,
+      "parent": "BK1036",
+      "stock_count": 25
+    },
+    "BK1327": {
+      "code": "BK1327",
+      "name": "分立器件",
+      "rank": 3,
+      "parent": "BK1036",
+      "stock_count": 18
+    },
+    "BK1328": {
+      "code": "BK1328",
+      "name": "集成电路封测",
+      "rank": 3,
+      "parent": "BK1036",
+      "stock_count": 13
+    },
+    "BK1329": {
+      "code": "BK1329",
+      "name": "集成电路制造",
+      "rank": 3,
+      "parent": "BK1036",
+      "stock_count": 8
+    },
+    "BK1330": {
+      "code": "BK1330",
+      "name": "模拟芯片设计",
+      "rank": 3,
+      "parent": "BK1036",
+      "stock_count": 36
+    },
+    "BK1331": {
+      "code": "BK1331",
+      "name": "数字芯片设计",
+      "rank": 3,
+      "parent": "BK1036",
+      "stock_count": 56
+    },
+    "BK1332": {
+      "code": "BK1332",
+      "name": "电子化学品Ⅲ",
+      "rank": 3,
+      "parent": "BK1039",
+      "stock_count": 37
+    },
+    "BK1333": {
+      "code": "BK1333",
+      "name": "LED",
+      "rank": 3,
+      "parent": "BK1038",
+      "stock_count": 30
+    },
+    "BK1334": {
+      "code": "BK1334",
+      "name": "光学元件",
+      "rank": 3,
+      "parent": "BK1038",
+      "stock_count": 27
+    },
+    "BK1335": {
+      "code": "BK1335",
+      "name": "面板",
+      "rank": 3,
+      "parent": "BK1038",
+      "stock_count": 42
+    },
+    "BK1336": {
+      "code": "BK1336",
+      "name": "其他电子Ⅲ",
+      "rank": 3,
+      "parent": "BK1223",
+      "stock_count": 33
+    },
+    "BK1337": {
+      "code": "BK1337",
+      "name": "品牌消费电子",
+      "rank": 3,
+      "parent": "BK1037",
+      "stock_count": 11
+    },
+    "BK1338": {
+      "code": "BK1338",
+      "name": "消费电子零部件及组装",
+      "rank": 3,
+      "parent": "BK1037",
+      "stock_count": 88
+    },
+    "BK1339": {
+      "code": "BK1339",
+      "name": "被动元件",
+      "rank": 3,
+      "parent": "BK0459",
+      "stock_count": 19
+    },
+    "BK1340": {
+      "code": "BK1340",
+      "name": "印制电路板",
+      "rank": 3,
+      "parent": "BK0459",
+      "stock_count": 48
+    },
+    "BK1341": {
+      "code": "BK1341",
+      "name": "房产租赁经纪",
+      "rank": 3,
+      "parent": "BK1045",
+      "stock_count": 3
+    },
+    "BK1342": {
+      "code": "BK1342",
+      "name": "房地产综合服务",
+      "rank": 3,
+      "parent": "BK1045",
+      "stock_count": 1
+    },
+    "BK1343": {
+      "code": "BK1343",
+      "name": "物业管理",
+      "rank": 3,
+      "parent": "BK1045",
+      "stock_count": 12
+    },
+    "BK1344": {
+      "code": "BK1344",
+      "name": "产业地产",
+      "rank": 3,
+      "parent": "BK0451",
+      "stock_count": 14
+    },
+    "BK1345": {
+      "code": "BK1345",
+      "name": "商业地产",
+      "rank": 3,
+      "parent": "BK0451",
+      "stock_count": 12
+    },
+    "BK1346": {
+      "code": "BK1346",
+      "name": "住宅开发",
+      "rank": 3,
+      "parent": "BK0451",
+      "stock_count": 63
+    },
+    "BK1347": {
+      "code": "BK1347",
+      "name": "纺织鞋类制造",
+      "rank": 3,
+      "parent": "BK1224",
+      "stock_count": 1
+    },
+    "BK1348": {
+      "code": "BK1348",
+      "name": "辅料",
+      "rank": 3,
+      "parent": "BK1224",
+      "stock_count": 4
+    },
+    "BK1349": {
+      "code": "BK1349",
+      "name": "棉纺",
+      "rank": 3,
+      "parent": "BK1224",
+      "stock_count": 9
+    },
+    "BK1350": {
+      "code": "BK1350",
+      "name": "其他纺织",
+      "rank": 3,
+      "parent": "BK1224",
+      "stock_count": 15
+    },
+    "BK1351": {
+      "code": "BK1351",
+      "name": "印染",
+      "rank": 3,
+      "parent": "BK1224",
+      "stock_count": 4
+    },
+    "BK1352": {
+      "code": "BK1352",
+      "name": "非运动服装",
+      "rank": 3,
+      "parent": "BK1225",
+      "stock_count": 37
+    },
+    "BK1353": {
+      "code": "BK1353",
+      "name": "家纺",
+      "rank": 3,
+      "parent": "BK1225",
+      "stock_count": 7
+    },
+    "BK1354": {
+      "code": "BK1354",
+      "name": "鞋帽及其他",
+      "rank": 3,
+      "parent": "BK1225",
+      "stock_count": 11
+    },
+    "BK1355": {
+      "code": "BK1355",
+      "name": "运动服装",
+      "rank": 3,
+      "parent": "BK1225",
+      "stock_count": 4
+    },
+    "BK1356": {
+      "code": "BK1356",
+      "name": "其他饰品",
+      "rank": 3,
+      "parent": "BK0734",
+      "stock_count": 2
+    },
+    "BK1357": {
+      "code": "BK1357",
+      "name": "钟表珠宝",
+      "rank": 3,
+      "parent": "BK0734",
+      "stock_count": 16
+    },
+    "BK1358": {
+      "code": "BK1358",
+      "name": "保险Ⅲ",
+      "rank": 3,
+      "parent": "BK0474",
+      "stock_count": 5
+    },
+    "BK1359": {
+      "code": "BK1359",
+      "name": "金融控股",
+      "rank": 3,
+      "parent": "BK0738",
+      "stock_count": 8
+    },
+    "BK1360": {
+      "code": "BK1360",
+      "name": "金融信息服务",
+      "rank": 3,
+      "parent": "BK0738",
+      "stock_count": 3
+    },
+    "BK1361": {
+      "code": "BK1361",
+      "name": "期货",
+      "rank": 3,
+      "parent": "BK0738",
+      "stock_count": 4
+    },
+    "BK1363": {
+      "code": "BK1363",
+      "name": "信托",
+      "rank": 3,
+      "parent": "BK0738",
+      "stock_count": 3
+    },
+    "BK1364": {
+      "code": "BK1364",
+      "name": "资产管理",
+      "rank": 3,
+      "parent": "BK0738",
+      "stock_count": 4
+    },
+    "BK1365": {
+      "code": "BK1365",
+      "name": "租赁",
+      "rank": 3,
+      "parent": "BK0738",
+      "stock_count": 3
+    },
+    "BK1366": {
+      "code": "BK1366",
+      "name": "证券Ⅲ",
+      "rank": 3,
+      "parent": "BK0473",
+      "stock_count": 48
+    },
+    "BK1367": {
+      "code": "BK1367",
+      "name": "板材",
+      "rank": 3,
+      "parent": "BK1226",
+      "stock_count": 18
+    },
+    "BK1368": {
+      "code": "BK1368",
+      "name": "钢铁管材",
+      "rank": 3,
+      "parent": "BK1226",
+      "stock_count": 3
+    },
+    "BK1369": {
+      "code": "BK1369",
+      "name": "长材",
+      "rank": 3,
+      "parent": "BK1226",
+      "stock_count": 3
+    },
+    "BK1370": {
+      "code": "BK1370",
+      "name": "特钢Ⅲ",
+      "rank": 3,
+      "parent": "BK1227",
+      "stock_count": 12
+    },
+    "BK1371": {
+      "code": "BK1371",
+      "name": "铁矿石",
+      "rank": 3,
+      "parent": "BK1228",
+      "stock_count": 6
+    },
+    "BK1372": {
+      "code": "BK1372",
+      "name": "冶钢辅料",
+      "rank": 3,
+      "parent": "BK1228",
+      "stock_count": 4
+    },
+    "BK1373": {
+      "code": "BK1373",
+      "name": "电能综合服务",
+      "rank": 3,
+      "parent": "BK0428",
+      "stock_count": 15
+    },
+    "BK1374": {
+      "code": "BK1374",
+      "name": "风力发电",
+      "rank": 3,
+      "parent": "BK0428",
+      "stock_count": 16
+    },
+    "BK1375": {
+      "code": "BK1375",
+      "name": "光伏发电",
+      "rank": 3,
+      "parent": "BK0428",
+      "stock_count": 13
+    },
+    "BK1376": {
+      "code": "BK1376",
+      "name": "核力发电",
+      "rank": 3,
+      "parent": "BK0428",
+      "stock_count": 3
+    },
+    "BK1377": {
+      "code": "BK1377",
+      "name": "火力发电",
+      "rank": 3,
+      "parent": "BK0428",
+      "stock_count": 34
+    },
+    "BK1378": {
+      "code": "BK1378",
+      "name": "其他能源发电",
+      "rank": 3,
+      "parent": "BK0428",
+      "stock_count": 2
+    },
+    "BK1379": {
+      "code": "BK1379",
+      "name": "热力服务",
+      "rank": 3,
+      "parent": "BK0428",
+      "stock_count": 18
+    },
+    "BK1380": {
+      "code": "BK1380",
+      "name": "水力发电",
+      "rank": 3,
+      "parent": "BK0428",
+      "stock_count": 11
+    },
+    "BK1381": {
+      "code": "BK1381",
+      "name": "燃气Ⅲ",
+      "rank": 3,
+      "parent": "BK1028",
+      "stock_count": 31
+    },
+    "BK1382": {
+      "code": "BK1382",
+      "name": "地面兵装Ⅲ",
+      "rank": 3,
+      "parent": "BK1229",
+      "stock_count": 12
+    },
+    "BK1383": {
+      "code": "BK1383",
+      "name": "航海装备Ⅲ",
+      "rank": 3,
+      "parent": "BK1230",
+      "stock_count": 10
+    },
+    "BK1384": {
+      "code": "BK1384",
+      "name": "航空装备Ⅲ",
+      "rank": 3,
+      "parent": "BK1231",
+      "stock_count": 49
+    },
+    "BK1385": {
+      "code": "BK1385",
+      "name": "航天装备Ⅲ",
+      "rank": 3,
+      "parent": "BK1232",
+      "stock_count": 9
+    },
+    "BK1386": {
+      "code": "BK1386",
+      "name": "军工电子Ⅲ",
+      "rank": 3,
+      "parent": "BK1233",
+      "stock_count": 61
+    },
+    "BK1387": {
+      "code": "BK1387",
+      "name": "环保设备Ⅲ",
+      "rank": 3,
+      "parent": "BK1234",
+      "stock_count": 26
+    },
+    "BK1388": {
+      "code": "BK1388",
+      "name": "大气治理",
+      "rank": 3,
+      "parent": "BK1235",
+      "stock_count": 7
+    },
+    "BK1389": {
+      "code": "BK1389",
+      "name": "固废治理",
+      "rank": 3,
+      "parent": "BK1235",
+      "stock_count": 35
+    },
+    "BK1390": {
+      "code": "BK1390",
+      "name": "水务及水治理",
+      "rank": 3,
+      "parent": "BK1235",
+      "stock_count": 51
+    },
+    "BK1391": {
+      "code": "BK1391",
+      "name": "综合环境治理",
+      "rank": 3,
+      "parent": "BK1235",
+      "stock_count": 15
+    },
+    "BK1392": {
+      "code": "BK1392",
+      "name": "工程机械器件",
+      "rank": 3,
+      "parent": "BK0739",
+      "stock_count": 13
+    },
+    "BK1393": {
+      "code": "BK1393",
+      "name": "工程机械整机",
+      "rank": 3,
+      "parent": "BK0739",
+      "stock_count": 22
+    },
+    "BK1394": {
+      "code": "BK1394",
+      "name": "轨交设备Ⅲ",
+      "rank": 3,
+      "parent": "BK1236",
+      "stock_count": 31
+    },
+    "BK1395": {
+      "code": "BK1395",
+      "name": "机床工具",
+      "rank": 3,
+      "parent": "BK0545",
+      "stock_count": 20
+    },
+    "BK1396": {
+      "code": "BK1396",
+      "name": "金属制品",
+      "rank": 3,
+      "parent": "BK0545",
+      "stock_count": 82
+    },
+    "BK1397": {
+      "code": "BK1397",
+      "name": "磨具磨料",
+      "rank": 3,
+      "parent": "BK0545",
+      "stock_count": 14
+    },
+    "BK1398": {
+      "code": "BK1398",
+      "name": "其他通用设备",
+      "rank": 3,
+      "parent": "BK0545",
+      "stock_count": 57
+    },
+    "BK1400": {
+      "code": "BK1400",
+      "name": "制冷空调设备",
+      "rank": 3,
+      "parent": "BK0545",
+      "stock_count": 20
+    },
+    "BK1401": {
+      "code": "BK1401",
+      "name": "纺织服装设备",
+      "rank": 3,
+      "parent": "BK0910",
+      "stock_count": 14
+    },
+    "BK1402": {
+      "code": "BK1402",
+      "name": "楼宇设备",
+      "rank": 3,
+      "parent": "BK0910",
+      "stock_count": 16
+    },
+    "BK1403": {
+      "code": "BK1403",
+      "name": "能源及重型设备",
+      "rank": 3,
+      "parent": "BK0910",
+      "stock_count": 65
+    },
+    "BK1404": {
+      "code": "BK1404",
+      "name": "农用机械",
+      "rank": 3,
+      "parent": "BK0910",
+      "stock_count": 10
+    },
+    "BK1405": {
+      "code": "BK1405",
+      "name": "其他专用设备",
+      "rank": 3,
+      "parent": "BK0910",
+      "stock_count": 92
+    },
+    "BK1406": {
+      "code": "BK1406",
+      "name": "印刷包装机械",
+      "rank": 3,
+      "parent": "BK0910",
+      "stock_count": 12
+    },
+    "BK1407": {
+      "code": "BK1407",
+      "name": "工控设备",
+      "rank": 3,
+      "parent": "BK1237",
+      "stock_count": 32
+    },
+    "BK1408": {
+      "code": "BK1408",
+      "name": "机器人",
+      "rank": 3,
+      "parent": "BK1237",
+      "stock_count": 22
+    },
+    "BK1409": {
+      "code": "BK1409",
+      "name": "激光设备",
+      "rank": 3,
+      "parent": "BK1237",
+      "stock_count": 12
+    },
+    "BK1410": {
+      "code": "BK1410",
+      "name": "其他自动化设备",
+      "rank": 3,
+      "parent": "BK1237",
+      "stock_count": 30
+    },
+    "BK1411": {
+      "code": "BK1411",
+      "name": "非金属材料Ⅲ",
+      "rank": 3,
+      "parent": "BK1020",
+      "stock_count": 16
+    },
+    "BK1412": {
+      "code": "BK1412",
+      "name": "氨纶",
+      "rank": 3,
+      "parent": "BK0471",
+      "stock_count": 1
+    },
+    "BK1413": {
+      "code": "BK1413",
+      "name": "涤纶",
+      "rank": 3,
+      "parent": "BK0471",
+      "stock_count": 10
+    },
+    "BK1414": {
+      "code": "BK1414",
+      "name": "锦纶",
+      "rank": 3,
+      "parent": "BK0471",
+      "stock_count": 5
+    },
+    "BK1415": {
+      "code": "BK1415",
+      "name": "其他化学纤维",
+      "rank": 3,
+      "parent": "BK0471",
+      "stock_count": 8
+    },
+    "BK1416": {
+      "code": "BK1416",
+      "name": "粘胶",
+      "rank": 3,
+      "parent": "BK0471",
+      "stock_count": 3
+    },
+    "BK1417": {
+      "code": "BK1417",
+      "name": "纯碱",
+      "rank": 3,
+      "parent": "BK1019",
+      "stock_count": 5
+    },
+    "BK1418": {
+      "code": "BK1418",
+      "name": "氯碱",
+      "rank": 3,
+      "parent": "BK1019",
+      "stock_count": 15
+    },
+    "BK1419": {
+      "code": "BK1419",
+      "name": "煤化工",
+      "rank": 3,
+      "parent": "BK1019",
+      "stock_count": 10
+    },
+    "BK1420": {
+      "code": "BK1420",
+      "name": "其他化学原料",
+      "rank": 3,
+      "parent": "BK1019",
+      "stock_count": 18
+    },
+    "BK1421": {
+      "code": "BK1421",
+      "name": "钛白粉",
+      "rank": 3,
+      "parent": "BK1019",
+      "stock_count": 6
+    },
+    "BK1422": {
+      "code": "BK1422",
+      "name": "无机盐",
+      "rank": 3,
+      "parent": "BK1019",
+      "stock_count": 11
+    },
+    "BK1423": {
+      "code": "BK1423",
+      "name": "纺织化学制品",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 13
+    },
+    "BK1424": {
+      "code": "BK1424",
+      "name": "氟化工",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 10
+    },
+    "BK1425": {
+      "code": "BK1425",
+      "name": "胶黏剂及胶带",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 6
+    },
+    "BK1426": {
+      "code": "BK1426",
+      "name": "聚氨酯",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 10
+    },
+    "BK1427": {
+      "code": "BK1427",
+      "name": "民爆制品",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 13
+    },
+    "BK1428": {
+      "code": "BK1428",
+      "name": "其他化学制品",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 81
+    },
+    "BK1429": {
+      "code": "BK1429",
+      "name": "食品及饲料添加剂",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 25
+    },
+    "BK1430": {
+      "code": "BK1430",
+      "name": "涂料油墨",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 18
+    },
+    "BK1431": {
+      "code": "BK1431",
+      "name": "有机硅",
+      "rank": 3,
+      "parent": "BK0538",
+      "stock_count": 10
+    },
+    "BK1432": {
+      "code": "BK1432",
+      "name": "氮肥",
+      "rank": 3,
+      "parent": "BK0731",
+      "stock_count": 6
+    },
+    "BK1433": {
+      "code": "BK1433",
+      "name": "复合肥",
+      "rank": 3,
+      "parent": "BK0731",
+      "stock_count": 10
+    },
+    "BK1434": {
+      "code": "BK1434",
+      "name": "钾肥",
+      "rank": 3,
+      "parent": "BK0731",
+      "stock_count": 4
+    },
+    "BK1435": {
+      "code": "BK1435",
+      "name": "磷肥及磷化工",
+      "rank": 3,
+      "parent": "BK0731",
+      "stock_count": 9
+    },
+    "BK1436": {
+      "code": "BK1436",
+      "name": "农药",
+      "rank": 3,
+      "parent": "BK0731",
+      "stock_count": 34
+    },
+    "BK1437": {
+      "code": "BK1437",
+      "name": "改性塑料",
+      "rank": 3,
+      "parent": "BK0454",
+      "stock_count": 23
+    },
+    "BK1438": {
+      "code": "BK1438",
+      "name": "合成树脂",
+      "rank": 3,
+      "parent": "BK0454",
+      "stock_count": 13
+    },
+    "BK1439": {
+      "code": "BK1439",
+      "name": "膜材料",
+      "rank": 3,
+      "parent": "BK0454",
+      "stock_count": 21
+    },
+    "BK1440": {
+      "code": "BK1440",
+      "name": "其他塑料制品",
+      "rank": 3,
+      "parent": "BK0454",
+      "stock_count": 21
+    },
+    "BK1441": {
+      "code": "BK1441",
+      "name": "其他橡胶制品",
+      "rank": 3,
+      "parent": "BK1018",
+      "stock_count": 15
+    },
+    "BK1442": {
+      "code": "BK1442",
+      "name": "炭黑",
+      "rank": 3,
+      "parent": "BK1018",
+      "stock_count": 6
+    },
+    "BK1443": {
+      "code": "BK1443",
+      "name": "橡胶助剂",
+      "rank": 3,
+      "parent": "BK1018",
+      "stock_count": 2
+    },
+    "BK1444": {
+      "code": "BK1444",
+      "name": "IT服务Ⅲ",
+      "rank": 3,
+      "parent": "BK1238",
+      "stock_count": 137
+    },
+    "BK1445": {
+      "code": "BK1445",
+      "name": "安防设备",
+      "rank": 3,
+      "parent": "BK0735",
+      "stock_count": 26
+    },
+    "BK1446": {
+      "code": "BK1446",
+      "name": "其他计算机设备",
+      "rank": 3,
+      "parent": "BK0735",
+      "stock_count": 63
+    },
+    "BK1447": {
+      "code": "BK1447",
+      "name": "垂直应用软件",
+      "rank": 3,
+      "parent": "BK0737",
+      "stock_count": 100
+    },
+    "BK1448": {
+      "code": "BK1448",
+      "name": "横向通用软件",
+      "rank": 3,
+      "parent": "BK0737",
+      "stock_count": 34
+    },
+    "BK1449": {
+      "code": "BK1449",
+      "name": "冰洗",
+      "rank": 3,
+      "parent": "BK1239",
+      "stock_count": 8
+    },
+    "BK1450": {
+      "code": "BK1450",
+      "name": "空调",
+      "rank": 3,
+      "parent": "BK1239",
+      "stock_count": 4
+    },
+    "BK1451": {
+      "code": "BK1451",
+      "name": "厨房电器",
+      "rank": 3,
+      "parent": "BK1240",
+      "stock_count": 6
+    },
+    "BK1452": {
+      "code": "BK1452",
+      "name": "卫浴电器",
+      "rank": 3,
+      "parent": "BK1240",
+      "stock_count": 3
+    },
+    "BK1453": {
+      "code": "BK1453",
+      "name": "彩电",
+      "rank": 3,
+      "parent": "BK1241",
+      "stock_count": 4
+    },
+    "BK1454": {
+      "code": "BK1454",
+      "name": "其他黑色家电",
+      "rank": 3,
+      "parent": "BK1241",
+      "stock_count": 5
+    },
+    "BK1455": {
+      "code": "BK1455",
+      "name": "家电零部件Ⅲ",
+      "rank": 3,
+      "parent": "BK1242",
+      "stock_count": 36
+    },
+    "BK1456": {
+      "code": "BK1456",
+      "name": "其他家电Ⅲ",
+      "rank": 3,
+      "parent": "BK1243",
+      "stock_count": 3
+    },
+    "BK1457": {
+      "code": "BK1457",
+      "name": "厨房小家电",
+      "rank": 3,
+      "parent": "BK1244",
+      "stock_count": 11
+    },
+    "BK1458": {
+      "code": "BK1458",
+      "name": "个护小家电",
+      "rank": 3,
+      "parent": "BK1244",
+      "stock_count": 4
+    },
+    "BK1459": {
+      "code": "BK1459",
+      "name": "清洁小家电",
+      "rank": 3,
+      "parent": "BK1244",
+      "stock_count": 9
+    },
+    "BK1460": {
+      "code": "BK1460",
+      "name": "照明设备Ⅲ",
+      "rank": 3,
+      "parent": "BK1245",
+      "stock_count": 15
+    },
+    "BK1461": {
+      "code": "BK1461",
+      "name": "玻璃制造",
+      "rank": 3,
+      "parent": "BK0546",
+      "stock_count": 9
+    },
+    "BK1462": {
+      "code": "BK1462",
+      "name": "玻纤制造",
+      "rank": 3,
+      "parent": "BK0546",
+      "stock_count": 8
+    },
+    "BK1463": {
+      "code": "BK1463",
+      "name": "水泥制品",
+      "rank": 3,
+      "parent": "BK0424",
+      "stock_count": 9
+    },
+    "BK1464": {
+      "code": "BK1464",
+      "name": "水泥制造",
+      "rank": 3,
+      "parent": "BK0424",
+      "stock_count": 14
+    },
+    "BK1465": {
+      "code": "BK1465",
+      "name": "防水材料",
+      "rank": 3,
+      "parent": "BK0476",
+      "stock_count": 3
+    },
+    "BK1466": {
+      "code": "BK1466",
+      "name": "管材",
+      "rank": 3,
+      "parent": "BK0476",
+      "stock_count": 7
+    },
+    "BK1467": {
+      "code": "BK1467",
+      "name": "耐火材料",
+      "rank": 3,
+      "parent": "BK0476",
+      "stock_count": 9
+    },
+    "BK1468": {
+      "code": "BK1468",
+      "name": "其他建材Ⅲ",
+      "rank": 3,
+      "parent": "BK0476",
+      "stock_count": 17
+    },
+    "BK1469": {
+      "code": "BK1469",
+      "name": "涂料",
+      "rank": 3,
+      "parent": "BK0476",
+      "stock_count": 2
+    },
+    "BK1470": {
+      "code": "BK1470",
+      "name": "房屋建设Ⅲ",
+      "rank": 3,
+      "parent": "BK1246",
+      "stock_count": 8
+    },
+    "BK1471": {
+      "code": "BK1471",
+      "name": "工程咨询服务Ⅲ",
+      "rank": 3,
+      "parent": "BK0726",
+      "stock_count": 45
+    },
+    "BK1472": {
+      "code": "BK1472",
+      "name": "基建市政工程",
+      "rank": 3,
+      "parent": "BK1247",
+      "stock_count": 28
+    },
+    "BK1473": {
+      "code": "BK1473",
+      "name": "园林工程",
+      "rank": 3,
+      "parent": "BK1247",
+      "stock_count": 16
+    },
+    "BK1474": {
+      "code": "BK1474",
+      "name": "钢结构",
+      "rank": 3,
+      "parent": "BK1248",
+      "stock_count": 11
+    },
+    "BK1475": {
+      "code": "BK1475",
+      "name": "国际工程",
+      "rank": 3,
+      "parent": "BK1248",
+      "stock_count": 4
+    },
+    "BK1476": {
+      "code": "BK1476",
+      "name": "化学工程",
+      "rank": 3,
+      "parent": "BK1248",
+      "stock_count": 6
+    },
+    "BK1477": {
+      "code": "BK1477",
+      "name": "其他专业工程",
+      "rank": 3,
+      "parent": "BK1248",
+      "stock_count": 19
+    },
+    "BK1478": {
+      "code": "BK1478",
+      "name": "装修装饰Ⅲ",
+      "rank": 3,
+      "parent": "BK0725",
+      "stock_count": 21
+    },
+    "BK1479": {
+      "code": "BK1479",
+      "name": "航空运输",
+      "rank": 3,
+      "parent": "BK0420",
+      "stock_count": 9
+    },
+    "BK1480": {
+      "code": "BK1480",
+      "name": "机场",
+      "rank": 3,
+      "parent": "BK0420",
+      "stock_count": 5
+    },
+    "BK1481": {
+      "code": "BK1481",
+      "name": "港口",
+      "rank": 3,
+      "parent": "BK0450",
+      "stock_count": 17
+    },
+    "BK1482": {
+      "code": "BK1482",
+      "name": "航运",
+      "rank": 3,
+      "parent": "BK0450",
+      "stock_count": 20
+    },
+    "BK1483": {
+      "code": "BK1483",
+      "name": "高速公路",
+      "rank": 3,
+      "parent": "BK0421",
+      "stock_count": 21
+    },
+    "BK1484": {
+      "code": "BK1484",
+      "name": "公交",
+      "rank": 3,
+      "parent": "BK0421",
+      "stock_count": 8
+    },
+    "BK1485": {
+      "code": "BK1485",
+      "name": "铁路运输",
+      "rank": 3,
+      "parent": "BK0421",
+      "stock_count": 7
+    },
+    "BK1486": {
+      "code": "BK1486",
+      "name": "仓储物流",
+      "rank": 3,
+      "parent": "BK0422",
+      "stock_count": 6
+    },
+    "BK1487": {
+      "code": "BK1487",
+      "name": "公路货运",
+      "rank": 3,
+      "parent": "BK0422",
+      "stock_count": 4
+    },
+    "BK1488": {
+      "code": "BK1488",
+      "name": "跨境物流",
+      "rank": 3,
+      "parent": "BK0422",
+      "stock_count": 14
+    },
+    "BK1489": {
+      "code": "BK1489",
+      "name": "快递",
+      "rank": 3,
+      "parent": "BK0422",
+      "stock_count": 4
+    },
+    "BK1490": {
+      "code": "BK1490",
+      "name": "原材料供应链服务",
+      "rank": 3,
+      "parent": "BK0422",
+      "stock_count": 12
+    },
+    "BK1491": {
+      "code": "BK1491",
+      "name": "端到端供应链服务",
+      "rank": 3,
+      "parent": "BK0422",
+      "stock_count": 7
+    },
+    "BK1492": {
+      "code": "BK1492",
+      "name": "焦炭Ⅲ",
+      "rank": 3,
+      "parent": "BK1249",
+      "stock_count": 7
+    },
+    "BK1493": {
+      "code": "BK1493",
+      "name": "动力煤",
+      "rank": 3,
+      "parent": "BK1250",
+      "stock_count": 17
+    },
+    "BK1494": {
+      "code": "BK1494",
+      "name": "焦煤",
+      "rank": 3,
+      "parent": "BK1250",
+      "stock_count": 10
+    },
+    "BK1495": {
+      "code": "BK1495",
+      "name": "生活用纸",
+      "rank": 3,
+      "parent": "BK1251",
+      "stock_count": 9
+    },
+    "BK1496": {
+      "code": "BK1496",
+      "name": "洗护用品",
+      "rank": 3,
+      "parent": "BK1251",
+      "stock_count": 4
+    },
+    "BK1497": {
+      "code": "BK1497",
+      "name": "化妆品制造及其他",
+      "rank": 3,
+      "parent": "BK1252",
+      "stock_count": 8
+    },
+    "BK1498": {
+      "code": "BK1498",
+      "name": "品牌化妆品",
+      "rank": 3,
+      "parent": "BK1252",
+      "stock_count": 8
+    },
+    "BK1499": {
+      "code": "BK1499",
+      "name": "医美服务",
+      "rank": 3,
+      "parent": "BK1253",
+      "stock_count": 2
+    },
+    "BK1500": {
+      "code": "BK1500",
+      "name": "医美耗材",
+      "rank": 3,
+      "parent": "BK1253",
+      "stock_count": 3
+    },
+    "BK1501": {
+      "code": "BK1501",
+      "name": "动物保健Ⅲ",
+      "rank": 3,
+      "parent": "BK1254",
+      "stock_count": 12
+    },
+    "BK1502": {
+      "code": "BK1502",
+      "name": "林业Ⅲ",
+      "rank": 3,
+      "parent": "BK1255",
+      "stock_count": 4
+    },
+    "BK1503": {
+      "code": "BK1503",
+      "name": "果蔬加工",
+      "rank": 3,
+      "parent": "BK1256",
+      "stock_count": 6
+    },
+    "BK1504": {
+      "code": "BK1504",
+      "name": "粮油加工",
+      "rank": 3,
+      "parent": "BK1256",
+      "stock_count": 9
+    },
+    "BK1505": {
+      "code": "BK1505",
+      "name": "其他农产品加工",
+      "rank": 3,
+      "parent": "BK1256",
+      "stock_count": 13
+    },
+    "BK1506": {
+      "code": "BK1506",
+      "name": "农业综合Ⅲ",
+      "rank": 3,
+      "parent": "BK1257",
+      "stock_count": 3
+    },
+    "BK1507": {
+      "code": "BK1507",
+      "name": "宠物食品",
+      "rank": 3,
+      "parent": "BK1258",
+      "stock_count": 4
+    },
+    "BK1508": {
+      "code": "BK1508",
+      "name": "畜禽饲料",
+      "rank": 3,
+      "parent": "BK1258",
+      "stock_count": 9
+    },
+    "BK1509": {
+      "code": "BK1509",
+      "name": "水产饲料",
+      "rank": 3,
+      "parent": "BK1258",
+      "stock_count": 4
+    },
+    "BK1510": {
+      "code": "BK1510",
+      "name": "其他养殖",
+      "rank": 3,
+      "parent": "BK1259",
+      "stock_count": 3
+    },
+    "BK1511": {
+      "code": "BK1511",
+      "name": "肉鸡养殖",
+      "rank": 3,
+      "parent": "BK1259",
+      "stock_count": 8
+    },
+    "BK1512": {
+      "code": "BK1512",
+      "name": "生猪养殖",
+      "rank": 3,
+      "parent": "BK1259",
+      "stock_count": 11
+    },
+    "BK1513": {
+      "code": "BK1513",
+      "name": "海洋捕捞",
+      "rank": 3,
+      "parent": "BK1260",
+      "stock_count": 3
+    },
+    "BK1514": {
+      "code": "BK1514",
+      "name": "水产养殖",
+      "rank": 3,
+      "parent": "BK1260",
+      "stock_count": 4
+    },
+    "BK1515": {
+      "code": "BK1515",
+      "name": "粮食种植",
+      "rank": 3,
+      "parent": "BK1261",
+      "stock_count": 2
+    },
+    "BK1516": {
+      "code": "BK1516",
+      "name": "其他种植业",
+      "rank": 3,
+      "parent": "BK1261",
+      "stock_count": 5
+    },
+    "BK1517": {
+      "code": "BK1517",
+      "name": "食用菌",
+      "rank": 3,
+      "parent": "BK1261",
+      "stock_count": 4
+    },
+    "BK1518": {
+      "code": "BK1518",
+      "name": "种子",
+      "rank": 3,
+      "parent": "BK1261",
+      "stock_count": 10
+    },
+    "BK1519": {
+      "code": "BK1519",
+      "name": "电动乘用车",
+      "rank": 3,
+      "parent": "BK1262",
+      "stock_count": 3
+    },
+    "BK1520": {
+      "code": "BK1520",
+      "name": "综合乘用车",
+      "rank": 3,
+      "parent": "BK1262",
+      "stock_count": 6
+    },
+    "BK1521": {
+      "code": "BK1521",
+      "name": "摩托车",
+      "rank": 3,
+      "parent": "BK1263",
+      "stock_count": 9
+    },
+    "BK1522": {
+      "code": "BK1522",
+      "name": "其他运输设备",
+      "rank": 3,
+      "parent": "BK1263",
+      "stock_count": 11
+    },
+    "BK1523": {
+      "code": "BK1523",
+      "name": "汽车经销商",
+      "rank": 3,
+      "parent": "BK1016",
+      "stock_count": 6
+    },
+    "BK1524": {
+      "code": "BK1524",
+      "name": "汽车综合服务",
+      "rank": 3,
+      "parent": "BK1016",
+      "stock_count": 3
+    },
+    "BK1525": {
+      "code": "BK1525",
+      "name": "车身附件及饰件",
+      "rank": 3,
+      "parent": "BK0481",
+      "stock_count": 45
+    },
+    "BK1526": {
+      "code": "BK1526",
+      "name": "底盘与发动机系统",
+      "rank": 3,
+      "parent": "BK0481",
+      "stock_count": 118
+    },
+    "BK1527": {
+      "code": "BK1527",
+      "name": "轮胎轮毂",
+      "rank": 3,
+      "parent": "BK0481",
+      "stock_count": 21
+    },
+    "BK1528": {
+      "code": "BK1528",
+      "name": "其他汽车零部件",
+      "rank": 3,
+      "parent": "BK0481",
+      "stock_count": 56
+    },
+    "BK1529": {
+      "code": "BK1529",
+      "name": "汽车电子电气系统",
+      "rank": 3,
+      "parent": "BK0481",
+      "stock_count": 42
+    },
+    "BK1530": {
+      "code": "BK1530",
+      "name": "商用载货车",
+      "rank": 3,
+      "parent": "BK1264",
+      "stock_count": 9
+    },
+    "BK1531": {
+      "code": "BK1531",
+      "name": "商用载客车",
+      "rank": 3,
+      "parent": "BK1264",
+      "stock_count": 5
+    },
+    "BK1532": {
+      "code": "BK1532",
+      "name": "金属包装",
+      "rank": 3,
+      "parent": "BK1265",
+      "stock_count": 7
+    },
+    "BK1533": {
+      "code": "BK1533",
+      "name": "塑料包装",
+      "rank": 3,
+      "parent": "BK1265",
+      "stock_count": 9
+    },
+    "BK1534": {
+      "code": "BK1534",
+      "name": "印刷",
+      "rank": 3,
+      "parent": "BK1265",
+      "stock_count": 4
+    },
+    "BK1535": {
+      "code": "BK1535",
+      "name": "纸包装",
+      "rank": 3,
+      "parent": "BK1265",
+      "stock_count": 21
+    },
+    "BK1536": {
+      "code": "BK1536",
+      "name": "综合包装",
+      "rank": 3,
+      "parent": "BK1265",
+      "stock_count": 6
+    },
+    "BK1537": {
+      "code": "BK1537",
+      "name": "成品家居",
+      "rank": 3,
+      "parent": "BK0440",
+      "stock_count": 17
+    },
+    "BK1538": {
+      "code": "BK1538",
+      "name": "瓷砖地板",
+      "rank": 3,
+      "parent": "BK0440",
+      "stock_count": 12
+    },
+    "BK1539": {
+      "code": "BK1539",
+      "name": "定制家居",
+      "rank": 3,
+      "parent": "BK0440",
+      "stock_count": 16
+    },
+    "BK1540": {
+      "code": "BK1540",
+      "name": "其他家居用品",
+      "rank": 3,
+      "parent": "BK0440",
+      "stock_count": 24
+    },
+    "BK1541": {
+      "code": "BK1541",
+      "name": "卫浴制品",
+      "rank": 3,
+      "parent": "BK0440",
+      "stock_count": 7
+    },
+    "BK1542": {
+      "code": "BK1542",
+      "name": "文化用品",
+      "rank": 3,
+      "parent": "BK1266",
+      "stock_count": 5
+    },
+    "BK1543": {
+      "code": "BK1543",
+      "name": "娱乐用品",
+      "rank": 3,
+      "parent": "BK1266",
+      "stock_count": 16
+    },
+    "BK1544": {
+      "code": "BK1544",
+      "name": "大宗用纸",
+      "rank": 3,
+      "parent": "BK1267",
+      "stock_count": 12
+    },
+    "BK1545": {
+      "code": "BK1545",
+      "name": "特种纸",
+      "rank": 3,
+      "parent": "BK1267",
+      "stock_count": 14
+    },
+    "BK1546": {
+      "code": "BK1546",
+      "name": "电商服务",
+      "rank": 3,
+      "parent": "BK1268",
+      "stock_count": 8
+    },
+    "BK1547": {
+      "code": "BK1547",
+      "name": "跨境电商",
+      "rank": 3,
+      "parent": "BK1268",
+      "stock_count": 8
+    },
+    "BK1548": {
+      "code": "BK1548",
+      "name": "综合电商",
+      "rank": 3,
+      "parent": "BK1268",
+      "stock_count": 2
+    },
+    "BK1549": {
+      "code": "BK1549",
+      "name": "旅游零售Ⅲ",
+      "rank": 3,
+      "parent": "BK1269",
+      "stock_count": 2
+    },
+    "BK1550": {
+      "code": "BK1550",
+      "name": "贸易Ⅲ",
+      "rank": 3,
+      "parent": "BK0484",
+      "stock_count": 14
+    },
+    "BK1551": {
+      "code": "BK1551",
+      "name": "百货",
+      "rank": 3,
+      "parent": "BK0482",
+      "stock_count": 19
+    },
+    "BK1552": {
+      "code": "BK1552",
+      "name": "超市",
+      "rank": 3,
+      "parent": "BK0482",
+      "stock_count": 7
+    },
+    "BK1553": {
+      "code": "BK1553",
+      "name": "多业态零售",
+      "rank": 3,
+      "parent": "BK0482",
+      "stock_count": 16
+    },
+    "BK1554": {
+      "code": "BK1554",
+      "name": "商业物业经营",
+      "rank": 3,
+      "parent": "BK0482",
+      "stock_count": 18
+    },
+    "BK1555": {
+      "code": "BK1555",
+      "name": "专业连锁Ⅲ",
+      "rank": 3,
+      "parent": "BK1270",
+      "stock_count": 7
+    },
+    "BK1556": {
+      "code": "BK1556",
+      "name": "教育运营及其他",
+      "rank": 3,
+      "parent": "BK0740",
+      "stock_count": 2
+    },
+    "BK1557": {
+      "code": "BK1557",
+      "name": "培训教育",
+      "rank": 3,
+      "parent": "BK0740",
+      "stock_count": 12
+    },
+    "BK1558": {
+      "code": "BK1558",
+      "name": "学历教育",
+      "rank": 3,
+      "parent": "BK0740",
+      "stock_count": 3
+    },
+    "BK1559": {
+      "code": "BK1559",
+      "name": "餐饮",
+      "rank": 3,
+      "parent": "BK1271",
+      "stock_count": 4
+    },
+    "BK1560": {
+      "code": "BK1560",
+      "name": "酒店",
+      "rank": 3,
+      "parent": "BK1271",
+      "stock_count": 6
+    },
+    "BK1561": {
+      "code": "BK1561",
+      "name": "旅游综合",
+      "rank": 3,
+      "parent": "BK1272",
+      "stock_count": 9
+    },
+    "BK1562": {
+      "code": "BK1562",
+      "name": "人工景区",
+      "rank": 3,
+      "parent": "BK1272",
+      "stock_count": 5
+    },
+    "BK1563": {
+      "code": "BK1563",
+      "name": "自然景区",
+      "rank": 3,
+      "parent": "BK1272",
+      "stock_count": 13
+    },
+    "BK1564": {
+      "code": "BK1564",
+      "name": "体育Ⅲ",
+      "rank": 3,
+      "parent": "BK1273",
+      "stock_count": 3
+    },
+    "BK1565": {
+      "code": "BK1565",
+      "name": "会展服务",
+      "rank": 3,
+      "parent": "BK1043",
+      "stock_count": 3
+    },
+    "BK1566": {
+      "code": "BK1566",
+      "name": "检测服务",
+      "rank": 3,
+      "parent": "BK1043",
+      "stock_count": 23
+    },
+    "BK1567": {
+      "code": "BK1567",
+      "name": "其他专业服务",
+      "rank": 3,
+      "parent": "BK1043",
+      "stock_count": 4
+    },
+    "BK1568": {
+      "code": "BK1568",
+      "name": "人力资源服务",
+      "rank": 3,
+      "parent": "BK1043",
+      "stock_count": 3
+    },
+    "BK1569": {
+      "code": "BK1569",
+      "name": "炼油化工",
+      "rank": 3,
+      "parent": "BK1274",
+      "stock_count": 10
+    },
+    "BK1570": {
+      "code": "BK1570",
+      "name": "其他石化",
+      "rank": 3,
+      "parent": "BK1274",
+      "stock_count": 14
+    },
+    "BK1571": {
+      "code": "BK1571",
+      "name": "油品石化贸易",
+      "rank": 3,
+      "parent": "BK1274",
+      "stock_count": 6
+    },
+    "BK1572": {
+      "code": "BK1572",
+      "name": "油气及炼化工程",
+      "rank": 3,
+      "parent": "BK1275",
+      "stock_count": 6
+    },
+    "BK1573": {
+      "code": "BK1573",
+      "name": "油田服务",
+      "rank": 3,
+      "parent": "BK1275",
+      "stock_count": 8
+    },
+    "BK1574": {
+      "code": "BK1574",
+      "name": "油气开采Ⅲ",
+      "rank": 3,
+      "parent": "BK1276",
+      "stock_count": 5
+    },
+    "BK1575": {
+      "code": "BK1575",
+      "name": "白酒Ⅲ",
+      "rank": 3,
+      "parent": "BK1277",
+      "stock_count": 20
+    },
+    "BK1576": {
+      "code": "BK1576",
+      "name": "调味发酵品Ⅲ",
+      "rank": 3,
+      "parent": "BK1278",
+      "stock_count": 15
+    },
+    "BK1577": {
+      "code": "BK1577",
+      "name": "啤酒",
+      "rank": 3,
+      "parent": "BK1279",
+      "stock_count": 7
+    },
+    "BK1578": {
+      "code": "BK1578",
+      "name": "其他酒类",
+      "rank": 3,
+      "parent": "BK1279",
+      "stock_count": 11
+    },
+    "BK1579": {
+      "code": "BK1579",
+      "name": "保健品",
+      "rank": 3,
+      "parent": "BK1280",
+      "stock_count": 9
+    },
+    "BK1580": {
+      "code": "BK1580",
+      "name": "肉制品",
+      "rank": 3,
+      "parent": "BK1280",
+      "stock_count": 7
+    },
+    "BK1581": {
+      "code": "BK1581",
+      "name": "预加工食品",
+      "rank": 3,
+      "parent": "BK1280",
+      "stock_count": 11
+    },
+    "BK1582": {
+      "code": "BK1582",
+      "name": "烘焙食品",
+      "rank": 3,
+      "parent": "BK1281",
+      "stock_count": 9
+    },
+    "BK1583": {
+      "code": "BK1583",
+      "name": "零食",
+      "rank": 3,
+      "parent": "BK1281",
+      "stock_count": 11
+    },
+    "BK1584": {
+      "code": "BK1584",
+      "name": "熟食",
+      "rank": 3,
+      "parent": "BK1281",
+      "stock_count": 3
+    },
+    "BK1585": {
+      "code": "BK1585",
+      "name": "乳品",
+      "rank": 3,
+      "parent": "BK1282",
+      "stock_count": 21
+    },
+    "BK1586": {
+      "code": "BK1586",
+      "name": "软饮料",
+      "rank": 3,
+      "parent": "BK1282",
+      "stock_count": 8
+    },
+    "BK1587": {
+      "code": "BK1587",
+      "name": "电信运营商",
+      "rank": 3,
+      "parent": "BK0736",
+      "stock_count": 3
+    },
+    "BK1588": {
+      "code": "BK1588",
+      "name": "通信工程及服务",
+      "rank": 3,
+      "parent": "BK0736",
+      "stock_count": 18
+    },
+    "BK1589": {
+      "code": "BK1589",
+      "name": "通信应用增值服务",
+      "rank": 3,
+      "parent": "BK0736",
+      "stock_count": 17
+    },
+    "BK1590": {
+      "code": "BK1590",
+      "name": "其他通信设备",
+      "rank": 3,
+      "parent": "BK0448",
+      "stock_count": 14
+    },
+    "BK1591": {
+      "code": "BK1591",
+      "name": "通信网络设备及器件",
+      "rank": 3,
+      "parent": "BK0448",
+      "stock_count": 38
+    },
+    "BK1592": {
+      "code": "BK1592",
+      "name": "通信线缆及配套",
+      "rank": 3,
+      "parent": "BK0448",
+      "stock_count": 14
+    },
+    "BK1593": {
+      "code": "BK1593",
+      "name": "通信终端及配件",
+      "rank": 3,
+      "parent": "BK0448",
+      "stock_count": 28
+    },
+    "BK1594": {
+      "code": "BK1594",
+      "name": "化学制剂",
+      "rank": 3,
+      "parent": "BK0465",
+      "stock_count": 116
+    },
+    "BK1595": {
+      "code": "BK1595",
+      "name": "原料药",
+      "rank": 3,
+      "parent": "BK0465",
+      "stock_count": 45
+    },
+    "BK1596": {
+      "code": "BK1596",
+      "name": "其他生物制品",
+      "rank": 3,
+      "parent": "BK1044",
+      "stock_count": 39
+    },
+    "BK1597": {
+      "code": "BK1597",
+      "name": "血液制品",
+      "rank": 3,
+      "parent": "BK1044",
+      "stock_count": 6
+    },
+    "BK1598": {
+      "code": "BK1598",
+      "name": "疫苗",
+      "rank": 3,
+      "parent": "BK1044",
+      "stock_count": 13
+    },
+    "BK1599": {
+      "code": "BK1599",
+      "name": "其他医疗服务",
+      "rank": 3,
+      "parent": "BK0727",
+      "stock_count": 5
+    },
+    "BK1600": {
+      "code": "BK1600",
+      "name": "医疗研发外包",
+      "rank": 3,
+      "parent": "BK0727",
+      "stock_count": 29
+    },
+    "BK1601": {
+      "code": "BK1601",
+      "name": "医院",
+      "rank": 3,
+      "parent": "BK0727",
+      "stock_count": 15
+    },
+    "BK1602": {
+      "code": "BK1602",
+      "name": "诊断服务",
+      "rank": 3,
+      "parent": "BK0727",
+      "stock_count": 5
+    },
+    "BK1603": {
+      "code": "BK1603",
+      "name": "体外诊断",
+      "rank": 3,
+      "parent": "BK1041",
+      "stock_count": 40
+    },
+    "BK1604": {
+      "code": "BK1604",
+      "name": "医疗耗材",
+      "rank": 3,
+      "parent": "BK1041",
+      "stock_count": 56
+    },
+    "BK1605": {
+      "code": "BK1605",
+      "name": "医疗设备",
+      "rank": 3,
+      "parent": "BK1041",
+      "stock_count": 45
+    },
+    "BK1606": {
+      "code": "BK1606",
+      "name": "线下药店",
+      "rank": 3,
+      "parent": "BK1042",
+      "stock_count": 8
+    },
+    "BK1607": {
+      "code": "BK1607",
+      "name": "医药流通",
+      "rank": 3,
+      "parent": "BK1042",
+      "stock_count": 24
+    },
+    "BK1608": {
+      "code": "BK1608",
+      "name": "中药Ⅲ",
+      "rank": 3,
+      "parent": "BK1040",
+      "stock_count": 66
+    },
+    "BK1609": {
+      "code": "BK1609",
+      "name": "城商行Ⅲ",
+      "rank": 3,
+      "parent": "BK0475",
+      "stock_count": 17
+    },
+    "BK1610": {
+      "code": "BK1610",
+      "name": "股份制银行Ⅲ",
+      "rank": 3,
+      "parent": "BK0475",
+      "stock_count": 9
+    },
+    "BK1611": {
+      "code": "BK1611",
+      "name": "国有大型银行Ⅲ",
+      "rank": 3,
+      "parent": "BK0475",
+      "stock_count": 6
+    },
+    "BK1612": {
+      "code": "BK1612",
+      "name": "农商行Ⅲ",
+      "rank": 3,
+      "parent": "BK0475",
+      "stock_count": 10
+    },
+    "BK1613": {
+      "code": "BK1613",
+      "name": "铝",
+      "rank": 3,
+      "parent": "BK1287",
+      "stock_count": 30
+    },
+    "BK1614": {
+      "code": "BK1614",
+      "name": "铅锌",
+      "rank": 3,
+      "parent": "BK1287",
+      "stock_count": 11
+    },
+    "BK1615": {
+      "code": "BK1615",
+      "name": "铜",
+      "rank": 3,
+      "parent": "BK1287",
+      "stock_count": 17
+    },
+    "BK1616": {
+      "code": "BK1616",
+      "name": "白银",
+      "rank": 3,
+      "parent": "BK0732",
+      "stock_count": 3
+    },
+    "BK1617": {
+      "code": "BK1617",
+      "name": "黄金",
+      "rank": 3,
+      "parent": "BK0732",
+      "stock_count": 10
+    },
+    "BK1618": {
+      "code": "BK1618",
+      "name": "磁性材料",
+      "rank": 3,
+      "parent": "BK1288",
+      "stock_count": 15
+    },
+    "BK1619": {
+      "code": "BK1619",
+      "name": "其他金属新材料",
+      "rank": 3,
+      "parent": "BK1288",
+      "stock_count": 21
+    },
+    "BK1620": {
+      "code": "BK1620",
+      "name": "钴",
+      "rank": 3,
+      "parent": "BK1015",
+      "stock_count": 2
+    },
+    "BK1621": {
+      "code": "BK1621",
+      "name": "锂",
+      "rank": 3,
+      "parent": "BK1015",
+      "stock_count": 8
+    },
+    "BK1622": {
+      "code": "BK1622",
+      "name": "镍",
+      "rank": 3,
+      "parent": "BK1015",
+      "stock_count": 2
+    },
+    "BK1623": {
+      "code": "BK1623",
+      "name": "钼",
+      "rank": 3,
+      "parent": "BK1027",
+      "stock_count": 3
+    },
+    "BK1624": {
+      "code": "BK1624",
+      "name": "其他小金属",
+      "rank": 3,
+      "parent": "BK1027",
+      "stock_count": 16
+    },
+    "BK1625": {
+      "code": "BK1625",
+      "name": "钨",
+      "rank": 3,
+      "parent": "BK1027",
+      "stock_count": 4
+    },
+    "BK1626": {
+      "code": "BK1626",
+      "name": "稀土",
+      "rank": 3,
+      "parent": "BK1027",
+      "stock_count": 4
+    },
+    "BK1627": {
+      "code": "BK1627",
+      "name": "综合Ⅲ",
+      "rank": 3,
+      "parent": "BK0539",
+      "stock_count": 22
+    }
+  },
+  "unknown": []
+}

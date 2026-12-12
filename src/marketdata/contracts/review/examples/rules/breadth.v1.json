@@ -1,0 +1,30 @@
+{
+  "id": "breadth",
+  "version": 1,
+  "parent": null,
+  "kind": "hypothesis",
+  "status": "trial",
+  "all": [
+    {
+      "field": "tail_below_half",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "tail_falling",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "action": "watch_only",
+  "choice_action": "watch_only",
+  "baseline_action": "buy_open",
+  "pool_ids": [],
+  "cohort_ids": ["theme_fixed_head", "theme_fixed_tail"],
+  "settlement_method_id": "close_snapshot_v1",
+  "target_note": "固定领先组后排掉队时，下调后排扩散预期",
+  "metric_note": "次日后排开收中位减前排开收中位（百分点），应小于 0",
+  "horizon": "下一收盘",
+  "review_if": "反复出现后排先于前排恢复",
+  "source": "已从退出经验拆出，待独立样本证实"
+}

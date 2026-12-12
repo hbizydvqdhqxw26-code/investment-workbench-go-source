@@ -1,0 +1,23 @@
+/* 与 main.tsx 的旧顺序等价：先生产 base（v3 令牌 + .panel/.btn/.seg），再原型动效。
+   放在同一个 CSS 上下文里，Tailwind 才会把下面的 @source 当成自己的源。 */
+@import "../../src/styles/base.css";
+
+/* 静态产物以本目录为 Vite root，Tailwind 默认只扫 root；显式补上共享 src，
+   否则真实组件的 utility 类在冻结版里会丢。 */
+@source "../../src";
+
+/* 原型自己的动效：只补「新格出现」这一下；位置/尺寸的过渡写在组件内联样式里。
+   动效纪律按 v3 §7：200ms 上下、cubic-bezier(.23,1,.32,1)，减少动态效果时全关。 */
+@keyframes proto-cell-in {
+  from { opacity: 0; transform: scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.proto-cell-new {
+  animation: proto-cell-in .2s cubic-bezier(.23,1,.32,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-cell-new { animation: none; }
+  * { transition-duration: 0ms !important; }
+}

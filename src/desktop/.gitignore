@@ -1,0 +1,53 @@
+# 依赖与构建产物：可重建，不入库
+/frontend/node_modules/
+/frontend/dist/
+/ai-assistant-web/frontend/node_modules/
+/ai-assistant-web/frontend/dist/
+/build/*
+# 编译嵌入的图标、上游展示图片和公开证券基础名单；可执行文件及运行数据不入库
+!/build/appicon.png
+!/build/app.ico
+!/build/stock_basic.json
+!/build/stock_base_info_hk.json
+!/build/stock_base_info_us.json
+!/build/screenshot/
+/build/screenshot/*
+!/build/screenshot/alipay.jpg
+!/build/screenshot/wxpay.jpg
+!/build/screenshot/扫码_搜索联合传播样式-白色版.png
+!/build/windows
+/build/windows/*
+!/build/windows/icon.ico
+*.exe
+*.dll
+*.dylib
+*.so
+*.log
+
+# 运行数据与本地状态（GO_STOCK_ROOT_DIR 指向 go-stock-dev，不在此目录）
+/data/*.db
+/data/*.db-*
+/data/*.sqlite*
+/data/logs/
+# 误将路径当目录名创建的运行残渣（历史环境变量问题）
+/DocumentsWork-20261018investment-systemruntimeappsgo-stock-devdata/
+
+# 测试与实例运行残留：utils_test.go 会写 backend/data/words.txt；logs/ 与 fr-verify-<序号>/ 是跑实例留下的
+/backend/data/words.txt
+/logs/
+/fr-verify-*/
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# 端口化打包的运行产物：AI 计划历史与复盘截图都在 data/ 下，随用随生；wails build 中途被杀会
+# 留下临时版本资源 *-res.syso（构建时按 VERSION 生成、正常结束自删），都不进提交也不进包
+/data/agent-plans/
+/data/shots/
+*-res.syso
+
+# ADK 运行记录：根包测试与实例运行会把事件 journal 与 run 记录写进 data/ 下，随跑随生
+/data/agent-events/
+/data/agent-runs/

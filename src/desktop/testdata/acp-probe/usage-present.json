@@ -1,0 +1,17 @@
+{
+  "name": "usage-present",
+  "source": "按 ACP v1 官方 schema 手写（UsageUpdate: used/size/cost{amount,currency}）；正例，验数值原样保留",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-usage" } },
+    {
+      "on": "session/prompt",
+      "emit": [
+        { "update": { "sessionUpdate": "usage_update", "used": 1234, "size": 200000, "cost": { "amount": 0.0123, "currency": "USD" } } }
+      ],
+      "reply": { "stopReason": "end_turn" }
+    }
+  ]
+}

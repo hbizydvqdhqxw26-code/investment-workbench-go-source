@@ -1,0 +1,258 @@
+{
+  "as_of": "2026-11-19",
+  "data": {
+    "current_state": [
+      {
+        "code": "sh600519",
+        "id": "AP202611191831864270",
+        "organization": "中邮证券",
+        "published_date": "2026-11-19",
+        "rating": "买入",
+        "research": {
+          "eps_next_year": "70.6600000000",
+          "eps_this_year": "66.8700000000",
+          "pe_next_year": "20.4200000000",
+          "pe_this_year": "21.5700000000",
+          "previous_rating": "买入",
+          "rating_change": 3,
+          "researcher": "蔡雪昱,张子健",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "利润略超预期，盈利筑底企稳",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611191831864270"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611131831700667",
+        "organization": "太平洋",
+        "published_date": "2026-11-13",
+        "rating": "增持",
+        "research": {
+          "eps_next_year": "69.4500000000",
+          "eps_this_year": "67.0300000000",
+          "pe_next_year": "20.1900000000",
+          "pe_this_year": "20.9200000000",
+          "previous_rating": "增持",
+          "rating_change": 3,
+          "researcher": "郭梦婕",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "三季度业绩增速转正，市场化改革重塑渠道和价格体系",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611131831700667"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611101831583829",
+        "organization": "西南证券",
+        "published_date": "2026-11-10",
+        "rating": "买入",
+        "research": {
+          "eps_next_year": "77.06",
+          "eps_this_year": "70.79",
+          "pe_next_year": "18.67",
+          "pe_this_year": "20.33",
+          "previous_rating": "买入",
+          "rating_change": 3,
+          "researcher": "朱会振,舒尚立",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "2026年三季报点评：茅台酒增长平稳，直销占比持续提升",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611101831583829"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611081831533384",
+        "organization": "华安证券",
+        "published_date": "2026-11-08",
+        "rating": "买入",
+        "research": {
+          "eps_next_year": "70.6400000000",
+          "eps_this_year": "66.8300000000",
+          "pe_next_year": "20.5700000000",
+          "pe_this_year": "21.7400000000",
+          "previous_rating": "买入",
+          "rating_change": 3,
+          "researcher": "邓欣,郑少轩",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "贵州茅台26Q3点评：市场化改革持续兑现",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611081831533384"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611041831416424",
+        "organization": "国信证券",
+        "published_date": "2026-11-04",
+        "rating": "增持",
+        "research": {
+          "eps_next_year": "70.01",
+          "eps_this_year": "64.62",
+          "pe_next_year": "21.1",
+          "pe_this_year": "22.9",
+          "previous_rating": "增持",
+          "rating_change": 3,
+          "researcher": "张向伟,王新雨",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "2026Q3收入同比增长3%，以销定产、全面向C持续推进",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611041831416424"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611031831375931",
+        "organization": "开源证券",
+        "published_date": "2026-11-03",
+        "rating": "买入",
+        "research": {
+          "eps_next_year": "71.3400000000",
+          "eps_this_year": "67.8100000000",
+          "pe_next_year": "20.7000000000",
+          "pe_this_year": "21.8000000000",
+          "previous_rating": "买入",
+          "rating_change": 3,
+          "researcher": "张宇光,逄晓娟",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "公司信息更新报告：营收业绩均超预期，后续增长仍有余力",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611031831375931"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611021831334793",
+        "organization": "万联证券",
+        "published_date": "2026-11-02",
+        "rating": "增持",
+        "research": {
+          "eps_next_year": "74.88",
+          "eps_this_year": "68.95",
+          "pe_next_year": "19.22",
+          "pe_this_year": "20.87",
+          "previous_rating": "增持",
+          "rating_change": 3,
+          "researcher": "陈雯",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "点评报告：营收利润均同比正增长，大力推动渠道变革",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611021831334793"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611021831307711",
+        "organization": "群益证券",
+        "published_date": "2026-11-02",
+        "rating": "增持",
+        "research": {
+          "eps_next_year": "73.29",
+          "eps_this_year": "68.12",
+          "pe_next_year": "19",
+          "pe_this_year": "20",
+          "previous_rating": "持有",
+          "rating_change": 0,
+          "researcher": "顾向君",
+          "target_high": "1610.0000000000",
+          "target_low": "1610.0000000000"
+        },
+        "title": "市场化调整成效显著，Q3符合预期",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611021831307711"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611021831304660",
+        "organization": "东吴证券",
+        "published_date": "2026-11-02",
+        "rating": "买入",
+        "research": {
+          "eps_next_year": "72.0500000000",
+          "eps_this_year": "66.9700000000",
+          "pe_next_year": "19.3200000000",
+          "pe_this_year": "20.7800000000",
+          "previous_rating": "买入",
+          "rating_change": 3,
+          "researcher": "苏铖,周源,林蔚",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "公司2026三季报点评：直销夯实塔基，行稳必定致远",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611021831304660"
+      },
+      {
+        "code": "sh600519",
+        "id": "AP202611011831287508",
+        "organization": "华鑫证券",
+        "published_date": "2026-11-01",
+        "rating": "买入",
+        "research": {
+          "eps_next_year": "71.1800000000",
+          "eps_this_year": "66.9800000000",
+          "pe_next_year": "19.6000000000",
+          "pe_this_year": "20.8000000000",
+          "previous_rating": "买入",
+          "rating_change": 3,
+          "researcher": "孙山山",
+          "target_high": null,
+          "target_low": null
+        },
+        "title": "公司事件点评报告：业绩稳增长，C端放量明显",
+        "url": "https://data.eastmoney.com/report/zw_stock.jshtml?infocode=AP202611011831287508"
+      }
+    ],
+    "evidence": {
+      "endpoint": "https://reportapi.eastmoney.com/report/list2",
+      "has_more": true,
+      "next_page": 2,
+      "returned_rows": 10,
+      "total_rows": 11
+    },
+    "gaps": [],
+    "process": null
+  },
+  "errors": {},
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "列表为东财在线查询时所见。as_of 为本页最新发布日期，列表内容及页序可能随源更新。EPS、PE、目标价与评级变动保留研报源字段；EPS/PE 为机构预测，rating_change 为来源原始编码。",
+  "params": {
+    "code": "sh600519",
+    "days": 60,
+    "end_date": "2026-12-05",
+    "limit": 10,
+    "page": 1,
+    "start_date": "2026-10-07",
+    "window": {
+      "actual": {
+        "end_date": "2026-11-19",
+        "start_date": "2026-11-01"
+      },
+      "complete": false,
+      "continue_with": {
+        "end_date": "2026-12-05",
+        "limit": 10,
+        "page": 2,
+        "start_date": "2026-10-07"
+      },
+      "missing_dates": null,
+      "page": {
+        "end_date": "2026-12-05",
+        "start_date": "2026-10-07"
+      },
+      "requested": {
+        "end_date": "2026-12-05",
+        "start_date": "2026-10-07"
+      },
+      "rows": 10
+    }
+  },
+  "projection": "stock_research_reports",
+  "provider": "东方财富",
+  "status": "ok",
+  "units": {
+    "target_high": "元",
+    "target_low": "元"
+  }
+}

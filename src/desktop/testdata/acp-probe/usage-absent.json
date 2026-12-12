@@ -1,0 +1,17 @@
+{
+  "name": "usage-absent",
+  "source": "负例：整轮没有 usage_update / compaction_update；验记录保持未知，不写 0、不造空对象",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-usage" } },
+    {
+      "on": "session/prompt",
+      "emit": [
+        { "update": { "sessionUpdate": "agent_message_chunk", "content": { "type": "text", "text": "ok" } } }
+      ],
+      "reply": { "stopReason": "end_turn" }
+    }
+  ]
+}

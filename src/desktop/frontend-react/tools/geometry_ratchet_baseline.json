@@ -1,0 +1,30 @@
+{
+  "no-lwc-dom-crawl": {},
+  "no-panel-bcr": {
+    "canvas/Canvas.tsx": 2,
+    "canvas/MaximizeHost.tsx": 1,
+    "canvas/StageHost.tsx": 4,
+    "panels/constituents/ConstituentOverlayPlot.tsx": 1,
+    "panels/klineTemplate/KlineChartCanvas.tsx": 3,
+    "panels/news/NewsView.tsx": 4,
+    "panels/superchartShowroom/DrawingOverlay.tsx": 2,
+    "panels/superchartShowroom/RightDrawer.tsx": 1,
+    "panels/superchartShowroom/SuperchartCanvas.tsx": 4,
+    "panels/superchartShowroom/SuperchartShowroomView.tsx": 2,
+    "panels/watchlist/WatchlistView.tsx": 1,
+    "shell/TopBar.tsx": 3
+  },
+  "no-panel-resize-observer": {
+    "panels/klineTemplate/KlineChartCanvas.tsx": 1,
+    "panels/screener/views/ScreenerKlineWallView.tsx": 1,
+    "panels/superchartShowroom/DrawingOverlay.tsx": 1,
+    "panels/superchartShowroom/SuperchartCanvas.tsx": 1,
+    "shell/TopBar.tsx": 1,
+    "ui/Segmented.tsx": 1
+  },
+  "no-raw-z-index": {},
+  "no-viewport-clamp": {
+    "canvas/MaximizeHost.tsx": 2,
+    "canvas/StageHost.tsx": 2
+  }
+}

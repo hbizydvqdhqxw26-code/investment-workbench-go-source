@@ -1,0 +1,13 @@
+{
+  "name": "session-resume-unsupported",
+  "source": "负例：initialize 不声明 sessionCapabilities.resume，客户端必须在本地拒绝 session/resume（schema AgentCapabilities.sessionCapabilities.resume）",
+  "protocolVersion": 1,
+  "capabilities": {
+    "loadSession": false,
+    "sessionCapabilities": {}
+  },
+  "agentInfo": { "name": "acp-probe-fake-agent", "version": "0.1.0" },
+  "steps": [
+    { "on": "initialize", "reply": {} }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "rule": "G2（Go 半）棘轮基线（工作台口径契约 §4）。基线只许变短：条目允许失败，基线外的新违规直接失败，条目已经合规必须删掉。2026-11-10 K1 底座上线时的现役状态。",
+  "updated": "2026-11-10",
+  "entries": [
+    {
+      "tool": "wbJSON",
+      "rule": "shell.empty",
+      "why": "wbPacket 序列化结果过不了 packet.schema.json"
+    },
+    {
+      "tool": "wbJSON",
+      "rule": "shell.error",
+      "why": "wbPacket 序列化结果过不了 packet.schema.json"
+    },
+    {
+      "tool": "wbJSON",
+      "rule": "shell.ok",
+      "why": "wbPacket 序列化结果过不了 packet.schema.json"
+    },
+    {
+      "tool": "wbJSON",
+      "rule": "shell.unavailable",
+      "why": "wbPacket 序列化结果过不了 packet.schema.json"
+    },
+    {
+      "tool": "wb_app_errors",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_app_errors",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_commands",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_commands",
+      "rule": "packet",
+      "why": "wb_commands 的包过不了 packet.schema.json"
+    },
+    {
+      "tool": "wb_convert",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_convert",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_fetch_recent",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_fetch_recent",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_files_list",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_files_list",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_files_read",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_files_read",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_files_search",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_files_search",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_files_write",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_files_write",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_plan_list",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_plan_save",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_plot",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_plot",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_read_transcript",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_read_transcript",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_report_issue",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_report_issue",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_run_command",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_run_python",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_run_python",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_table",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_table",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_trading_records",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_web_download",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_web_download",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_web_fetch",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_web_fetch",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    },
+    {
+      "tool": "wb_web_search",
+      "rule": "bucket",
+      "why": "wbBucketKinds 无条目：不归档、不按新鲜数据复用"
+    },
+    {
+      "tool": "wb_web_search",
+      "rule": "label",
+      "why": "chatToolLabel 无条目：状态卡直接显示原始工具名"
+    }
+  ]
+}

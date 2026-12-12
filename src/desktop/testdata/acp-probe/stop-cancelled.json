@@ -1,0 +1,11 @@
+{
+  "name": "stop-cancelled",
+  "source": "按 ACP v1 官方 schema 手写（StopReason const cancelled）：agent 自己给出取消终态，不是客户端发 session/cancel 的路径",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-stop" } },
+    { "on": "session/prompt", "reply": { "stopReason": "cancelled" } }
+  ]
+}

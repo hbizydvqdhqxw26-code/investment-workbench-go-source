@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "rule": "观澜复盘与策略研究的唯一受控词典。继承上级 contracts/vectors/units.json（C04 单位）、contracts/indicators.json（核心市场指标）与 contracts/pool_presets.json（盘中/四池筛选预设），把观察组（cohort_id）、策略池（pool_id）、交易选择（choice_action）、时间字段与交易结算口径（settlement_method_id）严格拆开并统一注册。",
+  "inherits": {
+    "units": "../vectors/units.json",
+    "indicators": "../indicators.json",
+    "pool_presets": "../pool_presets.json",
+    "packet_schema": "../packet.schema.json"
+  },
+  "time_fields": {
+    "as_of": "本次查询或复盘所使用的信息截止交易日（YYYY-MM-DD，沿用现役 CLI --as-of 语义）",
+    "issued": "判断或预见的签发交易日（YYYY-MM-DD，沿用现役 ReviewPlan.issued 语义；结算后不得被 as_of 覆盖）",
+    "anchor": "跨日跟踪与相对比较的基准对照日（YYYY-MM-DD，沿用现役 ReviewPlan.anchor 语义）",
+    "due": "预期可核对或到期的目标交易日（YYYY-MM-DD，沿用现役 ReviewPlan.due 语义）",
+    "cutoff": "结算核对时实际使用的行情截止交易日（YYYY-MM-DD）"
+  },
+  "cohorts": {
+    "main_a_common": {
+      "label": "沪深主板普通样本",
+      "purpose": "认识全市场广度与风险范围",
+      "definition": "沪深主板 A 股，排除 ST/*ST/退市及北交所、双创板；须有当日有效开收价",
+      "fixed_at": "当日收盘"
+    },
+    "active50": {
+      "label": "昨日成交额前 50",
+      "purpose": "观察大资金主战场承接",
+      "definition": "前一日成交额排名前 50 的 A 股（与现役 CLI feedback_obs.grp=active50 同口径）",
+      "fixed_at": "前一日收盘"
+    },
+    "prev_strong_top10pct": {
+      "label": "昨日强股（5日涨幅前10%）",
+      "purpose": "观察强势群体赚钱效应与重亏扩散",
+      "definition": "前一日 5 日涨幅排名前 10% 的普通样本",
+      "fixed_at": "前一日收盘"
+    },
+    "zt_first": {
+      "label": "首板组",
+      "purpose": "观察首板接力反馈",
+      "definition": "涨停池中 board_count == 1（与现役 CLI feedback_obs.grp=zt_first 及 pool_presets 昨日首板同源）",
+      "fixed_at": "当日收盘"
+    },
+    "zt_multi": {
+      "label": "连板组",
+      "purpose": "观察连板梯队晋级与反馈",
+      "definition": "涨停池中 board_count >= 2（与现役 CLI feedback_obs.grp=zt_multi 及 pool_presets 昨日连板同源）",
+      "fixed_at": "当日收盘"
+    },
+    "theme_fixed_head": {
+      "label": "固定方向前排",
+      "purpose": "观察原主线/领先方向核心承接与退出时机",
+      "definition": "按前一日/观察窗固定下来的方向前排核心名单（如成交额或涨幅前排）",
+      "fixed_at": "前一日收盘（名单在依据文件中显式冻结）"
+    },
+    "theme_fixed_tail": {
+      "label": "固定方向后排",
+      "purpose": "检验方向扩散是否减弱或掉队",
+      "definition": "同一固定方向中除前排外的其余成员名单",
+      "fixed_at": "前一日收盘（名单在依据文件中显式冻结）"
+    },
+    "custom_frozen": {
+      "label": "自定义冻结观察组",
+      "purpose": "单晚或专题研究时临时冻结的特定股票组",
+      "definition": "必须在复盘依据或原生 ReviewPlan 中显式列出全部代码及筛选时点",
+      "fixed_at": "签发日收盘"
+    }
+  },
+  "pools": {
+    "low_start": {
+      "label": "低位启动",
+      "entry_rule": "低位放量启动候选（见研究脚本五池定义，待进一步固化进 CLI）",
+      "exit_rule": "按所选 settlement_method_id 在可卖开盘退出",
+      "overlap_policy": "允许与其它策略池重叠；统计单池时按池独立计位置"
+    },
+    "trend_strong": {
+      "label": "趋势走强",
+      "entry_rule": "中期趋势走强延续候选",
+      "exit_rule": "按所选 settlement_method_id 在可卖开盘退出",
+      "overlap_policy": "允许与其它策略池重叠；统计单池时按池独立计位置"
+    },
+    "strong_recover": {
+      "label": "强股收复",
+      "entry_rule": "强股分歧后收复候选",
+      "exit_rule": "按所选 settlement_method_id 在可卖开盘退出",
+      "overlap_policy": "允许与其它策略池重叠；统计单池时按池独立计位置"
+    },
+    "strong_diverge": {
+      "label": "强股分歧",
+      "entry_rule": "强势群体中当日分歧承接候选",
+      "exit_rule": "按所选 settlement_method_id 在可卖开盘退出",
+      "overlap_policy": "允许与其它策略池重叠；统计单池时按池独立计位置"
+    },
+    "rotation_dip": {
+      "label": "轮动领先组有限涨幅分歧",
+      "entry_rule": "近 3 日领先组内，当日下跌、收上均价、成交额 >= 5 亿、5 日涨幅 <= 10%",
+      "exit_rule": "按所选 settlement_method_id 在可卖开盘退出",
+      "overlap_policy": "允许与其它策略池重叠；统计单池时按池独立计位置"
+    },
+    "theme_chase": {
+      "label": "新题材/催化直追",
+      "entry_rule": "当日新涨停/强催化方向直接追入候选（常作为放弃组对照）",
+      "exit_rule": "按所选 settlement_method_id 在可卖开盘退出",
+      "overlap_policy": "按池独立计位置"
+    }
+  },
+  "actions": {
+    "rule_action": {
+      "risk_cap": "收缩风险/限制新开",
+      "pool_select": "筛选或切换候选策略池",
+      "hold_or_exit": "已有持仓续持或退出审查",
+      "watch_only": "仅纳入观察池，不形成新开指令"
+    },
+    "choice_action": {
+      "buy_open": "次日开盘模拟/计划新开",
+      "hold": "继续持有原有仓位",
+      "exit_open": "次日可卖开盘退出",
+      "wait_cash": "持币等待（不新开）",
+      "watch_only": "仅跟踪观察，不交易"
+    },
+    "risk_stance": {
+      "wait": "持币等待，不新开",
+      "shrink": "主动收缩风险敞口",
+      "limited": "有限参与，严控新开范围",
+      "normal": "正常按策略池参与"
+    }
+  },
+  "settlement_methods": {
+    "cli_feedback_v1": {
+      "label": "现役 CLI feedback 口径（v1）",
+      "buy_window": "信号日次一交易日（t+1）开盘",
+      "buy_blocked_rule": "一字行情（high <= low）记 blocked=1，不计收益",
+      "sell_window": "t+2 开盘固定计价",
+      "sell_blocked_rule": "不顺延",
+      "fee_pp": 0.0,
+      "cross_basis_rule": "排除跨价格基准（base_changed != 0 记 NULL）",
+      "denominator_rule": "settled 条数，blocked 与跨基准单列",
+      "source": "src/desktop/backend/capability/review_market_pools.go (reviewFeedbackFill)"
+    },
+    "research_trade_v1": {
+      "label": "研究脚本模拟交易口径（v1）",
+      "buy_window": "信号日次一交易日（t+1）等额开盘买入",
+      "buy_blocked_rule": "涨停开盘视为买不到，保留对应现金（收益 0）并计入受阻数",
+      "sell_window": "最早可卖交易日（t+2 起）开盘卖出",
+      "sell_blocked_rule": "跌停开盘顺延至下一可卖开盘；截止日仍未解封记 pending",
+      "fee_pp": 0.2,
+      "cross_basis_rule": "按参考昨收衔接",
+      "denominator_rule": "修订前后必须按同一批全部决策晚（同分母）对照，同时单列触发晚",
+      "source": "观澜行情识别与受控记录 / 契约 2026-12-03/04 依据"
+    },
+    "close_snapshot_v1": {
+      "label": "盘后截面事实口径（v1）",
+      "buy_window": "无买卖执行",
+      "buy_blocked_rule": "不适用",
+      "sell_window": "到期日收盘截面",
+      "sell_blocked_rule": "不适用",
+      "fee_pp": 0.0,
+      "cross_basis_rule": "沿用 ReviewPlan 原生 SQL 跨基准规则",
+      "denominator_rule": "固定样本有效家数（缺值记 unknown）",
+      "source": "src/desktop/backend/capability/review_market.go"
+    }
+  },
+  "enums": {
+    "rule_kind": ["hypothesis", "evidence", "discipline"],
+    "rule_status": ["trial", "active", "retired"],
+    "decision_origin": ["reconstruction", "prospective_research", "live"],
+    "settlement_status": ["hit", "miss", "pending", "unknown", "not_triggered", "not_scored", "blocked"],
+    "compare_ops": ["gt", "ge", "lt", "le", "eq", "ne"]
+  }
+}

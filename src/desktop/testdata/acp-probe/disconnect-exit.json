@@ -1,0 +1,11 @@
+{
+  "name": "disconnect-exit",
+  "source": "负例：prompt 未回响应，agent 进程以退出码 3 结束；验客户端把它当中断/未知而不是成功",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-exit" } },
+    { "on": "session/prompt", "silent": true, "exitAfter": true, "exitCode": 3 }
+  ]
+}

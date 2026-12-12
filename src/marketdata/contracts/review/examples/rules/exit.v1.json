@@ -1,0 +1,30 @@
+{
+  "id": "exit",
+  "version": 1,
+  "parent": null,
+  "kind": "hypothesis",
+  "status": "retired",
+  "all": [
+    {
+      "field": "tail_below_half",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "tail_falling",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "action": "hold_or_exit",
+  "choice_action": "exit_open",
+  "baseline_action": "hold",
+  "pool_ids": [],
+  "cohort_ids": ["theme_fixed_head", "theme_fixed_tail"],
+  "settlement_method_id": "research_trade_v1",
+  "target_note": "后排掉队时直接退出原前排（旧版，仅保留作同分母对照）",
+  "metric_note": "退出相对续持价格变化差（百分点），按全部决策晚同分母对照",
+  "horizon": "再下一可卖开盘",
+  "review_if": "前排仍强时经常卖早",
+  "source": "观澜行情识别与受控记录 / 持卖.csv"
+}

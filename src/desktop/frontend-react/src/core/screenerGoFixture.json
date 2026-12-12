@@ -1,0 +1,6481 @@
+{
+  "catalog": {
+    "blocks": [
+      {
+        "category": "均线趋势",
+        "chartOverlay": "MA",
+        "defaultExpr": "close \u003e= ma(close, 5) and ma(close, 5) \u003e ma(close, 10) and ma(close, 10) \u003e ma(close, 20)",
+        "description": "短中长期均线依次向上多头排列，收盘站稳短期均线之上",
+        "glossary": {
+          "formulaHint": "SMA(N)=最近 N 日收盘价之和÷N，逐日滚动窗口求和。",
+          "origin": "generic",
+          "summary": "五条简单移动平均线（默认 5/10/20/30/60），把收盘价平滑成趋势骨架；价在线上偏多、线下偏空，多条向上发散为多头排列。"
+        },
+        "historyMode": "point_in_time",
+        "id": "ma_bull_align",
+        "name": "均线多头排列",
+        "params": [
+          {
+            "default": 5,
+            "integer": true,
+            "key": "short",
+            "label": "短期均线",
+            "max": 60,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 10,
+            "integer": true,
+            "key": "mid",
+            "label": "中期均线",
+            "max": 120,
+            "min": 3,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 20,
+            "integer": true,
+            "key": "long",
+            "label": "长期均线",
+            "max": 250,
+            "min": 5,
+            "step": 1,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "均线趋势",
+        "chartOverlay": "MA",
+        "defaultExpr": "close \u003c= ma(close, 5) and ma(close, 5) \u003c ma(close, 10) and ma(close, 10) \u003c ma(close, 20)",
+        "description": "短中长期均线依次向下空头排列",
+        "glossary": {
+          "formulaHint": "SMA(N)=最近 N 日收盘价之和÷N，逐日滚动窗口求和。",
+          "origin": "generic",
+          "summary": "五条简单移动平均线（默认 5/10/20/30/60），把收盘价平滑成趋势骨架；价在线上偏多、线下偏空，多条向上发散为多头排列。"
+        },
+        "historyMode": "point_in_time",
+        "id": "ma_bear_align",
+        "name": "均线空头排列",
+        "params": [
+          {
+            "default": 5,
+            "integer": true,
+            "key": "short",
+            "label": "短期均线",
+            "max": 60,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 10,
+            "integer": true,
+            "key": "mid",
+            "label": "中期均线",
+            "max": 120,
+            "min": 3,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 20,
+            "integer": true,
+            "key": "long",
+            "label": "长期均线",
+            "max": 250,
+            "min": 5,
+            "step": 1,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "均线趋势",
+        "chartOverlay": "MA",
+        "defaultExpr": "cross(ma(close, 5), ma(close, 20))",
+        "description": "快线上穿慢线，趋势拐点信号",
+        "glossary": {
+          "formulaHint": "SMA(N)=最近 N 日收盘价之和÷N，逐日滚动窗口求和。",
+          "origin": "generic",
+          "summary": "五条简单移动平均线（默认 5/10/20/30/60），把收盘价平滑成趋势骨架；价在线上偏多、线下偏空，多条向上发散为多头排列。"
+        },
+        "historyMode": "point_in_time",
+        "id": "ma_golden_cross",
+        "name": "均线金叉",
+        "params": [
+          {
+            "default": 5,
+            "integer": true,
+            "key": "fast",
+            "label": "快线周期",
+            "max": 60,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 20,
+            "integer": true,
+            "key": "slow",
+            "label": "慢线周期",
+            "max": 250,
+            "min": 5,
+            "step": 1,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "均线趋势",
+        "chartOverlay": "MA",
+        "defaultExpr": "cross_down(ma(close, 5), ma(close, 20))",
+        "description": "快线下穿慢线，趋势转弱信号",
+        "glossary": {
+          "formulaHint": "SMA(N)=最近 N 日收盘价之和÷N，逐日滚动窗口求和。",
+          "origin": "generic",
+          "summary": "五条简单移动平均线（默认 5/10/20/30/60），把收盘价平滑成趋势骨架；价在线上偏多、线下偏空，多条向上发散为多头排列。"
+        },
+        "historyMode": "point_in_time",
+        "id": "ma_dead_cross",
+        "name": "均线死叉",
+        "params": [
+          {
+            "default": 5,
+            "integer": true,
+            "key": "fast",
+            "label": "快线周期",
+            "max": 60,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 20,
+            "integer": true,
+            "key": "slow",
+            "label": "慢线周期",
+            "max": 250,
+            "min": 5,
+            "step": 1,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "均线趋势",
+        "chartOverlay": "MA",
+        "defaultExpr": "close \u003e= ma(close, 20) and ma(close, 20) \u003e= ref(ma(close, 20), 1)",
+        "description": "收盘站上均线且均线拐头向上",
+        "glossary": {
+          "formulaHint": "SMA(N)=最近 N 日收盘价之和÷N，逐日滚动窗口求和。",
+          "origin": "generic",
+          "summary": "五条简单移动平均线（默认 5/10/20/30/60），把收盘价平滑成趋势骨架；价在线上偏多、线下偏空，多条向上发散为多头排列。"
+        },
+        "historyMode": "point_in_time",
+        "id": "above_ma",
+        "name": "站上 N 日均线",
+        "params": [
+          {
+            "default": 20,
+            "integer": true,
+            "key": "n",
+            "label": "均线周期",
+            "max": 250,
+            "min": 5,
+            "step": 5,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "均线趋势",
+        "chartOverlay": "MA",
+        "defaultExpr": "ma(close, 20) \u003e ref(ma(close, 20), 1) and low \u003c= ma(close, 20) * 1.02 and close \u003e= ma(close, 20) * 0.98 and volume \u003c= ma(volume, 5) * 0.85",
+        "description": "均线向上、盘中回踩至均线附近不有效跌破且成交量萎缩",
+        "glossary": {
+          "formulaHint": "SMA(N)=最近 N 日收盘价之和÷N，逐日滚动窗口求和。",
+          "origin": "generic",
+          "summary": "五条简单移动平均线（默认 5/10/20/30/60），把收盘价平滑成趋势骨架；价在线上偏多、线下偏空，多条向上发散为多头排列。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pullback_ma",
+        "name": "缩量回踩均线",
+        "params": [
+          {
+            "default": 20,
+            "integer": true,
+            "key": "n",
+            "label": "支撑均线",
+            "max": 120,
+            "min": 5,
+            "step": 5,
+            "unit": "日"
+          },
+          {
+            "default": 2,
+            "key": "band",
+            "label": "偏离容差",
+            "max": 8,
+            "min": 0.5,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "default": 0.85,
+            "key": "vol_ratio",
+            "label": "最大缩量比",
+            "max": 1.2,
+            "min": 0.3,
+            "step": 0.05,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "均线趋势",
+        "chartOverlay": "MA",
+        "defaultExpr": "(max(ma(close, 5), max(ma(close, 10), ma(close, 20))) - min(ma(close, 5), min(ma(close, 10), ma(close, 20)))) / ma(close, 20) \u003c= 0.03",
+        "description": "5/10/20 日均线高度收拢粘合，等待变盘突破",
+        "glossary": {
+          "formulaHint": "SMA(N)=最近 N 日收盘价之和÷N，逐日滚动窗口求和。",
+          "origin": "generic",
+          "summary": "五条简单移动平均线（默认 5/10/20/30/60），把收盘价平滑成趋势骨架；价在线上偏多、线下偏空，多条向上发散为多头排列。"
+        },
+        "historyMode": "point_in_time",
+        "id": "ma_converge",
+        "name": "均线粘合蓄势",
+        "params": [
+          {
+            "default": 3,
+            "key": "spread",
+            "label": "最大发散幅度",
+            "max": 10,
+            "min": 0.5,
+            "step": 0.5,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "category": "突破量价",
+        "chartOverlay": "PRICE_CHANNEL",
+        "defaultExpr": "close \u003e ref(hhv(high, 60), 1)",
+        "description": "收盘价创近 N 个交易日新高",
+        "historyMode": "point_in_time",
+        "id": "new_high",
+        "name": "创 N 日新高",
+        "params": [
+          {
+            "default": 60,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 250,
+            "min": 5,
+            "step": 5,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "突破量价",
+        "chartOverlay": "PRICE_CHANNEL",
+        "defaultExpr": "close \u003c ref(llv(low, 60), 1)",
+        "description": "收盘价创近 N 个交易日新低",
+        "historyMode": "point_in_time",
+        "id": "new_low",
+        "name": "创 N 日新低",
+        "params": [
+          {
+            "default": 60,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 250,
+            "min": 5,
+            "step": 5,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "突破量价",
+        "chartOverlay": "VOL",
+        "defaultExpr": "close \u003e ref(hhv(high, 20), 1) and volume \u003e= ma(volume, 20) * 1.5",
+        "description": "成交量显著放大并收盘突破近 N 日高点",
+        "glossary": {
+          "formulaHint": "量柱=当日成交量；均量=MA(成交量, 5/10)。",
+          "origin": "generic",
+          "summary": "随主题涨跌配色的成交量柱 + 双均量线，放量上涨偏强、放量下跌偏弱。"
+        },
+        "historyMode": "point_in_time",
+        "id": "vol_breakout_high",
+        "name": "放量突破前高",
+        "params": [
+          {
+            "default": 20,
+            "integer": true,
+            "key": "n",
+            "label": "前高天数",
+            "max": 250,
+            "min": 5,
+            "step": 5,
+            "unit": "日"
+          },
+          {
+            "default": 1.5,
+            "key": "vol_mult",
+            "label": "放量倍数",
+            "max": 5,
+            "min": 1.1,
+            "step": 0.1,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "突破量价",
+        "chartOverlay": "VOL",
+        "defaultExpr": "pct \u003e 0 and close \u003e open and volume \u003e= ma(volume, 10) * 1.3 and volume \u003c= ma(volume, 10) * 3.5",
+        "description": "量能温和放大且收盘收阳上涨",
+        "glossary": {
+          "formulaHint": "量柱=当日成交量；均量=MA(成交量, 5/10)。",
+          "origin": "generic",
+          "summary": "随主题涨跌配色的成交量柱 + 双均量线，放量上涨偏强、放量下跌偏弱。"
+        },
+        "historyMode": "point_in_time",
+        "id": "gentle_vol_expand",
+        "name": "温和放量上攻",
+        "params": [
+          {
+            "default": 10,
+            "integer": true,
+            "key": "n",
+            "label": "均量周期",
+            "max": 60,
+            "min": 3,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 1.3,
+            "key": "mult",
+            "label": "最小放量倍数",
+            "max": 4,
+            "min": 1.05,
+            "step": 0.1,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "突破量价",
+        "chartOverlay": "VOL",
+        "defaultExpr": "volume \u003e 0 and volume \u003c= ma(volume, 20) * 0.6",
+        "description": "成交量显著萎缩至近期均量之下，抛压枯竭特征",
+        "glossary": {
+          "formulaHint": "量柱=当日成交量；均量=MA(成交量, 5/10)。",
+          "origin": "generic",
+          "summary": "随主题涨跌配色的成交量柱 + 双均量线，放量上涨偏强、放量下跌偏弱。"
+        },
+        "historyMode": "point_in_time",
+        "id": "extreme_shrink_vol",
+        "name": "极致缩量/地量",
+        "params": [
+          {
+            "default": 20,
+            "integer": true,
+            "key": "n",
+            "label": "均量周期",
+            "max": 120,
+            "min": 5,
+            "step": 5,
+            "unit": "日"
+          },
+          {
+            "default": 0.6,
+            "key": "ratio",
+            "label": "最大量能比",
+            "max": 0.9,
+            "min": 0.15,
+            "step": 0.05,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "突破量价",
+        "chartOverlay": "VOL",
+        "defaultExpr": "hhv(high, 60) \u003e llv(low, 60) and (close - llv(low, 60)) / (hhv(high, 60) - llv(low, 60)) \u003c= 0.35 and pct \u003e= 2 and volume \u003e= ma(volume, 20) * 1.8",
+        "description": "处于阶段相对低位且突然放量收阳启动",
+        "glossary": {
+          "formulaHint": "量柱=当日成交量；均量=MA(成交量, 5/10)。",
+          "origin": "generic",
+          "summary": "随主题涨跌配色的成交量柱 + 双均量线，放量上涨偏强、放量下跌偏弱。"
+        },
+        "historyMode": "point_in_time",
+        "id": "bottom_vol_surge",
+        "name": "底部放量启动",
+        "params": [
+          {
+            "default": 60,
+            "integer": true,
+            "key": "lookback",
+            "label": "区间天数",
+            "max": 250,
+            "min": 20,
+            "step": 10,
+            "unit": "日"
+          },
+          {
+            "default": 35,
+            "key": "pos_max",
+            "label": "最高位置分位",
+            "max": 60,
+            "min": 10,
+            "step": 5,
+            "unit": "%"
+          },
+          {
+            "default": 1.8,
+            "key": "vol_mult",
+            "label": "放量倍数",
+            "max": 5,
+            "min": 1.2,
+            "step": 0.1,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "突破量价",
+        "chartOverlay": "PRICE_CHANNEL",
+        "defaultExpr": "llv(low, 15) \u003e 0 and (hhv(high, 15) - llv(low, 15)) / llv(low, 15) \u003c= 0.12",
+        "description": "近 N 日振幅收窄在箱体内震荡，筹码沉淀充分",
+        "historyMode": "point_in_time",
+        "id": "sideways_base",
+        "name": "平台横盘蓄势",
+        "params": [
+          {
+            "default": 15,
+            "integer": true,
+            "key": "n",
+            "label": "箱体天数",
+            "max": 90,
+            "min": 5,
+            "step": 5,
+            "unit": "日"
+          },
+          {
+            "default": 12,
+            "key": "range_pct",
+            "label": "箱体最大振幅",
+            "max": 30,
+            "min": 3,
+            "step": 1,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "MACD",
+        "defaultExpr": "cross(macd_dif(), macd_dea())",
+        "description": "MACD 的 DIF 上穿 DEA 形成金叉",
+        "glossary": {
+          "formulaHint": "DIF=EMA12−EMA26；DEA=EMA(DIF,9)；柱=2×(DIF−DEA)。",
+          "origin": "generic",
+          "summary": "国内口径 DIF / DEA 与 2×(DIF−DEA) 红绿动能柱，金叉偏多、死叉偏空。"
+        },
+        "historyMode": "point_in_time",
+        "id": "macd_golden_cross",
+        "name": "MACD 金叉"
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "MACD",
+        "defaultExpr": "cross(macd_dif(), macd_dea()) and macd_dif() \u003e 0 and macd_dea() \u003e 0",
+        "description": "DIF 与 DEA 均位于零轴上方且发生金叉，主升浪常见形态",
+        "glossary": {
+          "formulaHint": "DIF=EMA12−EMA26；DEA=EMA(DIF,9)；柱=2×(DIF−DEA)。",
+          "origin": "generic",
+          "summary": "国内口径 DIF / DEA 与 2×(DIF−DEA) 红绿动能柱，金叉偏多、死叉偏空。"
+        },
+        "historyMode": "point_in_time",
+        "id": "macd_golden_above_zero",
+        "name": "MACD 水上金叉"
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "MACD",
+        "defaultExpr": "macd_hist() \u003e 0 and ref(macd_hist(), 1) \u003c= 0",
+        "description": "MACD 能量柱由绿翻红，动能由空转多",
+        "glossary": {
+          "formulaHint": "DIF=EMA12−EMA26；DEA=EMA(DIF,9)；柱=2×(DIF−DEA)。",
+          "origin": "generic",
+          "summary": "国内口径 DIF / DEA 与 2×(DIF−DEA) 红绿动能柱，金叉偏多、死叉偏空。"
+        },
+        "historyMode": "point_in_time",
+        "id": "macd_turn_red",
+        "name": "MACD 柱翻红"
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "KDJ",
+        "defaultExpr": "cross(kdj_k(), kdj_d()) and kdj_j() \u003c= 35",
+        "description": "K 线上穿 D 线且 J 值处于低位区域",
+        "glossary": {
+          "formulaHint": "RSV=(C−N日低)/(N日高−N日低)×100；K=2/3×昨K+1/3×RSV；D=2/3×昨D+1/3×K；J=3K−2D。",
+          "origin": "generic",
+          "summary": "随机摆动指标 K / D / J 附 20 / 80 超买超卖参考线，金叉偏多、死叉偏空。"
+        },
+        "historyMode": "point_in_time",
+        "id": "kdj_low_golden_cross",
+        "name": "KDJ 低位金叉",
+        "params": [
+          {
+            "default": 35,
+            "key": "j_max",
+            "label": "J值上限",
+            "max": 60,
+            "min": 0,
+            "step": 5
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "RSI",
+        "defaultExpr": "rsi(6) \u003c= 25",
+        "description": "短期 RSI 落入超卖区间，适合左侧博弈反弹",
+        "glossary": {
+          "formulaHint": "RSI=100−100/(1+平均涨幅/平均跌幅)，Wilder 平滑。",
+          "origin": "generic",
+          "summary": "三周期强弱震荡线（默认 6/12/24），附 30 / 70 警戒线，\u003e70 偏超买、\u003c30 偏超卖。"
+        },
+        "historyMode": "point_in_time",
+        "id": "rsi_oversold",
+        "name": "RSI 超卖",
+        "params": [
+          {
+            "default": 6,
+            "integer": true,
+            "key": "n",
+            "label": "RSI周期",
+            "max": 30,
+            "min": 3,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 25,
+            "key": "threshold",
+            "label": "超卖阈值",
+            "max": 45,
+            "min": 5,
+            "step": 5
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "BOLL",
+        "defaultExpr": "cross(close, boll_up(20, 2))",
+        "description": "收盘价突破布林带上轨，进入强趋势加速段",
+        "glossary": {
+          "formulaHint": "中轨=SMA(N,20)；上/下轨=中轨±K×N日标准差（总体标准差，K 默认 2）。",
+          "origin": "generic",
+          "summary": "N 日中轨与 ±K 倍标准差上下轨，衡量波动收口与扩张；价触上轨偏强、触下轨偏弱，收口预示变盘。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boll_break_upper",
+        "name": "突破布林上轨",
+        "params": [
+          {
+            "default": 20,
+            "integer": true,
+            "key": "n",
+            "label": "布林周期",
+            "max": 60,
+            "min": 10,
+            "step": 5,
+            "unit": "日"
+          },
+          {
+            "default": 2,
+            "key": "k",
+            "label": "标准差倍数",
+            "max": 3,
+            "min": 1,
+            "step": 0.5,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "BOLL",
+        "defaultExpr": "boll_mid(20) \u003e 0 and (boll_up(20, 2) - boll_dn(20, 2)) / boll_mid(20) \u003c= 0.1",
+        "description": "布林上下轨带宽收窄，预示即将选择方向",
+        "glossary": {
+          "formulaHint": "中轨=SMA(N,20)；上/下轨=中轨±K×N日标准差（总体标准差，K 默认 2）。",
+          "origin": "generic",
+          "summary": "N 日中轨与 ±K 倍标准差上下轨，衡量波动收口与扩张；价触上轨偏强、触下轨偏弱，收口预示变盘。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boll_squeeze",
+        "name": "布林带极度缩口",
+        "params": [
+          {
+            "default": 20,
+            "integer": true,
+            "key": "n",
+            "label": "布林周期",
+            "max": 60,
+            "min": 10,
+            "step": 5,
+            "unit": "日"
+          },
+          {
+            "default": 10,
+            "key": "width_pct",
+            "label": "最大带宽",
+            "max": 25,
+            "min": 2,
+            "step": 1,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "category": "短线结构",
+        "defaultExpr": "count(is_zt, 10) \u003e= 1",
+        "description": "近 N 个交易日内至少出现过指定次数的涨停板，股性活跃",
+        "historyMode": "point_in_time",
+        "id": "recent_zt",
+        "name": "涨停基因(近期有涨停)",
+        "params": [
+          {
+            "default": 10,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 60,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 1,
+            "integer": true,
+            "key": "min_count",
+            "label": "最少涨停次数",
+            "max": 10,
+            "min": 1,
+            "step": 1,
+            "unit": "次"
+          }
+        ]
+      },
+      {
+        "category": "短线结构",
+        "defaultExpr": "exist(is_zt, 5) and is_zt == 0 and close \u003e= valuewhen(is_zt, open)",
+        "description": "近 N 日内有过涨停、今日未涨停且回踩不跌破最近涨停板开盘价",
+        "historyMode": "point_in_time",
+        "id": "first_zt_pullback",
+        "name": "涨停回调不破启动位",
+        "params": [
+          {
+            "default": 5,
+            "integer": true,
+            "key": "lookback",
+            "label": "回看天数",
+            "max": 20,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "短线结构",
+        "defaultExpr": "ref(close, 1) \u003c ref(open, 1) and close \u003e open and open \u003c= ref(close, 1) and close \u003e= ref(open, 1) and volume \u003e= ref(volume, 1) * 1",
+        "description": "昨日收阴线，今日放量阳线实体完全反包昨日开盘价",
+        "historyMode": "point_in_time",
+        "id": "engulf_prev_bear",
+        "name": "阳包阴反包",
+        "params": [
+          {
+            "default": 1,
+            "key": "vol_mult",
+            "label": "量能倍数",
+            "max": 3,
+            "min": 0.5,
+            "step": 0.1,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "短线结构",
+        "defaultExpr": "high \u003e low and (min(open, close) - low) \u003e= max(abs(close - open), close * 0.005) * 2 and (min(open, close) - low) / (high - low) \u003e= 0.5",
+        "description": "下影线长度明显大于实体且下影占全日跌幅显著，下方承接强",
+        "historyMode": "point_in_time",
+        "id": "long_lower_shadow",
+        "name": "长下影金针探底",
+        "params": [
+          {
+            "default": 2,
+            "key": "shadow_ratio",
+            "label": "下影/实体倍数",
+            "max": 5,
+            "min": 1.2,
+            "step": 0.2,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "短线结构",
+        "defaultExpr": "every(pct \u003e 0, 3)",
+        "description": "连续多日收涨（pct \u003e 0），资金持续推升",
+        "historyMode": "point_in_time",
+        "id": "consec_up_days",
+        "name": "连续 N 日上涨",
+        "params": [
+          {
+            "default": 3,
+            "integer": true,
+            "key": "n",
+            "label": "连涨天数",
+            "max": 10,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartOverlay": "tdSignal",
+        "defaultExpr": "td_yellow \u003e 0",
+        "description": "观澜原式顶底互斥锁存：黄K锁存启动多头，可只取刚翻黄当日",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "黄K=距金叉起点 \u003c 距死叉起点（锁存互斥）；底·蓝K=死叉后 MA5\u003cMA10；底确认=橙转当日站上 MA20 且 MA20 上行。",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式顶底互斥锁存信号：MA5/MA10 金叉启动顶·黄K、死叉启动底·蓝K，二者互斥锁存，只在反向触发时切换；MA20 主力进攻线上叠加「底确认」与「弱反抽」分层。"
+        },
+        "historyMode": "point_in_time",
+        "id": "td_yellow_trend",
+        "name": "顶底·黄K多头启动",
+        "params": [
+          {
+            "default": 0,
+            "integer": true,
+            "key": "just_turned",
+            "label": "仅刚翻黄",
+            "max": 1,
+            "min": 0,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartOverlay": "tdSignal",
+        "defaultExpr": "td_yellow_out \u003e 0",
+        "description": "黄K锁存解除转出警示，可叠加收盘跌破 MA5 过滤盘中毛刺",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "黄K=距金叉起点 \u003c 距死叉起点（锁存互斥）；底·蓝K=死叉后 MA5\u003cMA10；底确认=橙转当日站上 MA20 且 MA20 上行。",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式顶底互斥锁存信号：MA5/MA10 金叉启动顶·黄K、死叉启动底·蓝K，二者互斥锁存，只在反向触发时切换；MA20 主力进攻线上叠加「底确认」与「弱反抽」分层。"
+        },
+        "historyMode": "point_in_time",
+        "id": "td_yellow_out_block",
+        "name": "顶底·黄转出警示",
+        "params": [
+          {
+            "default": 1,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 20,
+            "min": 1,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 0,
+            "integer": true,
+            "key": "require_below_ma5",
+            "label": "需收盘破MA5",
+            "max": 1,
+            "min": 0,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartOverlay": "tdSignal",
+        "defaultExpr": "td_bottom_confirm \u003e 0",
+        "description": "回看窗口内出现底确认，可选择同时纳入弱反抽信号",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "黄K=距金叉起点 \u003c 距死叉起点（锁存互斥）；底·蓝K=死叉后 MA5\u003cMA10；底确认=橙转当日站上 MA20 且 MA20 上行。",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式顶底互斥锁存信号：MA5/MA10 金叉启动顶·黄K、死叉启动底·蓝K，二者互斥锁存，只在反向触发时切换；MA20 主力进攻线上叠加「底确认」与「弱反抽」分层。"
+        },
+        "historyMode": "point_in_time",
+        "id": "td_bottom_signal",
+        "name": "顶底·底确认转折",
+        "params": [
+          {
+            "default": 1,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 20,
+            "min": 1,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 0,
+            "integer": true,
+            "key": "include_weak_rec",
+            "label": "纳入弱反抽",
+            "max": 1,
+            "min": 0,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartOverlay": "boxZ",
+        "defaultExpr": "count(boxz_breakout \u003e 0, 5) \u003e= 1",
+        "description": "观澜原式箱体突破☆，可只取五线粘合的◆共振突破",
+        "glossary": {
+          "caveat": "以收盘价严格越前 15 日最高价（GS1）为准，盘中刺穿不算；突破后冻结上轨，跌破冻结位即释放，不因回踩单日收回改判。",
+          "formulaHint": "GS1=前15日最高、GS2=前15日最低、箱幅=(GS1−GS2)/GS2≤20%；5日量比=当日量/前5日均量\u003e2；五线=MA3/5/7/13/21 最高÷最低\u003c1.03。",
+          "legendGuide": [
+            {
+              "label": "◆共振",
+              "meaning": "突破 + 五线粘合同时成立，最强信号",
+              "tone": "up"
+            },
+            {
+              "label": "☆突破",
+              "meaning": "箱幅≤20% 且放量收盘越顶",
+              "tone": "up"
+            },
+            {
+              "label": "冻结上轨",
+              "meaning": "突破当日的箱顶基准，回踩跟踪（默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式横盘突破：以前 15 日高低构成箱体，箱幅≤20% 且 5 日量比\u003e2 放量收盘越箱顶为☆突破，叠加五线粘合\u003c1.03 为◆共振突破，突破后冻结上轨跟踪回踩。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boxz_breakout_block",
+        "name": "横盘突破Z·箱体突破☆",
+        "params": [
+          {
+            "default": 5,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 60,
+            "min": 1,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 0,
+            "integer": true,
+            "key": "resonance",
+            "label": "仅限共振◆",
+            "max": 1,
+            "min": 0,
+            "step": 1
+          },
+          {
+            "default": 0,
+            "integer": true,
+            "key": "require_yang",
+            "label": "仅限阳线",
+            "max": 1,
+            "min": 0,
+            "step": 1
+          },
+          {
+            "default": 0,
+            "key": "min_break_pct",
+            "label": "最小越顶幅度",
+            "max": 10,
+            "min": 0,
+            "step": 0.5,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "defaultExpr": "pvol_heap_wma5 \u003e 2 and pvol_heap_wma5_up \u003e 0",
+        "description": "PVOL 的 WMA5 堆量倍数超过阈值且仍在上行，主升堆量特征",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_heap_surge",
+        "name": "完美量能·WMA5堆量上行",
+        "params": [
+          {
+            "default": 2,
+            "key": "threshold",
+            "label": "堆量阈值",
+            "max": 10,
+            "min": 0.5,
+            "step": 0.1,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "defaultExpr": "pvol_liang_wang \u003e 0",
+        "description": "回看窗口内出现完美量能的 250 日量王信号（含当日，非全历史天量）",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_liang_wang_block",
+        "name": "完美量能·250 日量王",
+        "params": [
+          {
+            "default": 1,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 20,
+            "min": 1,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 0,
+            "integer": true,
+            "key": "exclude_prev_oneword",
+            "label": "排除前日一字板",
+            "max": 1,
+            "min": 0,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "defaultExpr": "pvol_fake_yin \u003e 0",
+        "description": "回看窗口内出现收盘低于开盘、同时高于前收的交易日",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_fake_yin_block",
+        "name": "完美量能·假阴真阳",
+        "params": [
+          {
+            "default": 1,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 20,
+            "min": 1,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 0,
+            "key": "min_pct",
+            "label": "最小涨幅",
+            "max": 10,
+            "min": 0,
+            "step": 0.5,
+            "unit": "%"
+          },
+          {
+            "default": 0,
+            "key": "max_drop_pct",
+            "label": "最大实体跌幅（0不限）",
+            "max": 15,
+            "min": 0,
+            "step": 0.5,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "defaultExpr": "fish_gold \u003e 0",
+        "description": "回看窗口内出现有效金叉，可按当日 XYS1 与开口差过滤",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "XYS0=(EMA³((2C+H+L)/3) 环比−1)×100；XYS1=MA(XYS0,2)、XYS2=MA(XYS0,3)；CYS13=(C/13日量加权成本−1)×100；XYSHSL=EMA(换手,13)。",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式捕捞季节：三次 EMA(3) 平滑的动量柱 XYS0 及 2 日快线 XYS1、3 日慢线 XYS2 金叉死叉；CYS13 成本偏离\u003e5 时按 13 日换手四档叠柱（大鱼）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_golden_cross",
+        "name": "捕捞季节·有效金叉",
+        "params": [
+          {
+            "default": 1,
+            "integer": true,
+            "key": "n",
+            "label": "回看天数",
+            "max": 20,
+            "min": 1,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 10,
+            "key": "max_xys1",
+            "label": "XYS1上限（10不限）",
+            "max": 10,
+            "min": -10,
+            "step": 0.5
+          },
+          {
+            "default": 0.02,
+            "key": "min_spread",
+            "label": "最小开口差",
+            "max": 1,
+            "min": 0.02,
+            "step": 0.02
+          }
+        ]
+      },
+      {
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "defaultExpr": "fish_level \u003e= 3",
+        "description": "捕捞季节四档叠柱达到指定档位（3=大鱼，4=绿柱）",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "XYS0=(EMA³((2C+H+L)/3) 环比−1)×100；XYS1=MA(XYS0,2)、XYS2=MA(XYS0,3)；CYS13=(C/13日量加权成本−1)×100；XYSHSL=EMA(换手,13)。",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式捕捞季节：三次 EMA(3) 平滑的动量柱 XYS0 及 2 日快线 XYS1、3 日慢线 XYS2 金叉死叉；CYS13 成本偏离\u003e5 时按 13 日换手四档叠柱（大鱼）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_big_fish_block",
+        "name": "捕捞季节·大鱼彩柱",
+        "params": [
+          {
+            "default": 3,
+            "integer": true,
+            "key": "min_level",
+            "label": "最低叠柱档位",
+            "max": 4,
+            "min": 1,
+            "step": 1,
+            "unit": "档"
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "supertrend",
+        "defaultExpr": "supertrend_dir(10, 3) \u003e 0",
+        "description": "超级趋势方向为正（多头），价站稳多头止损轨",
+        "glossary": {
+          "formulaHint": "基础上下轨=(H+L)/2±mult×ATR(N)；收盘跌破下轨转空、升破上轨转多。",
+          "origin": "generic",
+          "summary": "基于 ATR 动态止损翻转线的多空趋势跟踪指标，价上多头轨持多、下空头轨持空。"
+        },
+        "historyMode": "point_in_time",
+        "id": "supertrend_bull",
+        "name": "超级趋势·翻多站稳",
+        "params": [
+          {
+            "default": 10,
+            "integer": true,
+            "key": "n",
+            "label": "周期",
+            "max": 100,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 3,
+            "key": "mult",
+            "label": "ATR倍数",
+            "max": 10,
+            "min": 0.5,
+            "step": 0.5,
+            "unit": "倍"
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "vwap",
+        "defaultExpr": "close \u003e= vwap(20)",
+        "description": "收盘价站上滚动成交量加权均价，当日偏强",
+        "glossary": {
+          "formulaHint": "VWAP=Σ(典型价×量)/Σ量，典型价=(H+L+C)/3，默认滚动 20 日。",
+          "origin": "generic",
+          "summary": "按典型价与成交量加权的滚动机构成本均线，价在线上为当日偏强、线下偏弱。"
+        },
+        "historyMode": "point_in_time",
+        "id": "vwap_above",
+        "name": "VWAP·站上成交量加权均价",
+        "params": [
+          {
+            "default": 20,
+            "integer": true,
+            "key": "n",
+            "label": "周期",
+            "max": 250,
+            "min": 2,
+            "step": 5,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "donchian",
+        "defaultExpr": "close \u003e ref(donchian_up(20), 1)",
+        "description": "收盘价突破前一日唐奇安通道上轨",
+        "glossary": {
+          "formulaHint": "上轨=N日最高价、下轨=N日最低价、中轨=(上轨+下轨)/2。",
+          "origin": "generic",
+          "summary": "N 日最高价上轨与最低价下轨，海龟交易法突破通道；收盘突破上轨视为趋势启动。"
+        },
+        "historyMode": "point_in_time",
+        "id": "donchian_breakout",
+        "name": "唐奇安通道·突破上轨",
+        "params": [
+          {
+            "default": 20,
+            "integer": true,
+            "key": "n",
+            "label": "周期",
+            "max": 250,
+            "min": 2,
+            "step": 5,
+            "unit": "日"
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartOverlay": "bbi",
+        "defaultExpr": "close \u003e= bbi(3, 6, 12, 24) and bbi(3, 6, 12, 24) \u003e ref(bbi(3, 6, 12, 24), 1)",
+        "description": "收盘站上 BBI 且 BBI 较前一日上行",
+        "glossary": {
+          "formulaHint": "BBI=(MA3+MA6+MA12+MA24)/4。",
+          "origin": "generic",
+          "summary": "四条不同周期均线加权平均而成的单线多空分水岭，价在其上偏多、其下偏空。"
+        },
+        "historyMode": "point_in_time",
+        "id": "bbi_bull_turn",
+        "name": "BBI多空指标·站上且上拐"
+      },
+      {
+        "category": "指标信号",
+        "chartPane": "dmi",
+        "defaultExpr": "dmi_pdi(14) \u003e dmi_mdi(14) and dmi_adx(14) \u003e= 20",
+        "description": "+DI 高于 -DI 且 ADX 达到强度下限，多头趋势占优",
+        "glossary": {
+          "formulaHint": "+DI=100×平滑(+DM)/TR；-DI=100×平滑(−DM)/TR；ADX=DX 的 Wilder 平滑。",
+          "origin": "generic",
+          "summary": "+DI / -DI 多空力量与 ADX 趋势强度，ADX\u003e25 视为强趋势（不分方向）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "dmi_bull_strength",
+        "name": "DMI趋向·多头占优且ADX走强",
+        "params": [
+          {
+            "default": 14,
+            "integer": true,
+            "key": "n",
+            "label": "周期",
+            "max": 100,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": 20,
+            "key": "adx_min",
+            "label": "ADX下限",
+            "max": 100,
+            "min": 0,
+            "step": 5
+          }
+        ]
+      },
+      {
+        "category": "指标信号",
+        "chartPane": "cci",
+        "defaultExpr": "cross(cci(14), -100)",
+        "description": "CCI 自低位上穿阈值，超卖拐点信号",
+        "glossary": {
+          "formulaHint": "CCI=(典型价−SMA)/(0.015×平均绝对偏差)，典型价=(H+L+C)/3。",
+          "origin": "generic",
+          "summary": "典型价偏离均值的常态分布震荡，±100 突破信号，常用于超买超卖与趋势强度。"
+        },
+        "historyMode": "point_in_time",
+        "id": "cci_oversold_rebound",
+        "name": "CCI顺势指标·超卖上穿拐点",
+        "params": [
+          {
+            "default": 14,
+            "integer": true,
+            "key": "n",
+            "label": "周期",
+            "max": 100,
+            "min": 2,
+            "step": 1,
+            "unit": "日"
+          },
+          {
+            "default": -100,
+            "key": "level",
+            "label": "上穿阈值",
+            "max": 500,
+            "min": -500,
+            "step": 10
+          }
+        ]
+      }
+    ],
+    "customIndicators": [
+      {
+        "abbr": "MVOL",
+        "glossary": {
+          "caveat": "颜色只描述量价状态，不能单独作为交易依据。缺测量柱留空。",
+          "formulaHint": "放量为当日量至少是 5 日均量的 1.5 倍，缩量阳线低于 0.7 倍，颜色采用首条命中规则。",
+          "origin": "custom",
+          "summary": "按成交量相对 5 日均量的倍数和 K 线阴阳分色。"
+        },
+        "id": "custom_multi_color_vol",
+        "kind": "pane",
+        "name": "自定义多色量柱",
+        "outputs": [
+          {
+            "expression": "V",
+            "key": "volume",
+            "label": "多色量柱",
+            "rules": [
+              {
+                "color": "up",
+                "condition": "V\u003e=1.5*MA(V,N) AND C\u003e=O",
+                "legend": "放量阳线"
+              },
+              {
+                "color": "down",
+                "condition": "V\u003e=1.5*MA(V,N) AND C\u003cO",
+                "legend": "放量阴线"
+              },
+              {
+                "color": "warn",
+                "condition": "V\u003c0.7*MA(V,N) AND C\u003e=O",
+                "legend": "缩量阳线"
+              },
+              {
+                "color": "muted",
+                "condition": "1==1",
+                "legend": "常规量柱"
+              }
+            ],
+            "type": "cond_bar"
+          },
+          {
+            "color": "cyan",
+            "expression": "MA(V,N)",
+            "key": "mv5",
+            "label": "5 日均量",
+            "type": "line"
+          }
+        ],
+        "vars": [
+          {
+            "expression": "5",
+            "key": "N"
+          }
+        ]
+      },
+      {
+        "abbr": "XYS",
+        "glossary": {
+          "caveat": "交叉只描述动量变化，价格缺失时不得用零值续算。",
+          "formulaHint": "XYS0 为 EMA³((2C+H+L)/3,3) 的日环比百分比，XYS1 和 XYS2 为 XYS0 的 2 日和 3 日均值。",
+          "origin": "custom",
+          "summary": "对三次平滑的加权价格计算日变化率，再取快慢两条均线查看短期动量。"
+        },
+        "id": "custom_xys_lines",
+        "kind": "pane",
+        "name": "自定义动量双线 XYS",
+        "outputs": [
+          {
+            "color": "accent",
+            "expression": "MA(XYS0,2)",
+            "key": "xys1",
+            "label": "XYS1 快线",
+            "type": "line"
+          },
+          {
+            "color": "warn",
+            "expression": "MA(XYS0,3)",
+            "key": "xys2",
+            "label": "XYS2 慢线",
+            "type": "line"
+          }
+        ],
+        "vars": [
+          {
+            "expression": "(2*C+H+L)/3",
+            "key": "WY1"
+          },
+          {
+            "expression": "EMA(EMA(EMA(WY1,3),3),3)",
+            "key": "WY4"
+          },
+          {
+            "expression": "(WY4/REF(WY4,1)-1)*100",
+            "key": "XYS0"
+          }
+        ]
+      }
+    ],
+    "fields": [
+      {
+        "cadence": "realtime",
+        "category": "实时量价",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "pct",
+        "histogram": true,
+        "historyMode": "point_in_time",
+        "id": "change_pct",
+        "kind": "number",
+        "label": "涨跌幅",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "强势上涨 ≥5%",
+            "op": "\u003e=",
+            "value": 5
+          },
+          {
+            "label": "温和上涨 2%~6%",
+            "op": "between",
+            "value": 2,
+            "value2": 6
+          },
+          {
+            "label": "回调下跌 ≤-3%",
+            "op": "\u003c=",
+            "value": -3
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "realtime",
+        "category": "实时量价",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "close",
+        "historyMode": "point_in_time",
+        "id": "price",
+        "kind": "number",
+        "label": "现价",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "低价股 ≤10元",
+            "op": "\u003c=",
+            "value": 10
+          },
+          {
+            "label": "中价股 10~50元",
+            "op": "between",
+            "value": 10,
+            "value2": 50
+          },
+          {
+            "label": "高价股 ≥50元",
+            "op": "\u003e=",
+            "value": 50
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "realtime",
+        "category": "实时量价",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "amplitude",
+        "historyMode": "point_in_time",
+        "id": "amplitude",
+        "kind": "number",
+        "label": "振幅",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "低波窄幅 ≤3%",
+            "op": "\u003c=",
+            "value": 3
+          },
+          {
+            "label": "高波震荡 ≥7%",
+            "op": "\u003e=",
+            "value": 7
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "realtime",
+        "category": "实时量价",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "turnover",
+        "histogram": true,
+        "historyMode": "point_in_time",
+        "id": "turnover",
+        "kind": "number",
+        "label": "换手率",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "温和活跃 3%~8%",
+            "op": "between",
+            "value": 3,
+            "value2": 8
+          },
+          {
+            "label": "高换手 8%~20%",
+            "op": "between",
+            "value": 8,
+            "value2": 20
+          },
+          {
+            "label": "爆量换手 ≥20%",
+            "op": "\u003e=",
+            "value": 20
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "realtime",
+        "category": "实时量价",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "volume_ratio",
+        "histogram": true,
+        "historyMode": "snapshot_only",
+        "id": "volume_ratio",
+        "kind": "number",
+        "label": "量比",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "温和放量 ≥1.5倍",
+            "op": "\u003e=",
+            "value": 1.5
+          },
+          {
+            "label": "明显放量 ≥2.5倍",
+            "op": "\u003e=",
+            "value": 2.5
+          },
+          {
+            "label": "缩量 ≤0.7倍",
+            "op": "\u003c=",
+            "value": 0.7
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "倍"
+      },
+      {
+        "cadence": "realtime",
+        "category": "实时量价",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "speed",
+        "historyMode": "snapshot_only",
+        "id": "speed",
+        "kind": "number",
+        "label": "5分钟涨速",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "急拉 ≥2%",
+            "op": "\u003e=",
+            "value": 2
+          },
+          {
+            "label": "急跌 ≤-2%",
+            "op": "\u003c=",
+            "value": -2
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "realtime",
+        "category": "实时量价",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "volume",
+        "historyMode": "point_in_time",
+        "id": "volume",
+        "kind": "number",
+        "label": "成交量",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "手"
+      },
+      {
+        "cadence": "daily",
+        "category": "实时量价",
+        "dataset": "tdx.daily",
+        "domain": "quote_valuation",
+        "exprIdent": "vwap",
+        "glossary": {
+          "formulaHint": "amount / (volume * 100)；须在未复权 [0.98*low, 1.02*high] 内，缺值或零成交量为未知",
+          "origin": "generic",
+          "summary": "当日成交额除以成交股数；不是累计 VWAP 指标。可用 REF(VWAP, 1) 读取前一交易日。"
+        },
+        "historyMode": "point_in_time",
+        "id": "vwap",
+        "kind": "number",
+        "label": "当日成交均价",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "元（未复权）"
+      },
+      {
+        "cadence": "realtime",
+        "category": "规模资金",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "amount",
+        "histogram": true,
+        "historyMode": "point_in_time",
+        "id": "amount",
+        "kind": "number",
+        "label": "成交额",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "活跃 ≥3亿",
+            "op": "\u003e=",
+            "value": 300000000
+          },
+          {
+            "label": "大成交 ≥10亿",
+            "op": "\u003e=",
+            "value": 1000000000
+          },
+          {
+            "label": "核心容量 ≥30亿",
+            "op": "\u003e=",
+            "value": 3000000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "realtime",
+        "category": "规模资金",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "float_mv",
+        "histogram": true,
+        "historyMode": "point_in_time",
+        "id": "float_mv",
+        "kind": "number",
+        "label": "流通市值",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "微盘 \u003c30亿",
+            "op": "\u003c=",
+            "value": 3000000000
+          },
+          {
+            "label": "小盘 30~100亿",
+            "op": "between",
+            "value": 3000000000,
+            "value2": 10000000000
+          },
+          {
+            "label": "中盘 100~500亿",
+            "op": "between",
+            "value": 10000000000,
+            "value2": 50000000000
+          },
+          {
+            "label": "大盘 ≥500亿",
+            "op": "\u003e=",
+            "value": 50000000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "realtime",
+        "category": "规模资金",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "total_mv",
+        "historyMode": "point_in_time",
+        "id": "total_mv",
+        "kind": "number",
+        "label": "总市值",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "小市值 \u003c50亿",
+            "op": "\u003c=",
+            "value": 5000000000
+          },
+          {
+            "label": "中市值 50~300亿",
+            "op": "between",
+            "value": 5000000000,
+            "value2": 30000000000
+          },
+          {
+            "label": "权重 ≥500亿",
+            "op": "\u003e=",
+            "value": 50000000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "realtime",
+        "category": "估值指标",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "pe_ttm",
+        "histogram": true,
+        "historyMode": "snapshot_only",
+        "id": "pe_ttm",
+        "kind": "number",
+        "label": "市盈率(TTM)",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "低估值 0~20倍",
+            "op": "between",
+            "value": 0,
+            "value2": 20
+          },
+          {
+            "label": "合理估值 0~35倍",
+            "op": "between",
+            "value": 0,
+            "value2": 35
+          },
+          {
+            "label": "亏损股 \u003c0",
+            "op": "\u003c",
+            "value": 0
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "倍"
+      },
+      {
+        "cadence": "realtime",
+        "category": "估值指标",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "pe_static",
+        "historyMode": "snapshot_only",
+        "id": "pe_static",
+        "kind": "number",
+        "label": "静态市盈率",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "倍"
+      },
+      {
+        "cadence": "realtime",
+        "category": "估值指标",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "exprIdent": "pb",
+        "historyMode": "snapshot_only",
+        "id": "pb",
+        "kind": "number",
+        "label": "市净率(PB)",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "破净 \u003c1倍",
+            "op": "\u003c",
+            "value": 1
+          },
+          {
+            "label": "低PB 0~2倍",
+            "op": "between",
+            "value": 0,
+            "value2": 2
+          },
+          {
+            "label": "稳健 0~5倍",
+            "op": "between",
+            "value": 0,
+            "value2": 5
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "倍"
+      },
+      {
+        "cadence": "realtime",
+        "category": "实时量价",
+        "dataset": "quotes.market",
+        "domain": "quote_valuation",
+        "historyMode": "snapshot_only",
+        "id": "limit_up_dist_pct",
+        "kind": "number",
+        "label": "距涨停空间",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "逼近涨停 ≤2%",
+            "op": "\u003c=",
+            "value": 2
+          },
+          {
+            "label": "冲刺区间 0.5%~4%",
+            "op": "between",
+            "value": 0.5,
+            "value2": 4
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "阶段涨跌",
+        "dataset": "tdx.daily",
+        "domain": "quote_valuation",
+        "exprIdent": "pct_5d",
+        "historyMode": "point_in_time",
+        "id": "pct_5d",
+        "kind": "number",
+        "label": "5日涨跌幅",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "短期强势 ≥10%",
+            "op": "\u003e=",
+            "value": 10
+          },
+          {
+            "label": "短期回调 ≤-5%",
+            "op": "\u003c=",
+            "value": -5
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "阶段涨跌",
+        "dataset": "tdx.daily",
+        "domain": "quote_valuation",
+        "exprIdent": "pct_10d",
+        "historyMode": "point_in_time",
+        "id": "pct_10d",
+        "kind": "number",
+        "label": "10日涨跌幅",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "阶段涨跌",
+        "dataset": "tdx.daily",
+        "domain": "quote_valuation",
+        "exprIdent": "pct_20d",
+        "historyMode": "point_in_time",
+        "id": "pct_20d",
+        "kind": "number",
+        "label": "20日涨跌幅",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "月线走强 ≥15%",
+            "op": "\u003e=",
+            "value": 15
+          },
+          {
+            "label": "月线横盘 -5%~10%",
+            "op": "between",
+            "value": -5,
+            "value2": 10
+          },
+          {
+            "label": "超跌 ≤-15%",
+            "op": "\u003c=",
+            "value": -15
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "阶段涨跌",
+        "dataset": "tdx.daily",
+        "domain": "quote_valuation",
+        "exprIdent": "pct_60d",
+        "historyMode": "point_in_time",
+        "id": "pct_60d",
+        "kind": "number",
+        "label": "60日涨跌幅",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "阶段涨跌",
+        "dataset": "tdx.daily",
+        "domain": "quote_valuation",
+        "historyMode": "point_in_time",
+        "id": "pct_120d",
+        "kind": "number",
+        "label": "120日涨跌幅",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "阶段涨跌",
+        "dataset": "tdx.daily",
+        "domain": "quote_valuation",
+        "historyMode": "point_in_time",
+        "id": "pct_250d",
+        "kind": "number",
+        "label": "250日涨跌幅",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "阶段涨跌",
+        "dataset": "tdx.daily",
+        "domain": "quote_valuation",
+        "historyMode": "point_in_time",
+        "id": "pos_60d",
+        "kind": "number",
+        "label": "60日价格分位",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "底部低位 ≤25%",
+            "op": "\u003c=",
+            "value": 25
+          },
+          {
+            "label": "中枢区间 30%~70%",
+            "op": "between",
+            "value": 30,
+            "value2": 70
+          },
+          {
+            "label": "高位强势 ≥80%",
+            "op": "\u003e=",
+            "value": 80
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "盈利能力",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "exprIdent": "roe",
+        "historyMode": "snapshot_only",
+        "id": "roe",
+        "kind": "number",
+        "label": "加权ROE",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "优质 ≥10%",
+            "op": "\u003e=",
+            "value": 10
+          },
+          {
+            "label": "高ROE ≥15%",
+            "op": "\u003e=",
+            "value": 15
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "成长规模",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "historyMode": "snapshot_only",
+        "id": "revenue",
+        "kind": "number",
+        "label": "营业总收入",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "成长规模",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "exprIdent": "revenue_yoy",
+        "historyMode": "snapshot_only",
+        "id": "revenue_yoy",
+        "kind": "number",
+        "label": "营收同比增长",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "正增长 ≥0%",
+            "op": "\u003e=",
+            "value": 0
+          },
+          {
+            "label": "高成长 ≥20%",
+            "op": "\u003e=",
+            "value": 20
+          },
+          {
+            "label": "爆发 ≥50%",
+            "op": "\u003e=",
+            "value": 50
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "成长规模",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "historyMode": "snapshot_only",
+        "id": "revenue_qoq",
+        "kind": "number",
+        "label": "营收环比增长",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "盈利能力",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "historyMode": "snapshot_only",
+        "id": "net_profit",
+        "kind": "number",
+        "label": "归母净利润",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "盈利 \u003e0",
+            "op": "\u003e",
+            "value": 0
+          },
+          {
+            "label": "利润 ≥1亿",
+            "op": "\u003e=",
+            "value": 100000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "成长规模",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "exprIdent": "profit_yoy",
+        "historyMode": "snapshot_only",
+        "id": "profit_yoy",
+        "kind": "number",
+        "label": "净利同比增长",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "正增长 ≥0%",
+            "op": "\u003e=",
+            "value": 0
+          },
+          {
+            "label": "业绩高增 ≥30%",
+            "op": "\u003e=",
+            "value": 30
+          },
+          {
+            "label": "翻倍增长 ≥100%",
+            "op": "\u003e=",
+            "value": 100
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "成长规模",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "historyMode": "snapshot_only",
+        "id": "profit_qoq",
+        "kind": "number",
+        "label": "净利环比增长",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "盈利能力",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "exprIdent": "gross_margin",
+        "historyMode": "snapshot_only",
+        "id": "gross_margin",
+        "kind": "number",
+        "label": "销售毛利率",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "高毛利 ≥30%",
+            "op": "\u003e=",
+            "value": 30
+          },
+          {
+            "label": "超高毛利 ≥50%",
+            "op": "\u003e=",
+            "value": 50
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "盈利能力",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "historyMode": "snapshot_only",
+        "id": "eps",
+        "kind": "number",
+        "label": "每股收益(EPS)",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "盈利能力",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "historyMode": "snapshot_only",
+        "id": "bps",
+        "kind": "number",
+        "label": "每股净资产(BPS)",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "盈利能力",
+        "dataset": "financials.snapshot",
+        "domain": "financials",
+        "historyMode": "snapshot_only",
+        "id": "op_cash_per_share",
+        "kind": "number",
+        "label": "每股经营现金流",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "现金流为正 \u003e0",
+            "op": "\u003e",
+            "value": 0
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "realtime",
+        "category": "规模资金",
+        "dataset": "quotes.market",
+        "domain": "capital_chips",
+        "exprIdent": "main_net",
+        "historyMode": "snapshot_only",
+        "id": "main_net",
+        "kind": "number",
+        "label": "主力净额",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "净流入 \u003e0",
+            "op": "\u003e",
+            "value": 0
+          },
+          {
+            "label": "大幅流入 ≥5000万",
+            "op": "\u003e=",
+            "value": 50000000
+          },
+          {
+            "label": "大单流入 ≥1亿",
+            "op": "\u003e=",
+            "value": 100000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "realtime",
+        "category": "规模资金",
+        "dataset": "quotes.market",
+        "domain": "capital_chips",
+        "exprIdent": "main_net_pct",
+        "histogram": true,
+        "historyMode": "snapshot_only",
+        "id": "main_net_pct",
+        "kind": "number",
+        "label": "主力净占比",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "明显流入 ≥5%",
+            "op": "\u003e=",
+            "value": 5
+          },
+          {
+            "label": "强力抢筹 ≥12%",
+            "op": "\u003e=",
+            "value": 12
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "realtime",
+        "category": "规模资金",
+        "dataset": "moneyflow.sina",
+        "domain": "capital_chips",
+        "exprIdent": "sina_net_amount",
+        "historyMode": "snapshot_only",
+        "id": "sina_net_amount",
+        "kind": "number",
+        "label": "新浪资金净流入",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "realtime",
+        "category": "规模资金",
+        "dataset": "moneyflow.sina",
+        "domain": "capital_chips",
+        "exprIdent": "sina_net_pct",
+        "historyMode": "snapshot_only",
+        "id": "sina_net_pct",
+        "kind": "number",
+        "label": "新浪净流入占比",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "龙虎榜",
+        "dataset": "lhb.daily",
+        "domain": "capital_chips",
+        "exprIdent": "in_lhb",
+        "historyMode": "point_in_time",
+        "id": "in_lhb",
+        "kind": "bool",
+        "label": "当日上龙虎榜",
+        "layer": "L1",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "龙虎榜",
+        "dataset": "lhb.daily",
+        "domain": "capital_chips",
+        "exprIdent": "lhb_net_buy",
+        "historyMode": "point_in_time",
+        "id": "lhb_net_buy",
+        "kind": "number",
+        "label": "龙虎榜净买额",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "龙虎榜净买 \u003e0",
+            "op": "\u003e",
+            "value": 0
+          },
+          {
+            "label": "大额净买 ≥5000万",
+            "op": "\u003e=",
+            "value": 50000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "daily",
+        "category": "龙虎榜",
+        "dataset": "lhb.daily",
+        "domain": "capital_chips",
+        "historyMode": "point_in_time",
+        "id": "lhb_deal_ratio",
+        "kind": "number",
+        "label": "龙虎榜成交占比",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "筹码结构",
+        "dataset": "tdx.daily",
+        "domain": "capital_chips",
+        "exprIdent": "chip_profit_ratio",
+        "historyMode": "snapshot_only",
+        "id": "chip_profit_ratio",
+        "kind": "number",
+        "label": "筹码获利盘比例",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "获利丰厚 ≥80%",
+            "op": "\u003e=",
+            "value": 80
+          },
+          {
+            "label": "超跌套牢 ≤20%",
+            "op": "\u003c=",
+            "value": 20
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "drawdown_20d",
+        "historyMode": "point_in_time",
+        "id": "drawdown_20d",
+        "kind": "number",
+        "label": "20日高点回撤",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "紧贴前高 ≥-3%",
+            "op": "\u003e=",
+            "value": -3
+          },
+          {
+            "label": "健康回踩 -10%~-3%",
+            "op": "between",
+            "value": -10,
+            "value2": -3
+          },
+          {
+            "label": "深度回调 ≤-15%",
+            "op": "\u003c=",
+            "value": -15
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "drawdown_60d",
+        "historyMode": "point_in_time",
+        "id": "drawdown_60d",
+        "kind": "number",
+        "label": "60日高点回撤",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "vol_ratio_5d",
+        "historyMode": "point_in_time",
+        "id": "vol_ratio_5d",
+        "kind": "number",
+        "label": "5日量比",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "放量 ≥1.5倍",
+            "op": "\u003e=",
+            "value": 1.5
+          },
+          {
+            "label": "缩量 ≤0.7倍",
+            "op": "\u003c=",
+            "value": 0.7
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "倍"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "vol_ratio_20d",
+        "historyMode": "point_in_time",
+        "id": "vol_ratio_20d",
+        "kind": "number",
+        "label": "20日量比",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "倍"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "consec_up",
+        "historyMode": "point_in_time",
+        "id": "consec_up",
+        "kind": "number",
+        "label": "连涨天数",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "连涨 ≥3天",
+            "op": "\u003e=",
+            "value": 3
+          },
+          {
+            "label": "连涨 ≥5天",
+            "op": "\u003e=",
+            "value": 5
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "天"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "zt_count_10d",
+        "historyMode": "point_in_time",
+        "id": "zt_count_10d",
+        "kind": "number",
+        "label": "近10日涨停次数",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "有涨停基因 ≥1次",
+            "op": "\u003e=",
+            "value": 1
+          },
+          {
+            "label": "高频妖股 ≥3次",
+            "op": "\u003e=",
+            "value": 3
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "次"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "zt_count_20d",
+        "historyMode": "point_in_time",
+        "id": "zt_count_20d",
+        "kind": "number",
+        "label": "近20日涨停次数",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "次"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "chartOverlay": "MA20",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "bias_20",
+        "historyMode": "point_in_time",
+        "id": "bias_20",
+        "kind": "number",
+        "label": "20日乖离率",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "贴近20日线 -2%~3%",
+            "op": "between",
+            "value": -2,
+            "value2": 3
+          },
+          {
+            "label": "高位偏离 ≥15%",
+            "op": "\u003e=",
+            "value": 15
+          },
+          {
+            "label": "超跌偏离 ≤-10%",
+            "op": "\u003c=",
+            "value": -10
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术派生",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "atr14_pct",
+        "historyMode": "point_in_time",
+        "id": "atr14_pct",
+        "kind": "number",
+        "label": "14日波动率(ATR%)",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "技术形态",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "historyMode": "point_in_time",
+        "id": "expr",
+        "kind": "expr",
+        "label": "技术公式",
+        "layer": "L2",
+        "ops": [
+          "eval"
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "tdSignal",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "td_yellow",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "gold 或 (C\u003eMA5 且 MA5\u003eMA10 且 MA5↑)",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "顶·黄K：MA5/MA10 金叉（或价站上 MA5 且 MA5\u003eMA10 且 MA5 上行）启动，与底·蓝K 互斥锁存。"
+        },
+        "historyMode": "point_in_time",
+        "id": "td_yellow",
+        "kind": "bool",
+        "label": "顶底·黄K趋势",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "tdSignal",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "td_yellow_out",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "昨黄 且 今非黄",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "黄转出：昨日顶·黄K 今日解除（锁存态被反向触发）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "td_yellow_out",
+        "kind": "bool",
+        "label": "顶底·黄转出警示",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "tdSignal",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "td_orange",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "死叉后 MA5\u003cMA10",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "底·蓝K：MA10 上穿 MA5 死叉启动的空头锁存，字段名沿用 td_orange。"
+        },
+        "historyMode": "point_in_time",
+        "id": "td_orange",
+        "kind": "bool",
+        "label": "底·蓝K(空头锁存)",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "tdSignal",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "td_bottom_confirm",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "orangeToRec 且 C\u003eMA20 且 MA20↑",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "enhanced",
+          "summary": "底确认（选股字段名）：同 confirm，橙转 + MA20 上。"
+        },
+        "historyMode": "point_in_time",
+        "id": "td_bottom_confirm",
+        "kind": "bool",
+        "label": "顶底·底确认",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "tdSignal",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "td_weak_rec",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "orangeToRec 且 !bottomConfirm",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "enhanced",
+          "summary": "弱反抽（显式增强）：底·蓝K 转出但未站稳 MA20 上行，仅 20 日线下反抽。"
+        },
+        "historyMode": "point_in_time",
+        "id": "td_weak_rec",
+        "kind": "bool",
+        "label": "顶底·弱反抽",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "boxZ",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "boxz_breakout",
+        "glossary": {
+          "caveat": "以收盘价严格越前 15 日最高价（GS1）为准，盘中刺穿不算；突破后冻结上轨，跌破冻结位即释放，不因回踩单日收回改判。",
+          "formulaHint": "GS1=前15日最高、GS2=前15日最低、箱幅=(GS1−GS2)/GS2≤20%；5日量比=当日量/前5日均量\u003e2；五线=MA3/5/7/13/21 最高÷最低\u003c1.03。",
+          "legendGuide": [
+            {
+              "label": "◆共振",
+              "meaning": "突破 + 五线粘合同时成立，最强信号",
+              "tone": "up"
+            },
+            {
+              "label": "☆突破",
+              "meaning": "箱幅≤20% 且放量收盘越顶",
+              "tone": "up"
+            },
+            {
+              "label": "冻结上轨",
+              "meaning": "突破当日的箱顶基准，回踩跟踪（默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式横盘突破：以前 15 日高低构成箱体，箱幅≤20% 且 5 日量比\u003e2 放量收盘越箱顶为☆突破，叠加五线粘合\u003c1.03 为◆共振突破，突破后冻结上轨跟踪回踩。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boxz_breakout",
+        "kind": "bool",
+        "label": "箱体Z·突破信号☆",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "boxZ",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "boxz_resonance",
+        "glossary": {
+          "caveat": "以收盘价严格越前 15 日最高价（GS1）为准，盘中刺穿不算；突破后冻结上轨，跌破冻结位即释放，不因回踩单日收回改判。",
+          "formulaHint": "GS1=前15日最高、GS2=前15日最低、箱幅=(GS1−GS2)/GS2≤20%；5日量比=当日量/前5日均量\u003e2；五线=MA3/5/7/13/21 最高÷最低\u003c1.03。",
+          "legendGuide": [
+            {
+              "label": "◆共振",
+              "meaning": "突破 + 五线粘合同时成立，最强信号",
+              "tone": "up"
+            },
+            {
+              "label": "☆突破",
+              "meaning": "箱幅≤20% 且放量收盘越顶",
+              "tone": "up"
+            },
+            {
+              "label": "冻结上轨",
+              "meaning": "突破当日的箱顶基准，回踩跟踪（默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式横盘突破：以前 15 日高低构成箱体，箱幅≤20% 且 5 日量比\u003e2 放量收盘越箱顶为☆突破，叠加五线粘合\u003c1.03 为◆共振突破，突破后冻结上轨跟踪回踩。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boxz_resonance",
+        "kind": "bool",
+        "label": "箱体Z·共振突破◆",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "boxZ",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "boxz_width_pct",
+        "glossary": {
+          "caveat": "以收盘价严格越前 15 日最高价（GS1）为准，盘中刺穿不算；突破后冻结上轨，跌破冻结位即释放，不因回踩单日收回改判。",
+          "formulaHint": "GS1=前15日最高、GS2=前15日最低、箱幅=(GS1−GS2)/GS2≤20%；5日量比=当日量/前5日均量\u003e2；五线=MA3/5/7/13/21 最高÷最低\u003c1.03。",
+          "legendGuide": [
+            {
+              "label": "◆共振",
+              "meaning": "突破 + 五线粘合同时成立，最强信号",
+              "tone": "up"
+            },
+            {
+              "label": "☆突破",
+              "meaning": "箱幅≤20% 且放量收盘越顶",
+              "tone": "up"
+            },
+            {
+              "label": "冻结上轨",
+              "meaning": "突破当日的箱顶基准，回踩跟踪（默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式横盘突破：以前 15 日高低构成箱体，箱幅≤20% 且 5 日量比\u003e2 放量收盘越箱顶为☆突破，叠加五线粘合\u003c1.03 为◆共振突破，突破后冻结上轨跟踪回踩。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boxz_width_pct",
+        "kind": "number",
+        "label": "箱体Z·箱幅%",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "boxZ",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "boxz_flat",
+        "glossary": {
+          "caveat": "以收盘价严格越前 15 日最高价（GS1）为准，盘中刺穿不算；突破后冻结上轨，跌破冻结位即释放，不因回踩单日收回改判。",
+          "formulaHint": "GS1=前15日最高、GS2=前15日最低、箱幅=(GS1−GS2)/GS2≤20%；5日量比=当日量/前5日均量\u003e2；五线=MA3/5/7/13/21 最高÷最低\u003c1.03。",
+          "legendGuide": [
+            {
+              "label": "◆共振",
+              "meaning": "突破 + 五线粘合同时成立，最强信号",
+              "tone": "up"
+            },
+            {
+              "label": "☆突破",
+              "meaning": "箱幅≤20% 且放量收盘越顶",
+              "tone": "up"
+            },
+            {
+              "label": "冻结上轨",
+              "meaning": "突破当日的箱顶基准，回踩跟踪（默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式横盘突破：以前 15 日高低构成箱体，箱幅≤20% 且 5 日量比\u003e2 放量收盘越箱顶为☆突破，叠加五线粘合\u003c1.03 为◆共振突破，突破后冻结上轨跟踪回踩。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boxz_flat",
+        "kind": "bool",
+        "label": "箱体Z·横盘蓄势",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "boxZ",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "boxz_tight",
+        "glossary": {
+          "caveat": "以收盘价严格越前 15 日最高价（GS1）为准，盘中刺穿不算；突破后冻结上轨，跌破冻结位即释放，不因回踩单日收回改判。",
+          "formulaHint": "GS1=前15日最高、GS2=前15日最低、箱幅=(GS1−GS2)/GS2≤20%；5日量比=当日量/前5日均量\u003e2；五线=MA3/5/7/13/21 最高÷最低\u003c1.03。",
+          "legendGuide": [
+            {
+              "label": "◆共振",
+              "meaning": "突破 + 五线粘合同时成立，最强信号",
+              "tone": "up"
+            },
+            {
+              "label": "☆突破",
+              "meaning": "箱幅≤20% 且放量收盘越顶",
+              "tone": "up"
+            },
+            {
+              "label": "冻结上轨",
+              "meaning": "突破当日的箱顶基准，回踩跟踪（默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式横盘突破：以前 15 日高低构成箱体，箱幅≤20% 且 5 日量比\u003e2 放量收盘越箱顶为☆突破，叠加五线粘合\u003c1.03 为◆共振突破，突破后冻结上轨跟踪回踩。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boxz_tight",
+        "kind": "bool",
+        "label": "箱体Z·五线粘合",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartOverlay": "boxZ",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "boxz_frozen_upper",
+        "glossary": {
+          "caveat": "以收盘价严格越前 15 日最高价（GS1）为准，盘中刺穿不算；突破后冻结上轨，跌破冻结位即释放，不因回踩单日收回改判。",
+          "formulaHint": "上一根保留的突破时 GS1",
+          "legendGuide": [
+            {
+              "label": "◆共振",
+              "meaning": "突破 + 五线粘合同时成立，最强信号",
+              "tone": "up"
+            },
+            {
+              "label": "☆突破",
+              "meaning": "箱幅≤20% 且放量收盘越顶",
+              "tone": "up"
+            },
+            {
+              "label": "冻结上轨",
+              "meaning": "突破当日的箱顶基准，回踩跟踪（默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "冻结上轨从突破后的下一根起显示，收盘跌破当天仍显示原值，下一根起释放。再次突破时更新基准。"
+        },
+        "historyMode": "point_in_time",
+        "id": "boxz_frozen_upper",
+        "kind": "number",
+        "label": "箱体Z·冻结上轨",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_heap_wma5",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "heapWma5\u003e2 为堆量",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "WMA5堆量（选股字段名 heapWma5）：同 wma5，满 250 根才出值。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_heap_wma5",
+        "kind": "number",
+        "label": "PVOL·WMA5堆量",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "≥2.0 堆量区",
+            "op": "\u003e=",
+            "value": 2
+          }
+        ],
+        "status": "ready",
+        "unit": "倍"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_is_heap",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_is_heap",
+        "kind": "bool",
+        "label": "PVOL·是否堆量",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_heap_wma5_up",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_heap_wma5_up",
+        "kind": "bool",
+        "label": "PVOL·堆量上行",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_liang_wang",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "A≥max(近250日成交额) 且 额比≥2 且 量比5\u003e3",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "250 日量王：当日成交额达近 250 日新高（允许并列），且额比前日≥2、5 日量比\u003e3；不足 250 日为预热，窗口缺口为缺失。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_liang_wang",
+        "kind": "bool",
+        "label": "PVOL·250 日量王",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_fake_yin",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_fake_yin",
+        "kind": "bool",
+        "label": "PVOL·假阴真阳",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_amo_new_high",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "A\u003eA昨 且 A\u003emax(A[1..200])",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "AMO新高：当日成交额超过前 200 日最大成交额。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_amo_new_high",
+        "kind": "bool",
+        "label": "PVOL·AMO新高",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_v5_up",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "V/昨量≥5 且 C\u003e昨收，排除假阴真阳",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "五倍量涨：成交量至少为前日的五倍，收盘高于前收，且无假阴真阳信号。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_v5_up",
+        "kind": "bool",
+        "label": "PVOL·五倍量涨",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_v5_dn",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "V/昨量≥5 且 C\u003c昨收",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "五倍量跌：成交量至少为前日的五倍，收盘低于前收。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_v5_dn",
+        "kind": "bool",
+        "label": "PVOL·五倍量跌",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_v2_up",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_v2_up",
+        "kind": "bool",
+        "label": "PVOL·二倍量涨",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_v2_dn",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_v2_dn",
+        "kind": "bool",
+        "label": "PVOL·二倍量跌",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_shrink",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "V/昨量\u003c0.55",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "缩倍量：成交量低于前日的 55%，排除假阴真阳和放量阴线。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_shrink",
+        "kind": "bool",
+        "label": "PVOL·缩倍量",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "perfectVol",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "pvol_vol_yin_y",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "黄K 且 V\u003e昨量 且 C\u003c昨收",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "黄K放量阴线：黄K锁存期间成交量高于前日，收盘低于前收。"
+        },
+        "historyMode": "point_in_time",
+        "id": "pvol_vol_yin_y",
+        "kind": "bool",
+        "label": "PVOL·黄K放量阴线",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "fish_xys1",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "MA(XYS0, 2)",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "XYS1：XYS0 的 2 日快线（MA2）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_xys1",
+        "kind": "number",
+        "label": "捕捞·XYS1快线",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "fish_xys2",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "MA(XYS0, 3)",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "XYS2：XYS0 的 3 日慢线（MA3）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_xys2",
+        "kind": "number",
+        "label": "捕捞·XYS2慢线",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "fish_cys13",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "成本=EMA(均价×量,13)/EMA(量,13)",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "CYS13：13 日量加权成本偏离%，(收盘/13日量加权成本−1)×100。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_cys13",
+        "kind": "number",
+        "label": "捕捞·CYS13盈亏",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "fish_xyshsl",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "EMA(换手, 13)",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "XYSHSL 四色量柱：13 日换手 EMA，CYS13\u003e5 时按 \u003e1.8/2.1/3.8/6.1 分四档叠柱 0.5/1/1.5/2。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_xyshsl",
+        "kind": "number",
+        "label": "捕捞·13日换手均线",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "≥1.8% 彩柱线",
+            "op": "\u003e=",
+            "value": 1.8
+          },
+          {
+            "label": "≥3.8% 大鱼线",
+            "op": "\u003e=",
+            "value": 3.8
+          },
+          {
+            "label": "≥6.1% 极热线",
+            "op": "\u003e=",
+            "value": 6.1
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "fish_level",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "XYS0=(EMA³((2C+H+L)/3) 环比−1)×100；XYS1=MA(XYS0,2)、XYS2=MA(XYS0,3)；CYS13=(C/13日量加权成本−1)×100；XYSHSL=EMA(换手,13)。",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式捕捞季节：三次 EMA(3) 平滑的动量柱 XYS0 及 2 日快线 XYS1、3 日慢线 XYS2 金叉死叉；CYS13 成本偏离\u003e5 时按 13 日换手四档叠柱（大鱼）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_level",
+        "kind": "number",
+        "label": "捕捞·四档叠柱",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "≥1 彩柱",
+            "op": "\u003e=",
+            "value": 1
+          },
+          {
+            "label": "≥3 大鱼",
+            "op": "\u003e=",
+            "value": 3
+          }
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "fish_big_fish",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "XYS0=(EMA³((2C+H+L)/3) 环比−1)×100；XYS1=MA(XYS0,2)、XYS2=MA(XYS0,3)；CYS13=(C/13日量加权成本−1)×100；XYSHSL=EMA(换手,13)。",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式捕捞季节：三次 EMA(3) 平滑的动量柱 XYS0 及 2 日快线 XYS1、3 日慢线 XYS2 金叉死叉；CYS13 成本偏离\u003e5 时按 13 日换手四档叠柱（大鱼）。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_big_fish",
+        "kind": "bool",
+        "label": "捕捞·大鱼信号",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "观澜原式",
+        "chartPane": "fish",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "exprIdent": "fish_gold",
+        "glossary": {
+          "caveat": "当前或上一根的动量与确认价格缺测时，信号为未知。 四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "fish_gold \u003e 0",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "enhanced",
+          "summary": "有效金叉：① XYS1−XYS2≤0 时进入待确认，缺测则重置。② 开口差在 0 至 0.02 之间时继续等待，首次达到 0.02 时只判定一次。③ XYS1 较上一根上升至少 0.05 且 XYS0 上升至少 0.10。④ 收盘高于上一根收盘或当日开盘。"
+        },
+        "historyMode": "point_in_time",
+        "id": "fish_gold",
+        "kind": "bool",
+        "label": "捕捞·有效金叉",
+        "layer": "L2",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "指标信号",
+        "chartOverlay": "supertrend",
+        "dataset": "tdx.daily",
+        "domain": "technical_pattern",
+        "glossary": {
+          "formulaHint": "基础上下轨=(H+L)/2±mult×ATR(N)；收盘跌破下轨转空、升破上轨转多。",
+          "origin": "generic",
+          "summary": "基于 ATR 动态止损翻转线的多空趋势跟踪指标，价上多头轨持多、下空头轨持空。"
+        },
+        "historyMode": "point_in_time",
+        "id": "supertrend_dir",
+        "kind": "number",
+        "label": "超级趋势方向",
+        "layer": "L2",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "in_zt",
+        "historyMode": "point_in_time",
+        "id": "in_zt",
+        "kind": "bool",
+        "label": "今日涨停",
+        "layer": "L1_pool",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "in_zb",
+        "historyMode": "snapshot_only",
+        "id": "in_zb",
+        "kind": "bool",
+        "label": "今日炸板",
+        "layer": "L1_pool",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "in_yzt",
+        "historyMode": "snapshot_only",
+        "id": "in_yzt",
+        "kind": "bool",
+        "label": "昨日涨停",
+        "layer": "L1_pool",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "in_dt",
+        "historyMode": "point_in_time",
+        "id": "in_dt",
+        "kind": "bool",
+        "label": "今日跌停",
+        "layer": "L1_pool",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "board_count",
+        "historyMode": "snapshot_only",
+        "id": "board_count",
+        "kind": "number",
+        "label": "今日连板数",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "首板 =1板",
+            "op": "==",
+            "value": 1
+          },
+          {
+            "label": "二板 =2板",
+            "op": "==",
+            "value": 2
+          },
+          {
+            "label": "高标 ≥3板",
+            "op": "\u003e=",
+            "value": 3
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "板"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "prev_board",
+        "historyMode": "snapshot_only",
+        "id": "prev_board",
+        "kind": "number",
+        "label": "昨日连板数",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "板"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "days",
+        "kind": "number",
+        "label": "几天几板(天数)",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "天"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "boards",
+        "kind": "number",
+        "label": "几天几板(板数)",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "板"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "seal_breaks",
+        "historyMode": "snapshot_only",
+        "id": "seal_breaks",
+        "kind": "number",
+        "label": "炸板次数",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "封死未开 =0次",
+            "op": "==",
+            "value": 0
+          },
+          {
+            "label": "烂板 ≥3次",
+            "op": "\u003e=",
+            "value": 3
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "次"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "seal_fund",
+        "historyMode": "snapshot_only",
+        "id": "seal_fund",
+        "kind": "number",
+        "label": "封单金额",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "大封单 ≥1亿",
+            "op": "\u003e=",
+            "value": 100000000
+          },
+          {
+            "label": "巨量封单 ≥5亿",
+            "op": "\u003e=",
+            "value": 500000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "seal_amount_ratio",
+        "historyMode": "snapshot_only",
+        "id": "seal_amount_ratio",
+        "kind": "number",
+        "label": "封成比",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "强封 ≥10%",
+            "op": "\u003e=",
+            "value": 10
+          },
+          {
+            "label": "极强封单 ≥30%",
+            "op": "\u003e=",
+            "value": 30
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "seal_mv_ratio",
+        "historyMode": "snapshot_only",
+        "id": "seal_mv_ratio",
+        "kind": "number",
+        "label": "封流比",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "强封流 ≥2%",
+            "op": "\u003e=",
+            "value": 2
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "first_seal",
+        "kind": "time",
+        "label": "首封时间",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003c=",
+          "\u003e=",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "早盘秒板 ≤09:35",
+            "op": "\u003c=",
+            "value": "09:35:00"
+          },
+          {
+            "label": "早盘封板 ≤10:00",
+            "op": "\u003c=",
+            "value": "10:00:00"
+          },
+          {
+            "label": "尾盘偷袭 ≥14:30",
+            "op": "\u003e=",
+            "value": "14:30:00"
+          }
+        ],
+        "scaleHint": "time",
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "last_seal",
+        "kind": "time",
+        "label": "末封时间",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003c=",
+          "\u003e=",
+          "between"
+        ],
+        "scaleHint": "time",
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "board_type",
+        "kind": "text",
+        "label": "涨停板型",
+        "layer": "L1_pool",
+        "ops": [
+          "contains",
+          "not_contains",
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "promoted",
+        "kind": "bool",
+        "label": "昨涨停晋级",
+        "layer": "L1_pool",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "suc_rate",
+        "kind": "number",
+        "label": "封板成功率",
+        "layer": "L1_pool",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "again",
+        "kind": "bool",
+        "label": "回封板",
+        "layer": "L1_pool",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "短线连板",
+        "dataset": "pools.snapshot",
+        "domain": "sentiment_pool",
+        "historyMode": "snapshot_only",
+        "id": "reason",
+        "kind": "text",
+        "label": "涨停原因",
+        "layer": "L1_pool",
+        "ops": [
+          "contains",
+          "not_contains"
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "市场分类",
+        "dataset": "quotes.market",
+        "domain": "basic_events",
+        "enumOptions": [
+          "主板",
+          "创业板",
+          "科创板",
+          "北交所"
+        ],
+        "historyMode": "point_in_time",
+        "id": "board",
+        "kind": "enum",
+        "label": "上市板块",
+        "layer": "L1",
+        "ops": [
+          "in",
+          "==",
+          "!="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "市场分类",
+        "dataset": "quotes.market",
+        "domain": "basic_events",
+        "historyMode": "snapshot_only",
+        "id": "industry",
+        "kind": "text",
+        "label": "所属行业",
+        "layer": "L1",
+        "ops": [
+          "contains",
+          "not_contains",
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "市场分类",
+        "dataset": "quotes.market",
+        "domain": "basic_events",
+        "exprIdent": "is_st",
+        "historyMode": "point_in_time",
+        "id": "is_st",
+        "kind": "bool",
+        "label": "ST 警示",
+        "layer": "L1",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "realtime",
+        "category": "市场分类",
+        "dataset": "quotes.market",
+        "domain": "basic_events",
+        "historyMode": "snapshot_only",
+        "id": "suspended",
+        "kind": "bool",
+        "label": "停牌状态",
+        "layer": "L1",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "市场分类",
+        "dataset": "quotes.market",
+        "domain": "basic_events",
+        "historyMode": "snapshot_only",
+        "id": "list_days",
+        "kind": "number",
+        "label": "上市天数",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "排除次新 ≥60天",
+            "op": "\u003e=",
+            "value": 60
+          },
+          {
+            "label": "满一年 ≥365天",
+            "op": "\u003e=",
+            "value": 365
+          },
+          {
+            "label": "次新股 ≤180天",
+            "op": "\u003c=",
+            "value": 180
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "天"
+      },
+      {
+        "cadence": "daily",
+        "category": "市场分类",
+        "dataset": "concepts.daily",
+        "domain": "basic_events",
+        "historyMode": "snapshot_only",
+        "id": "concept_tags",
+        "kind": "text",
+        "label": "所属概念",
+        "layer": "L3",
+        "ops": [
+          "contains",
+          "not_contains",
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "市场分类",
+        "dataset": "constituents.daily",
+        "domain": "basic_events",
+        "enumOptions": [
+          "沪深300",
+          "中证500",
+          "中证1000",
+          "科创50",
+          "创业板指"
+        ],
+        "historyMode": "snapshot_only",
+        "id": "index_tags",
+        "kind": "enum",
+        "label": "指数成分",
+        "layer": "L3",
+        "ops": [
+          "in",
+          "==",
+          "!="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "daily",
+        "category": "两融北向",
+        "dataset": "margin.daily",
+        "domain": "capital_chips",
+        "exprIdent": "margin_balance",
+        "historyMode": "point_in_time",
+        "id": "margin_balance",
+        "kind": "number",
+        "label": "融资余额",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "融资活跃 ≥5亿",
+            "op": "\u003e=",
+            "value": 500000000
+          },
+          {
+            "label": "核心融资标的 ≥20亿",
+            "op": "\u003e=",
+            "value": 2000000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "daily",
+        "category": "两融北向",
+        "dataset": "margin.daily",
+        "domain": "capital_chips",
+        "exprIdent": "margin_net_buy",
+        "historyMode": "point_in_time",
+        "id": "margin_net_buy",
+        "kind": "number",
+        "label": "融资净买入",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "融资净买 \u003e0",
+            "op": "\u003e",
+            "value": 0
+          },
+          {
+            "label": "大额融资净买 ≥5000万",
+            "op": "\u003e=",
+            "value": 50000000
+          },
+          {
+            "label": "融资抢筹 ≥1亿",
+            "op": "\u003e=",
+            "value": 100000000
+          }
+        ],
+        "scaleHint": "yi",
+        "status": "ready",
+        "unit": "元"
+      },
+      {
+        "cadence": "quarterly",
+        "category": "两融北向",
+        "dataset": "northbound.snapshot",
+        "domain": "capital_chips",
+        "exprIdent": "northbound_ratio",
+        "historyMode": "point_in_time",
+        "id": "northbound_ratio",
+        "kind": "number",
+        "label": "北向持股占比",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "北向持股 ≥1%",
+            "op": "\u003e=",
+            "value": 1
+          },
+          {
+            "label": "北向重仓 ≥3%",
+            "op": "\u003e=",
+            "value": 3
+          },
+          {
+            "label": "外资核心 ≥5%",
+            "op": "\u003e=",
+            "value": 5
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "event",
+        "category": "事件排雷",
+        "dataset": "events.forecast",
+        "domain": "basic_events",
+        "enumOptions": [
+          "预增",
+          "略增",
+          "扭亏",
+          "续盈",
+          "减亏",
+          "预减",
+          "略减",
+          "首亏",
+          "续亏",
+          "增亏"
+        ],
+        "historyMode": "point_in_time",
+        "id": "earnings_forecast_type",
+        "kind": "enum",
+        "label": "业绩预告类型",
+        "layer": "L3",
+        "ops": [
+          "in",
+          "==",
+          "!="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "event",
+        "category": "事件排雷",
+        "dataset": "events.forecast",
+        "domain": "basic_events",
+        "exprIdent": "forecast_profit_yoy",
+        "historyMode": "point_in_time",
+        "id": "forecast_profit_yoy",
+        "kind": "number",
+        "label": "预告净利增幅",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "预告高增 ≥50%",
+            "op": "\u003e=",
+            "value": 50
+          },
+          {
+            "label": "预告翻倍 ≥100%",
+            "op": "\u003e=",
+            "value": 100
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "event",
+        "category": "事件排雷",
+        "dataset": "events.unlock",
+        "domain": "basic_events",
+        "exprIdent": "unlock_days",
+        "historyMode": "point_in_time",
+        "id": "unlock_days",
+        "kind": "number",
+        "label": "距限售解禁天数",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "避开30天内解禁 ≥30天",
+            "op": "\u003e=",
+            "value": 30
+          },
+          {
+            "label": "避开90天内解禁 ≥90天",
+            "op": "\u003e=",
+            "value": 90
+          },
+          {
+            "label": "30天内临近解禁 ≤30天",
+            "op": "\u003c=",
+            "value": 30
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "天"
+      },
+      {
+        "cadence": "event",
+        "category": "事件排雷",
+        "dataset": "events.reduce",
+        "domain": "basic_events",
+        "exprIdent": "reduce_plan",
+        "historyMode": "point_in_time",
+        "id": "reduce_plan",
+        "kind": "bool",
+        "label": "近期减持计划",
+        "layer": "L3",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "event",
+        "category": "事件排雷",
+        "dataset": "events.buyback",
+        "domain": "basic_events",
+        "exprIdent": "buyback_active",
+        "historyMode": "point_in_time",
+        "id": "buyback_active",
+        "kind": "bool",
+        "label": "正在回购",
+        "layer": "L3",
+        "ops": [
+          "=="
+        ],
+        "status": "ready"
+      },
+      {
+        "cadence": "event",
+        "category": "事件排雷",
+        "dataset": "events.pledge",
+        "domain": "basic_events",
+        "exprIdent": "pledge_ratio",
+        "historyMode": "point_in_time",
+        "id": "pledge_ratio",
+        "kind": "number",
+        "label": "质押比例",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "低质押安全 ≤10%",
+            "op": "\u003c=",
+            "value": 10
+          },
+          {
+            "label": "极低质押 ≤5%",
+            "op": "\u003c=",
+            "value": 5
+          },
+          {
+            "label": "高质押风险 ≥30%",
+            "op": "\u003e=",
+            "value": 30
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "event",
+        "category": "事件排雷",
+        "dataset": "events.survey",
+        "domain": "basic_events",
+        "exprIdent": "inst_survey_30d",
+        "historyMode": "point_in_time",
+        "id": "inst_survey_30d",
+        "kind": "number",
+        "label": "近30日机构调研次数",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "有机构调研 ≥1次",
+            "op": "\u003e=",
+            "value": 1
+          },
+          {
+            "label": "密集调研 ≥3次",
+            "op": "\u003e=",
+            "value": 3
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "次"
+      },
+      {
+        "cadence": "realtime",
+        "category": "情绪热度",
+        "dataset": "hotrank.snapshot",
+        "domain": "sentiment_pool",
+        "exprIdent": "hot_rank",
+        "historyMode": "snapshot_only",
+        "id": "hot_rank",
+        "kind": "number",
+        "label": "人气热榜排名",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "==",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "人气前20 ≤20名",
+            "op": "\u003c=",
+            "value": 20
+          },
+          {
+            "label": "人气前50 ≤50名",
+            "op": "\u003c=",
+            "value": 50
+          },
+          {
+            "label": "上热榜 ≤100名",
+            "op": "\u003c=",
+            "value": 100
+          }
+        ],
+        "scaleHint": "raw",
+        "status": "ready",
+        "unit": "名"
+      },
+      {
+        "cadence": "daily",
+        "category": "估值指标",
+        "dataset": "valuation.daily",
+        "domain": "quote_valuation",
+        "exprIdent": "pe_percentile_3y",
+        "historyMode": "point_in_time",
+        "id": "pe_percentile_3y",
+        "kind": "number",
+        "label": "3年PE分位",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "历史极低估 ≤20%",
+            "op": "\u003c=",
+            "value": 20
+          },
+          {
+            "label": "历史偏低 ≤35%",
+            "op": "\u003c=",
+            "value": 35
+          },
+          {
+            "label": "历史偏高 ≥80%",
+            "op": "\u003e=",
+            "value": 80
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "估值指标",
+        "dataset": "valuation.daily",
+        "domain": "quote_valuation",
+        "exprIdent": "pb_percentile_3y",
+        "historyMode": "point_in_time",
+        "id": "pb_percentile_3y",
+        "kind": "number",
+        "label": "3年PB分位",
+        "layer": "L3",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "历史低PB ≤20%",
+            "op": "\u003c=",
+            "value": 20
+          },
+          {
+            "label": "历史偏低 ≤35%",
+            "op": "\u003c=",
+            "value": 35
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      },
+      {
+        "cadence": "daily",
+        "category": "分红估值",
+        "dataset": "quotes.market",
+        "domain": "financials",
+        "exprIdent": "dividend_yield",
+        "histogram": true,
+        "historyMode": "snapshot_only",
+        "id": "dividend_yield",
+        "kind": "number",
+        "label": "股息率(TTM)",
+        "layer": "L1",
+        "ops": [
+          "\u003e=",
+          "\u003c=",
+          "\u003e",
+          "\u003c",
+          "between"
+        ],
+        "presets": [
+          {
+            "label": "稳健分红 ≥2%",
+            "op": "\u003e=",
+            "value": 2
+          },
+          {
+            "label": "高股息 ≥4%",
+            "op": "\u003e=",
+            "value": 4
+          },
+          {
+            "label": "超高股息 ≥6%",
+            "op": "\u003e=",
+            "value": 6
+          }
+        ],
+        "scaleHint": "pct",
+        "status": "ready",
+        "unit": "%"
+      }
+    ],
+    "futureLayers": [
+      "L2: 多日均线/K线形态/24项超级图表指标（已接入）",
+      "L3: 事件排雷、两融北向与3年估值分位（M4 已接入）",
+      "L4: 自定义指标引擎与 AI 自然语言草案（已接入）"
+    ],
+    "indicatorGlossary": [
+      {
+        "abbr": "MA",
+        "category": "trend",
+        "glossary": {
+          "formulaHint": "SMA(N)=最近 N 日收盘价之和÷N，逐日滚动窗口求和。",
+          "origin": "generic",
+          "summary": "五条简单移动平均线（默认 5/10/20/30/60），把收盘价平滑成趋势骨架；价在线上偏多、线下偏空，多条向上发散为多头排列。"
+        },
+        "id": "ma",
+        "kind": "overlay",
+        "name": "MA 移动平均线",
+        "subTerms": {
+          "s1": {
+            "formulaHint": "SMA(5)",
+            "origin": "generic",
+            "summary": "MA1：第 1 条均线，默认 5 日。"
+          },
+          "s2": {
+            "formulaHint": "SMA(10)",
+            "origin": "generic",
+            "summary": "MA2：第 2 条均线，默认 10 日。"
+          },
+          "s3": {
+            "formulaHint": "SMA(20)",
+            "origin": "generic",
+            "summary": "MA3：第 3 条均线，默认 20 日。"
+          },
+          "s4": {
+            "formulaHint": "SMA(30)",
+            "origin": "generic",
+            "summary": "MA4：第 4 条均线，默认 30 日（默认隐藏）。"
+          },
+          "s5": {
+            "formulaHint": "SMA(60)",
+            "origin": "generic",
+            "summary": "MA5：第 5 条均线，默认 60 日。"
+          }
+        }
+      },
+      {
+        "abbr": "EMA",
+        "category": "trend",
+        "glossary": {
+          "formulaHint": "EMA=α×当日价+(1−α)×昨EMA，α=2/(N+1)，首值取首根收盘。",
+          "origin": "generic",
+          "summary": "对近期价格赋予更高权重的平滑均线（默认 12/26/55/144），比 SMA 更快响应价格变化。"
+        },
+        "id": "ema",
+        "kind": "overlay",
+        "name": "EMA 指数移动平均",
+        "subTerms": {
+          "s1": {
+            "formulaHint": "EMA(12)",
+            "origin": "generic",
+            "summary": "EMA1：默认 12 日。"
+          },
+          "s2": {
+            "formulaHint": "EMA(26)",
+            "origin": "generic",
+            "summary": "EMA2：默认 26 日。"
+          },
+          "s3": {
+            "formulaHint": "EMA(55)",
+            "origin": "generic",
+            "summary": "EMA3：默认 55 日。"
+          },
+          "s4": {
+            "formulaHint": "EMA(144)",
+            "origin": "generic",
+            "summary": "EMA4：默认 144 日。"
+          }
+        }
+      },
+      {
+        "abbr": "BOLL",
+        "category": "volatility",
+        "glossary": {
+          "formulaHint": "中轨=SMA(N,20)；上/下轨=中轨±K×N日标准差（总体标准差，K 默认 2）。",
+          "origin": "generic",
+          "summary": "N 日中轨与 ±K 倍标准差上下轨，衡量波动收口与扩张；价触上轨偏强、触下轨偏弱，收口预示变盘。"
+        },
+        "id": "boll",
+        "kind": "overlay",
+        "name": "BOLL 布林带",
+        "subTerms": {
+          "lower": {
+            "formulaHint": "mid−K×std",
+            "origin": "generic",
+            "summary": "下轨：中轨 −K 倍标准差，超卖支撑参考。"
+          },
+          "mid": {
+            "formulaHint": "SMA(20)",
+            "origin": "generic",
+            "summary": "中轨：N 日收盘均值，趋势中枢。"
+          },
+          "upper": {
+            "formulaHint": "mid+K×std",
+            "origin": "generic",
+            "summary": "上轨：中轨 +K 倍标准差，超买压力参考。"
+          }
+        }
+      },
+      {
+        "abbr": "VWAP",
+        "category": "volume",
+        "glossary": {
+          "formulaHint": "VWAP=Σ(典型价×量)/Σ量，典型价=(H+L+C)/3，默认滚动 20 日。",
+          "origin": "generic",
+          "summary": "按典型价与成交量加权的滚动机构成本均线，价在线上为当日偏强、线下偏弱。"
+        },
+        "id": "vwap",
+        "kind": "overlay",
+        "name": "VWAP 成交量加权均价"
+      },
+      {
+        "abbr": "ST",
+        "category": "trend",
+        "glossary": {
+          "formulaHint": "基础上下轨=(H+L)/2±mult×ATR(N)；收盘跌破下轨转空、升破上轨转多。",
+          "origin": "generic",
+          "summary": "基于 ATR 动态止损翻转线的多空趋势跟踪指标，价上多头轨持多、下空头轨持空。"
+        },
+        "id": "supertrend",
+        "kind": "overlay",
+        "name": "Supertrend 超级趋势",
+        "subTerms": {
+          "down": {
+            "formulaHint": "翻转后输出 finalUpper",
+            "origin": "generic",
+            "summary": "空头轨：空头状态的止损上沿。"
+          },
+          "up": {
+            "formulaHint": "翻转后输出 finalLower",
+            "origin": "generic",
+            "summary": "多头轨：多头状态的止损下沿。"
+          }
+        }
+      },
+      {
+        "abbr": "SAR",
+        "category": "trend",
+        "glossary": {
+          "formulaHint": "SAR=昨SAR+AF×(EP−昨SAR)，AF 逐步累加至上限（默认 0.02→0.2）。",
+          "origin": "generic",
+          "summary": "经典加速因子止损转向线，价格上穿 SAR 转多、下穿转空，追踪趋势反转位。"
+        },
+        "id": "sar",
+        "kind": "overlay",
+        "name": "SAR 抛物线转向"
+      },
+      {
+        "abbr": "BBI",
+        "category": "trend",
+        "glossary": {
+          "formulaHint": "BBI=(MA3+MA6+MA12+MA24)/4。",
+          "origin": "generic",
+          "summary": "四条不同周期均线加权平均而成的单线多空分水岭，价在其上偏多、其下偏空。"
+        },
+        "id": "bbi",
+        "kind": "overlay",
+        "name": "BBI 多空指标"
+      },
+      {
+        "abbr": "DC",
+        "category": "volatility",
+        "glossary": {
+          "formulaHint": "上轨=N日最高价、下轨=N日最低价、中轨=(上轨+下轨)/2。",
+          "origin": "generic",
+          "summary": "N 日最高价上轨与最低价下轨，海龟交易法突破通道；收盘突破上轨视为趋势启动。"
+        },
+        "id": "donchian",
+        "kind": "overlay",
+        "name": "Donchian 唐奇安通道",
+        "subTerms": {
+          "lower": {
+            "formulaHint": "min(low, N)",
+            "origin": "generic",
+            "summary": "下轨：N 日最低价。"
+          },
+          "mid": {
+            "formulaHint": "(upper+lower)/2",
+            "origin": "generic",
+            "summary": "中轨：通道中枢。"
+          },
+          "upper": {
+            "formulaHint": "max(high, N)",
+            "origin": "generic",
+            "summary": "上轨：N 日最高价。"
+          }
+        }
+      },
+      {
+        "abbr": "TD",
+        "category": "guanlan",
+        "glossary": {
+          "caveat": "顶·黄K 与 底·蓝K 互斥锁存：一旦黄K锁存，未破 5 日线前不因单日跌幅改判黄K；底确认/弱反抽为显式增强分层，非原帖锁存态，须与 MA20 上行同步看。",
+          "formulaHint": "黄K=距金叉起点 \u003c 距死叉起点（锁存互斥）；底·蓝K=死叉后 MA5\u003cMA10；底确认=橙转当日站上 MA20 且 MA20 上行。",
+          "legendGuide": [
+            {
+              "label": "顶·黄K",
+              "meaning": "MA5/MA10 金叉多头启动锁存（与底·蓝K互斥）",
+              "tone": "warn"
+            },
+            {
+              "label": "底·蓝K",
+              "meaning": "空头/寻底锁存，字段名沿用 td_orange",
+              "tone": "cyan"
+            },
+            {
+              "label": "底确认",
+              "meaning": "橙转后站上 MA20 且 MA20 上行（增强分层）",
+              "tone": "up"
+            },
+            {
+              "label": "黄转出",
+              "meaning": "黄K 锁存解除当日，见顶/转弱提示",
+              "tone": "accent"
+            },
+            {
+              "label": "弱反抽",
+              "meaning": "橙转但未站稳 MA20 上行（增强分层，默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式顶底互斥锁存信号：MA5/MA10 金叉启动顶·黄K、死叉启动底·蓝K，二者互斥锁存，只在反向触发时切换；MA20 主力进攻线上叠加「底确认」与「弱反抽」分层。"
+        },
+        "id": "tdSignal",
+        "kind": "overlay",
+        "name": "顶/底信号",
+        "subTerms": {
+          "bottomConfirm": {
+            "formulaHint": "orangeToRec 且 C\u003eMA20 且 MA20↑",
+            "origin": "enhanced",
+            "summary": "底确认（选股字段名）：同 confirm，橙转 + MA20 上。"
+          },
+          "confirm": {
+            "formulaHint": "橙转 且 C\u003eMA20 且 MA20↑",
+            "origin": "enhanced",
+            "summary": "底确认（显式增强）：底·蓝K 转出当日站上 MA20 且 MA20 上行才确认。"
+          },
+          "orange": {
+            "formulaHint": "死叉后 MA5\u003cMA10",
+            "origin": "strict_source",
+            "summary": "底·蓝K：MA10 上穿 MA5 死叉启动的空头锁存，字段名沿用 td_orange。"
+          },
+          "weakRec": {
+            "formulaHint": "orangeToRec 且 !bottomConfirm",
+            "origin": "enhanced",
+            "summary": "弱反抽（显式增强）：底·蓝K 转出但未站稳 MA20 上行，仅 20 日线下反抽。"
+          },
+          "yellow": {
+            "formulaHint": "gold 或 (C\u003eMA5 且 MA5\u003eMA10 且 MA5↑)",
+            "origin": "strict_source",
+            "summary": "顶·黄K：MA5/MA10 金叉（或价站上 MA5 且 MA5\u003eMA10 且 MA5 上行）启动，与底·蓝K 互斥锁存。"
+          },
+          "yellowOut": {
+            "formulaHint": "昨黄 且 今非黄",
+            "origin": "strict_source",
+            "summary": "黄转出：昨日顶·黄K 今日解除（锁存态被反向触发）。"
+          }
+        }
+      },
+      {
+        "abbr": "BOX-Z",
+        "category": "guanlan",
+        "glossary": {
+          "caveat": "以收盘价严格越前 15 日最高价（GS1）为准，盘中刺穿不算；突破后冻结上轨，跌破冻结位即释放，不因回踩单日收回改判。",
+          "formulaHint": "GS1=前15日最高、GS2=前15日最低、箱幅=(GS1−GS2)/GS2≤20%；5日量比=当日量/前5日均量\u003e2；五线=MA3/5/7/13/21 最高÷最低\u003c1.03。",
+          "legendGuide": [
+            {
+              "label": "◆共振",
+              "meaning": "突破 + 五线粘合同时成立，最强信号",
+              "tone": "up"
+            },
+            {
+              "label": "☆突破",
+              "meaning": "箱幅≤20% 且放量收盘越顶",
+              "tone": "up"
+            },
+            {
+              "label": "冻结上轨",
+              "meaning": "突破当日的箱顶基准，回踩跟踪（默认隐藏）",
+              "tone": "muted"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式横盘突破：以前 15 日高低构成箱体，箱幅≤20% 且 5 日量比\u003e2 放量收盘越箱顶为☆突破，叠加五线粘合\u003c1.03 为◆共振突破，突破后冻结上轨跟踪回踩。"
+        },
+        "id": "boxZ",
+        "kind": "overlay",
+        "name": "横盘突破 Z",
+        "subTerms": {
+          "boxWidthPct": {
+            "formulaHint": "(GS1−GS2)/GS2≤0.20",
+            "origin": "strict_source",
+            "summary": "15 日箱幅：箱幅=(GS1−GS2)/GS2，≤20% 视为横盘。"
+          },
+          "boxz_frozen_upper": {
+            "formulaHint": "上一根保留的突破时 GS1",
+            "origin": "strict_source",
+            "summary": "冻结上轨从突破后的下一根起显示，收盘跌破当天仍显示原值，下一根起释放。再次突破时更新基准。"
+          },
+          "breakout": {
+            "formulaHint": "箱幅≤20% 且 C\u003eGS1 且 量比\u003e2",
+            "origin": "strict_source",
+            "summary": "☆突破：箱幅≤20% 且收盘严格越 GS1 且 5 日量比\u003e2。"
+          },
+          "frozen": {
+            "formulaHint": "anchor=突破时 GS1",
+            "origin": "strict_source",
+            "summary": "冻结上轨：突破当日的箱顶基准，跌破即释放，回踩跟踪。"
+          },
+          "gs1": {
+            "formulaHint": "max(high[1..15])",
+            "origin": "strict_source",
+            "summary": "GS1：前 15 日最高价（不含当日），突破的箱顶基准。"
+          },
+          "gs2": {
+            "formulaHint": "min(low[1..15])",
+            "origin": "strict_source",
+            "summary": "GS2：前 15 日最低价（不含当日），与 GS1 构成箱体。"
+          },
+          "resonance": {
+            "formulaHint": "breakout 且 五线粘合\u003c1.03",
+            "origin": "strict_source",
+            "summary": "◆共振突破：☆突破 同时满足五线粘合\u003c1.03。"
+          },
+          "tight": {
+            "formulaHint": "max(五线)/min(五线)\u003c1.03",
+            "origin": "strict_source",
+            "summary": "五线粘合：MA3/MA5/MA7/MA13/MA21 中最高÷最低 \u003c1.03。"
+          },
+          "volRatio5": {
+            "formulaHint": "V/前5日均量\u003e2",
+            "origin": "strict_source",
+            "summary": "5 日量比：当日量÷前 5 日均量，\u003e2 视为放量。"
+          }
+        }
+      },
+      {
+        "abbr": "VOL",
+        "category": "volume",
+        "glossary": {
+          "formulaHint": "量柱=当日成交量；均量=MA(成交量, 5/10)。",
+          "origin": "generic",
+          "summary": "随主题涨跌配色的成交量柱 + 双均量线，放量上涨偏强、放量下跌偏弱。"
+        },
+        "id": "vol",
+        "kind": "pane",
+        "name": "成交量 VOL",
+        "subTerms": {
+          "ma1": {
+            "formulaHint": "MA(volume, 5)",
+            "origin": "generic",
+            "summary": "均量1：5 日均量线。"
+          },
+          "ma2": {
+            "formulaHint": "MA(volume, 10)",
+            "origin": "generic",
+            "summary": "均量2：10 日均量线。"
+          }
+        }
+      },
+      {
+        "abbr": "MACD",
+        "category": "momentum",
+        "glossary": {
+          "formulaHint": "DIF=EMA12−EMA26；DEA=EMA(DIF,9)；柱=2×(DIF−DEA)。",
+          "origin": "generic",
+          "summary": "国内口径 DIF / DEA 与 2×(DIF−DEA) 红绿动能柱，金叉偏多、死叉偏空。"
+        },
+        "id": "macd",
+        "kind": "pane",
+        "name": "MACD 指数平滑异同",
+        "subTerms": {
+          "dea": {
+            "formulaHint": "EMA(DIF, 9)",
+            "origin": "generic",
+            "summary": "DEA：DIF 的 9 日平滑。"
+          },
+          "dif": {
+            "formulaHint": "EMA12−EMA26",
+            "origin": "generic",
+            "summary": "DIF：快线 EMA12−EMA26。"
+          },
+          "hist": {
+            "formulaHint": "2×(DIF−DEA)",
+            "origin": "generic",
+            "summary": "MACD柱：2×(DIF−DEA)，红涨绿跌动能。"
+          }
+        }
+      },
+      {
+        "abbr": "KDJ",
+        "category": "momentum",
+        "glossary": {
+          "formulaHint": "RSV=(C−N日低)/(N日高−N日低)×100；K=2/3×昨K+1/3×RSV；D=2/3×昨D+1/3×K；J=3K−2D。",
+          "origin": "generic",
+          "summary": "随机摆动指标 K / D / J 附 20 / 80 超买超卖参考线，金叉偏多、死叉偏空。"
+        },
+        "id": "kdj",
+        "kind": "pane",
+        "name": "KDJ 随机指标",
+        "subTerms": {
+          "d": {
+            "formulaHint": "(m2−1)/m2×昨D+K/m2",
+            "origin": "generic",
+            "summary": "D：K 的平滑线。"
+          },
+          "j": {
+            "formulaHint": "3K−2D",
+            "origin": "generic",
+            "summary": "J：K/D 的放大摆动。"
+          },
+          "k": {
+            "formulaHint": "(m1−1)/m1×昨K+RSV/m1",
+            "origin": "generic",
+            "summary": "K：快速随机线。"
+          }
+        }
+      },
+      {
+        "abbr": "RSI",
+        "category": "momentum",
+        "glossary": {
+          "formulaHint": "RSI=100−100/(1+平均涨幅/平均跌幅)，Wilder 平滑。",
+          "origin": "generic",
+          "summary": "三周期强弱震荡线（默认 6/12/24），附 30 / 70 警戒线，\u003e70 偏超买、\u003c30 偏超卖。"
+        },
+        "id": "rsi",
+        "kind": "pane",
+        "name": "RSI 相对强弱指数",
+        "subTerms": {
+          "r1": {
+            "formulaHint": "RSI(6)",
+            "origin": "generic",
+            "summary": "RSI1：短周期，默认 6。"
+          },
+          "r2": {
+            "formulaHint": "RSI(12)",
+            "origin": "generic",
+            "summary": "RSI2：中周期，默认 12。"
+          },
+          "r3": {
+            "formulaHint": "RSI(24)",
+            "origin": "generic",
+            "summary": "RSI3：长周期，默认 24。"
+          }
+        }
+      },
+      {
+        "abbr": "WR",
+        "category": "momentum",
+        "glossary": {
+          "formulaHint": "WR=−(N日高−C)/(N日高−N日低)×100。",
+          "origin": "generic",
+          "summary": "衡量收盘价在近期高低区间中的超买/超卖位置（0~-100），\u003c−80 超卖、\u003e−20 超买。"
+        },
+        "id": "wr",
+        "kind": "pane",
+        "name": "WR 威廉指标",
+        "subTerms": {
+          "w1": {
+            "formulaHint": "WR(10)",
+            "origin": "generic",
+            "summary": "WR1：周期1，默认 10。"
+          },
+          "w2": {
+            "formulaHint": "WR(6)",
+            "origin": "generic",
+            "summary": "WR2：周期2，默认 6。"
+          }
+        }
+      },
+      {
+        "abbr": "CCI",
+        "category": "momentum",
+        "glossary": {
+          "formulaHint": "CCI=(典型价−SMA)/(0.015×平均绝对偏差)，典型价=(H+L+C)/3。",
+          "origin": "generic",
+          "summary": "典型价偏离均值的常态分布震荡，±100 突破信号，常用于超买超卖与趋势强度。"
+        },
+        "id": "cci",
+        "kind": "pane",
+        "name": "CCI 顺势指标"
+      },
+      {
+        "abbr": "ATR",
+        "category": "volatility",
+        "glossary": {
+          "formulaHint": "TR=max(H−L, |H−昨收|, |L−昨收|)；ATR=TR 的 Wilder 平滑。",
+          "origin": "generic",
+          "summary": "衡量单根 K 线真实波动幅度，常用于止损与仓位测算，值越大波动越剧烈。"
+        },
+        "id": "atr",
+        "kind": "pane",
+        "name": "ATR 真实波幅"
+      },
+      {
+        "abbr": "OBV",
+        "category": "volume",
+        "glossary": {
+          "formulaHint": "OBV=昨OBV+（收涨 +量 / 收跌 −量 / 平盘 +0）。",
+          "origin": "generic",
+          "summary": "按涨跌方向累计成交量，配合均线识别量价背离；价升量不跟预示动能衰减。"
+        },
+        "id": "obv",
+        "kind": "pane",
+        "name": "OBV 能量潮",
+        "subTerms": {
+          "ma": {
+            "formulaHint": "MA(OBV, 30)",
+            "origin": "generic",
+            "summary": "MAOBV：OBV 的均线，辅助判断量价背离。"
+          }
+        }
+      },
+      {
+        "abbr": "DMI",
+        "category": "trend",
+        "glossary": {
+          "formulaHint": "+DI=100×平滑(+DM)/TR；-DI=100×平滑(−DM)/TR；ADX=DX 的 Wilder 平滑。",
+          "origin": "generic",
+          "summary": "+DI / -DI 多空力量与 ADX 趋势强度，ADX\u003e25 视为强趋势（不分方向）。"
+        },
+        "id": "dmi",
+        "kind": "pane",
+        "name": "DMI / ADX 动向指标",
+        "subTerms": {
+          "adx": {
+            "formulaHint": "DX 平滑",
+            "origin": "generic",
+            "summary": "ADX：趋势强度，\u003e25 为强趋势。"
+          },
+          "mdi": {
+            "formulaHint": "100×−DM/TR",
+            "origin": "generic",
+            "summary": "-DI：空头方向力量。"
+          },
+          "pdi": {
+            "formulaHint": "100×+DM/TR",
+            "origin": "generic",
+            "summary": "+DI：多头方向力量。"
+          }
+        }
+      },
+      {
+        "abbr": "BIAS",
+        "category": "momentum",
+        "glossary": {
+          "formulaHint": "BIAS=(C−MA(N))/MA(N)×100。",
+          "origin": "generic",
+          "summary": "收盘价偏离均线的百分比，捕捉短线超涨超跌回归。"
+        },
+        "id": "bias",
+        "kind": "pane",
+        "name": "BIAS 乖离率",
+        "subTerms": {
+          "b1": {
+            "formulaHint": "BIAS(6)",
+            "origin": "generic",
+            "summary": "BIAS1：短，默认 6。"
+          },
+          "b2": {
+            "formulaHint": "BIAS(12)",
+            "origin": "generic",
+            "summary": "BIAS2：中，默认 12。"
+          },
+          "b3": {
+            "formulaHint": "BIAS(24)",
+            "origin": "generic",
+            "summary": "BIAS3：长，默认 24。"
+          }
+        }
+      },
+      {
+        "abbr": "ROC",
+        "category": "momentum",
+        "glossary": {
+          "formulaHint": "ROC=(C−C[N])/C[N]×100；MAROC=MA(ROC, maPeriod)。",
+          "origin": "generic",
+          "summary": "N 日价格动量变化率及平滑均线，\u003e0 动量向上、\u003c0 向下。"
+        },
+        "id": "roc",
+        "kind": "pane",
+        "name": "ROC 变动率指标",
+        "subTerms": {
+          "maroc": {
+            "formulaHint": "MA(ROC, 6)",
+            "origin": "generic",
+            "summary": "MAROC：ROC 的平滑均线。"
+          }
+        }
+      },
+      {
+        "abbr": "VR",
+        "category": "volume",
+        "glossary": {
+          "formulaHint": "VR=(上涨量+0.5×平盘量)/(下跌量+0.5×平盘量)×100。",
+          "origin": "generic",
+          "summary": "上涨日与下跌日成交量比值，\u003c70 低迷吸筹、\u003e160 活跃。"
+        },
+        "id": "vr",
+        "kind": "pane",
+        "name": "VR 成交量比率"
+      },
+      {
+        "abbr": "PVOL",
+        "category": "guanlan",
+        "glossary": {
+          "caveat": "换手标签用无限售流通换手，与自由流通「换手Z」口径不同，不可混用；WMA5 堆量需满 250 根（250 日均额）才出值，缺成交额基准或未满窗不出堆量；倍量分档不依赖均价列。",
+          "formulaHint": "WMA5=Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额；二倍量=量/昨量≥1.9、五倍量≥5、缩倍量\u003c0.55；250 日量王=成交额近 250 日新高且额比≥2且量比5\u003e3。",
+          "legendGuide": [
+            {
+              "label": "量能柱",
+              "meaning": "二倍量/五倍量涨跌、缩倍量、假阴真阳、放量阴线、黄K放量阴线",
+              "tone": "up"
+            },
+            {
+              "label": "WMA5堆量",
+              "meaning": "加权堆量倍数曲线，2.0× 以上上行实线、退坡虚线",
+              "tone": "accent"
+            },
+            {
+              "label": "250 日量王",
+              "meaning": "成交额近 250 日新高 + 额比≥2 + 量比5\u003e3",
+              "tone": "warn"
+            },
+            {
+              "label": "AMO新高",
+              "meaning": "成交额突破前 200 日新高",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式量能：红绿量柱标注倍量/假阴/放量阴等事件，柱顶叠加「250 日量王/AMO新高」，独立倍数轴绘制 WMA5 连续堆量曲线（2.0× 以上区分上行与退坡）。"
+        },
+        "id": "perfectVol",
+        "kind": "pane",
+        "name": "完美量能 + WMA5堆量",
+        "subTerms": {
+          "amoNewHigh": {
+            "formulaHint": "A\u003eA昨 且 A\u003emax(A[1..200])",
+            "origin": "strict_source",
+            "summary": "AMO新高：当日成交额超过前 200 日最大成交额。"
+          },
+          "bars": {
+            "formulaHint": "量/昨量 分档 + 收 vs 开/昨收",
+            "origin": "strict_source",
+            "summary": "量能柱：二倍量(≥1.9)、五倍量(≥5)、缩倍量(\u003c0.55)、假阴真阳、放量阴线、黄K放量阴线逐级配色。"
+          },
+          "heap_wma5": {
+            "formulaHint": "heapWma5\u003e2 为堆量",
+            "origin": "strict_source",
+            "summary": "WMA5堆量（选股字段名 heapWma5）：同 wma5，满 250 根才出值。"
+          },
+          "liangWang": {
+            "formulaHint": "A≥max(近250日成交额) 且 额比≥2 且 量比5\u003e3",
+            "origin": "strict_source",
+            "summary": "250 日量王：当日成交额达近 250 日新高（允许并列），且额比前日≥2、5 日量比\u003e3；不足 250 日为预热，窗口缺口为缺失。"
+          },
+          "shrink": {
+            "formulaHint": "V/昨量\u003c0.55",
+            "origin": "strict_source",
+            "summary": "缩倍量：成交量低于前日的 55%，排除假阴真阳和放量阴线。"
+          },
+          "v5_dn": {
+            "formulaHint": "V/昨量≥5 且 C\u003c昨收",
+            "origin": "strict_source",
+            "summary": "五倍量跌：成交量至少为前日的五倍，收盘低于前收。"
+          },
+          "v5_up": {
+            "formulaHint": "V/昨量≥5 且 C\u003e昨收，排除假阴真阳",
+            "origin": "strict_source",
+            "summary": "五倍量涨：成交量至少为前日的五倍，收盘高于前收，且无假阴真阳信号。"
+          },
+          "vol_yin_y": {
+            "formulaHint": "黄K 且 V\u003e昨量 且 C\u003c昨收",
+            "origin": "strict_source",
+            "summary": "黄K放量阴线：黄K锁存期间成交量高于前日，收盘低于前收。"
+          },
+          "wma5": {
+            "formulaHint": "wsum/base250，wsum=Σamount[k]×[1..5]/15",
+            "origin": "strict_source",
+            "summary": "WMA5堆量：Σ(近5日成交额×[1,2,3,4,5]/15)÷250日均额，2.0× 以上上行实线、退坡虚线。"
+          }
+        }
+      },
+      {
+        "abbr": "FISH",
+        "category": "guanlan",
+        "glossary": {
+          "caveat": "四色量柱仅 CYS13\u003e5 时亮；低换手蓝筹换手长期\u003c1.8，大鱼天然不亮，不可据此判弱势；XYSHSL 用换手率累计，非日线周期下防累计换手误报。",
+          "formulaHint": "XYS0=(EMA³((2C+H+L)/3) 环比−1)×100；XYS1=MA(XYS0,2)、XYS2=MA(XYS0,3)；CYS13=(C/13日量加权成本−1)×100；XYSHSL=EMA(换手,13)。",
+          "legendGuide": [
+            {
+              "label": "动量柱 XYS0",
+              "meaning": "三次 EMA 平滑价格动量的日环比",
+              "tone": "up"
+            },
+            {
+              "label": "XYS1",
+              "meaning": "2 日快线",
+              "tone": "accent"
+            },
+            {
+              "label": "XYS2",
+              "meaning": "3 日慢线，金叉/死叉看 XYS1 与 XYS2 交叉",
+              "tone": "purple"
+            },
+            {
+              "label": "四档叠柱",
+              "meaning": "CYS13\u003e5 下按换手 1.8/2.1/3.8/6.1 叠 0.5/1/1.5/2",
+              "tone": "cyan"
+            }
+          ],
+          "origin": "strict_source",
+          "summary": "观澜原式捕捞季节：三次 EMA(3) 平滑的动量柱 XYS0 及 2 日快线 XYS1、3 日慢线 XYS2 金叉死叉；CYS13 成本偏离\u003e5 时按 13 日换手四档叠柱（大鱼）。"
+        },
+        "id": "fish",
+        "kind": "pane",
+        "name": "捕捞季节",
+        "subTerms": {
+          "cys13": {
+            "formulaHint": "成本=EMA(均价×量,13)/EMA(量,13)",
+            "origin": "strict_source",
+            "summary": "CYS13：13 日量加权成本偏离%，(收盘/13日量加权成本−1)×100。"
+          },
+          "gold": {
+            "caveat": "当前或上一根的动量与确认价格缺测时，信号为未知。",
+            "formulaHint": "fish_gold \u003e 0",
+            "origin": "enhanced",
+            "summary": "有效金叉：① XYS1−XYS2≤0 时进入待确认，缺测则重置。② 开口差在 0 至 0.02 之间时继续等待，首次达到 0.02 时只判定一次。③ XYS1 较上一根上升至少 0.05 且 XYS0 上升至少 0.10。④ 收盘高于上一根收盘或当日开盘。"
+          },
+          "tier": {
+            "formulaHint": "fishLevel 1/2/3/4",
+            "origin": "strict_source",
+            "summary": "四档叠柱：蓝柱(\u003e1.8)/青柱(\u003e2.1)/大鱼(\u003e3.8)/绿柱(\u003e6.1)。"
+          },
+          "xys0": {
+            "formulaHint": "(今/昨−1)×100",
+            "origin": "strict_source",
+            "summary": "动量柱 XYS0：三次 EMA(3) 平滑的 (2C+H+L)/3 逐日环比%。"
+          },
+          "xys1": {
+            "formulaHint": "MA(XYS0, 2)",
+            "origin": "strict_source",
+            "summary": "XYS1：XYS0 的 2 日快线（MA2）。"
+          },
+          "xys2": {
+            "formulaHint": "MA(XYS0, 3)",
+            "origin": "strict_source",
+            "summary": "XYS2：XYS0 的 3 日慢线（MA3）。"
+          },
+          "xyshsl": {
+            "formulaHint": "EMA(换手, 13)",
+            "origin": "strict_source",
+            "summary": "XYSHSL 四色量柱：13 日换手 EMA，CYS13\u003e5 时按 \u003e1.8/2.1/3.8/6.1 分四档叠柱 0.5/1/1.5/2。"
+          }
+        }
+      }
+    ],
+    "readyCount": 122,
+    "scopes": [
+      "all",
+      "market",
+      "board",
+      "pool",
+      "group",
+      "codes"
+    ]
+  },
+  "sampleCompiledBlockDraft": {
+    "compiledBlocks": [
+      {
+        "blockId": "ma_bull_align",
+        "expr": "close \u003e= ma(close, 5) and ma(close, 5) \u003e ma(close, 10) and ma(close, 10) \u003e ma(close, 20)",
+        "ruleId": "r_blk",
+        "summary": "MA5/MA10/MA20多头排列"
+      }
+    ],
+    "compiledExprs": [
+      "close \u003e= ma(close, 5) and ma(close, 5) \u003e ma(close, 10) and ma(close, 10) \u003e ma(close, 20)"
+    ],
+    "historyCompatible": true,
+    "normalized": {
+      "exclude": {},
+      "excludeSt": false,
+      "id": "mock_block_preview",
+      "mode": "live",
+      "name": "多头排列样例",
+      "rules": [
+        {
+          "enabled": true,
+          "field": "block",
+          "id": "r_blk",
+          "op": "eval",
+          "value": {
+            "id": "ma_bull_align",
+            "params": {
+              "long": 20,
+              "mid": 10,
+              "short": 5
+            }
+          }
+        }
+      ],
+      "scope": {
+        "kind": "all"
+      },
+      "sortBy": "change_pct",
+      "sortDir": "desc"
+    },
+    "requiredBars": 20,
+    "requiredDatasets": [
+      "quotes.market",
+      "tdx.daily"
+    ],
+    "summary": "MA5/MA10/MA20多头排列",
+    "valid": true
+  },
+  "source": "go-stock/backend/data.GetScreenerCatalog \u0026 screener.ValidateDraft"
+}

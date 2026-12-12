@@ -1,0 +1,128 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - depguard
+    - forbidigo
+    - exhaustive
+  settings:
+    depguard:
+      rules:
+        # Go 分层（自下而上）：contract < market < resolve < datasets < screener < capability < data。
+        # 2026-11-29 从 agentcheck 的 F7-LY 迁来：分层用官方 depguard 表达，不自己写 import 解析。
+        layer-contract:
+          files:
+            - '**/contract/**'
+            - '!**/*_test.go'
+          deny:
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/market'
+              desc: 分层 contract 在 market 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/resolve'
+              desc: 分层 contract 在 resolve 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/datasets'
+              desc: 分层 contract 在 datasets 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/screener'
+              desc: 分层 contract 在 screener 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/capability'
+              desc: 分层 contract 在 capability 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'go-stock/backend/data$'
+              desc: 分层 contract 在 data 之下，只许高层 import 低层；共享逻辑往下沉。
+        layer-market:
+          files:
+            - '**/market/**'
+            - '!**/*_test.go'
+          deny:
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/resolve'
+              desc: 分层 market 在 resolve 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/datasets'
+              desc: 分层 market 在 datasets 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/screener'
+              desc: 分层 market 在 screener 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/capability'
+              desc: 分层 market 在 capability 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'go-stock/backend/data$'
+              desc: 分层 market 在 data 之下，只许高层 import 低层；共享逻辑往下沉。
+        layer-resolve:
+          files:
+            - '**/resolve/**'
+            - '!**/*_test.go'
+          deny:
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/datasets'
+              desc: 分层 resolve 在 datasets 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/screener'
+              desc: 分层 resolve 在 screener 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/capability'
+              desc: 分层 resolve 在 capability 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'go-stock/backend/data$'
+              desc: 分层 resolve 在 data 之下，只许高层 import 低层；共享逻辑往下沉。
+        layer-datasets:
+          files:
+            - '**/datasets/**'
+            - '!**/*_test.go'
+          deny:
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/screener'
+              desc: 分层 datasets 在 screener 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/capability'
+              desc: 分层 datasets 在 capability 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'go-stock/backend/data$'
+              desc: 分层 datasets 在 data 之下，只许高层 import 低层；共享逻辑往下沉。
+        layer-screener:
+          files:
+            - '**/screener/**'
+            - '!**/*_test.go'
+          deny:
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/capability'
+              desc: 分层 screener 在 capability 之下，只许高层 import 低层；共享逻辑往下沉。
+            - pkg: 'go-stock/backend/data$'
+              desc: 分层 screener 在 data 之下，只许高层 import 低层；共享逻辑往下沉。
+        layer-capability:
+          files:
+            - '**/capability/**'
+            - '!**/*_test.go'
+          deny:
+            - pkg: 'go-stock/backend/data$'
+              desc: 分层 capability 在 data 之下，只许高层 import 低层；共享逻辑往下沉。
+        screener-layer:
+          files:
+            - '**/screener/**'
+            - '**/capability/**'
+            - '**/datasets/**'
+            - '!**/*_test.go'
+          deny:
+            - pkg: 'go-stock/backend$'
+              desc: 通过 screener、datasets 或 resolve 共享逻辑，避免依赖桌面应用入口。
+            - pkg: 'go-stock/backend/data$'
+              desc: 通过 screener 共享判定，通过 datasets 取数。
+        screener-resolve:
+          files:
+            - '**/screener/**'
+            - '!**/*_test.go'
+          deny:
+            - pkg: 'github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/capability'
+              desc: 让 capability 调用 screener，判定层不依赖协议入口。
+            - pkg: 'go-stock/backend/db'
+              desc: 通过 resolve 读历史记录，避免直接读应用数据库。
+            - pkg: 'net/http$'
+              desc: 使用 datasets 的 Provider 取数。
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: '^time\.Now$'
+          msg: 用 resolve.Clock 取得当前时点和交易日，测试时注入固定时钟。
+        - pattern: '^financials\.LatestStored$'
+          pkg: '^github\.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/datasets/financials$'
+          msg: 用 screener.FinancialRowsOn 按评估日及财报披露边界选历史版本。
+    exhaustive:
+      check: [switch]
+      explicit-exhaustive: true
+      only-types: ['^github\.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/screener\.EvalOutcome$']
+  exclusions:
+    generated: strict
+    rules:
+      # Fixtures may make wall-clock assertions or wire both public entry points.
+      - path: '_test\.go$'
+        linters: [forbidigo]
+      # Legacy application code is covered by the repository's agentcheck baselines.
+      - path-except: '(^|/)(screener/|datasets/|capability/screener[^/]*\.go$)'
+        linters: [forbidigo]

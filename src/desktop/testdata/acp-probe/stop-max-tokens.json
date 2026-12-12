@@ -1,0 +1,11 @@
+{
+  "name": "stop-max-tokens",
+  "source": "按 ACP v1 官方 schema 手写（StopReason const max_tokens）；正例是 end_turn，这里验它不能被当成正常完成",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-stop" } },
+    { "on": "session/prompt", "reply": { "stopReason": "max_tokens" } }
+  ]
+}

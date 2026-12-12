@@ -1,0 +1,108 @@
+{
+  "as_of": "2026-11-28",
+  "data": {
+    "current_state": [
+      {
+        "category": "分配预案",
+        "code": "sh600519",
+        "id": "AN202611271832113732",
+        "published_date": "2026-11-28",
+        "title": "贵州茅台:贵州茅台第五届董事会2026年度第八次会议决议公告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202611271832113732.html"
+      },
+      {
+        "category": "分配预案",
+        "code": "sh600519",
+        "id": "AN202611271832113728",
+        "published_date": "2026-11-28",
+        "title": "贵州茅台:贵州茅台2026年中期利润分配方案公告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202611271832113728.html"
+      },
+      {
+        "category": "其他",
+        "code": "sh600519",
+        "id": "AN202611021831320924",
+        "published_date": "2026-11-03",
+        "title": "贵州茅台:贵州茅台关于召开2026年第三季度业绩说明会的公告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202611021831320924.html"
+      },
+      {
+        "category": "月度经营情况",
+        "code": "sh600519",
+        "id": "AN202610301831245502",
+        "published_date": "2026-10-31",
+        "title": "贵州茅台:贵州茅台2026年第三季度主要经营数据公告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202610301831245502.html"
+      },
+      {
+        "category": "董事会决议公告",
+        "code": "sh600519",
+        "id": "AN202610301831245501",
+        "published_date": "2026-10-31",
+        "title": "贵州茅台:贵州茅台第五届董事会2026年度第七次会议决议公告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202610301831245501.html"
+      },
+      {
+        "category": "其他",
+        "code": "sh600519",
+        "id": "AN202610301831245499",
+        "published_date": "2026-10-31",
+        "title": "贵州茅台:贵州茅台关于公司高级管理人员2026年度薪酬兑现方案的公告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202610301831245499.html"
+      },
+      {
+        "category": "三季度报告全文",
+        "code": "sh600519",
+        "id": "AN202610301831245500",
+        "published_date": "2026-10-31",
+        "title": "贵州茅台:贵州茅台2026年第三季度报告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202610301831245500.html"
+      },
+      {
+        "category": "其他",
+        "code": "sh600519",
+        "id": "AN202608141827994407",
+        "published_date": "2026-08-15",
+        "title": "贵州茅台:贵州茅台关于召开2026年半年度业绩说明会的公告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202608141827994407.html"
+      },
+      {
+        "category": "其他",
+        "code": "sh600519",
+        "id": "AN202608141827994404",
+        "published_date": "2026-08-15",
+        "title": "贵州茅台:贵州茅台关于贵州茅台集团财务有限公司的风险评估报告",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202608141827994404.html"
+      },
+      {
+        "category": "半年度报告摘要",
+        "code": "sh600519",
+        "id": "AN202608141827994403",
+        "published_date": "2026-08-15",
+        "title": "贵州茅台:贵州茅台2026年半年度报告摘要",
+        "url": "https://data.eastmoney.com/notices/detail/600519/AN202608141827994403.html"
+      }
+    ],
+    "evidence": {
+      "endpoint": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+      "has_more": true,
+      "next_page": 2,
+      "returned_rows": 10,
+      "total_rows": 1081
+    },
+    "gaps": [],
+    "process": null
+  },
+  "errors": {},
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "列表为东财在线查询时所见。as_of 为本页最新发布日期，列表内容及页序可能随源更新。",
+  "params": {
+    "code": "sh600519",
+    "limit": 10,
+    "page": 1
+  },
+  "projection": "stock_notices",
+  "provider": "东方财富",
+  "status": "ok"
+}

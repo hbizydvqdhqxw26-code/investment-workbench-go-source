@@ -1,0 +1,111 @@
+{
+  "as_of": "2026-11-06",
+  "data": {
+    "current_state": {
+      "adjustment": "none",
+      "code": "sh600519",
+      "kind": "stock",
+      "missing_dates": [],
+      "rows": [
+        {
+          "amount": 11849258015,
+          "close": 1439.1,
+          "date": "2026-11-02",
+          "fetched_at": "\u003cvaries\u003e",
+          "high": 1447,
+          "low": 1395.02,
+          "open": 1410,
+          "provider": "tickflow",
+          "volume": 82691,
+          "vwap": 1432.9561880978583
+        },
+        {
+          "amount": 10825780463,
+          "close": 1480,
+          "date": "2026-11-03",
+          "fetched_at": "\u003cvaries\u003e",
+          "high": 1480,
+          "low": 1435.1,
+          "open": 1450,
+          "provider": "tickflow",
+          "volume": 74121,
+          "vwap": 1460.5551008486125
+        },
+        {
+          "amount": 9536447975,
+          "close": 1446.44,
+          "date": "2026-11-04",
+          "fetched_at": "\u003cvaries\u003e",
+          "high": 1480.6,
+          "low": 1439,
+          "open": 1470,
+          "provider": "tickflow",
+          "volume": 65434,
+          "vwap": 1457.4147958248006
+        },
+        {
+          "amount": 6752970915,
+          "close": 1452,
+          "date": "2026-11-05",
+          "fetched_at": "\u003cvaries\u003e",
+          "high": 1466,
+          "low": 1430,
+          "open": 1446.7,
+          "provider": "tickflow",
+          "volume": 46712,
+          "vwap": 1445.6608398270253
+        },
+        {
+          "amount": 6199528289,
+          "close": 1453,
+          "date": "2026-11-06",
+          "fetched_at": "\u003cvaries\u003e",
+          "high": 1457.72,
+          "low": 1436,
+          "open": 1450,
+          "provider": "tickflow",
+          "volume": 42848,
+          "vwap": 1446.8652653566094
+        }
+      ]
+    },
+    "evidence": {
+      "calendar_known": true,
+      "online_fill_dates": [
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06"
+      ]
+    },
+    "gaps": [],
+    "process": null
+  },
+  "errors": {},
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "上海交易日，未复权。优先保留本地收盘日线，成交量或成交额未给出时留空。",
+  "params": {
+    "code": "sh600519",
+    "end_date": "2026-11-06",
+    "limit": 60,
+    "start_date": "2026-11-02",
+    "window": {
+      "end_date": "2026-11-06",
+      "start_date": "2026-11-02"
+    }
+  },
+  "projection": "daily_bars",
+  "provider": "tickflow",
+  "status": "ok",
+  "units": {
+    "amount": "元",
+    "close": "元",
+    "high": "元",
+    "low": "元",
+    "open": "元",
+    "volume": "手",
+    "vwap": "元（当日成交额/成交股数，成本均价）"
+  }
+}

@@ -1,0 +1,26 @@
+/* 仅用于开发态样板页（/component-examples.html）：通过 data-preview 钉死交互状态供静态矩阵验收，不进入生产打包。 */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-preview~="hover"] {
+    @slot;
+  }
+}
+@custom-variant focus-visible (&:focus-visible, &[data-preview~="focus"]);
+@custom-variant active (&:active, &[data-preview~="active"]);
+
+[data-preview~="focus"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+[data-preview~="active"] {
+  transform: scale(var(--control-press-scale));
+}
+
+.seg > button[data-preview~="hover"]:enabled:not([aria-pressed="true"]):not([aria-selected="true"]) {
+  color: var(--fg);
+}

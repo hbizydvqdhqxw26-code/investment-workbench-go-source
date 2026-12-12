@@ -1,0 +1,192 @@
+{
+  "version": "2026-11-11",
+  "rule": "场景观察目录（规格《需求理解与证据计划》FR-03/FR-11）：场景只提供候选观察项、绑定原子数据块与常用比较方式，不规定结论。工具参数校验、模型看到的目录与覆盖报告都从本文件派生；新增场景或改块绑定只改这里。blocks 里的工具必须是现役侧栏原子工具，params 里 $object/$objects 由计划里的 objects 替换。",
+  "blocks": {
+    "market_overview": {"tool": "wb_market_overview", "params": {}, "title": "大盘温度"},
+    "market_emotion": {"tool": "wb_market_emotion", "params": {}, "title": "市场情绪"},
+    "breadth_history": {"tool": "wb_breadth_history", "params": {"days": 10}, "title": "涨跌家数近10日"},
+    "pool_snapshot": {"tool": "wb_pool_snapshot", "params": {"pool": "all"}, "title": "涨停/炸板/跌停/昨涨停池"},
+    "board_industry_change": {"tool": "wb_board_rank", "params": {"type": "industry", "sort": "change", "limit": 10}, "title": "行业涨幅榜"},
+    "board_industry_main": {"tool": "wb_board_rank", "params": {"type": "industry", "sort": "main", "limit": 10}, "title": "行业主力净额榜"},
+    "board_concept_change": {"tool": "wb_board_rank", "params": {"type": "concept", "sort": "change", "limit": 10}, "title": "概念涨幅榜"},
+    "lhb_today": {"tool": "wb_lhb_detail", "params": {"limit": 20}, "title": "当日龙虎榜"},
+    "board_detail": {"tool": "wb_board_detail", "params": {"board": "$object", "limit": 30}, "title": "板块成分股"},
+    "quotes": {"tool": "wb_quotes", "params": {"codes": ["$objects"]}, "title": "实时行情"},
+    "kline_daily": {"tool": "wb_kline", "params": {"code": "$object", "days": 60}, "title": "日K近60根"},
+    "watch_metrics": {"tool": "wb_watch_metrics", "params": {"codes": ["$objects"]}, "title": "个股指标一屏"},
+    "fundflow_industry": {"tool": "wb_fundflow", "params": {"scope": "industry", "sort": "change"}, "title": "行业资金流"},
+    "fundflow_stock_rank": {"tool": "wb_fundflow", "params": {"scope": "stock", "sort": "netamount"}, "title": "个股资金流榜"},
+    "anomaly_history": {"tool": "wb_anomaly", "params": {"mode": "history", "code": "$object", "page_size": 50}, "title": "个股历史异动"},
+    "news_keyword": {"tool": "wb_news", "params": {"keyword": "$object", "limit": 20}, "title": "相关快讯"}
+  },
+  "scenes": [
+    {
+      "id": "market_review",
+      "title": "大盘复盘",
+      "examples": [
+        "今天指数为什么涨得不错，我手里的票却难做",
+        "今天哪些方向最有辨识度",
+        "今天是修复还是退潮"
+      ],
+      "observations": [
+        {
+          "id": "index_vs_breadth",
+          "question": "指数涨跌与个股体感是否一致",
+          "why": "区分指数被少数权重拉动与多数个股的实际表现",
+          "evidence": [{"source": "market_overview"}, {"source": "breadth_history"}],
+          "view": "comparison",
+          "compare": {"kind": "cross_section", "target": "指数涨跌幅 vs 涨跌家数与涨跌中位数", "window": "当日并对照近10日"},
+          "optional": false
+        },
+        {
+          "id": "direction_concentration",
+          "question": "当日强势是否集中在少数方向",
+          "why": "区分普涨与单一方向吸走资金和注意力",
+          "evidence": [{"source": "board_industry_change"}, {"source": "board_concept_change"}, {"source": "pool_snapshot"}],
+          "view": "ranking",
+          "optional": false
+        },
+        {
+          "id": "limit_cycle_position",
+          "question": "涨停与封板质量处在情绪周期的什么位置",
+          "why": "区分情绪修复、延续与退潮阶段",
+          "evidence": [{"source": "pool_snapshot"}, {"source": "market_emotion"}],
+          "view": "distribution",
+          "compare": {"kind": "previous", "target": "上一交易日的涨停、炸板、跌停与封板率", "window": "当日 vs 上一交易日"},
+          "optional": false
+        },
+        {
+          "id": "capital_price_sync",
+          "question": "主力资金与价格表现是否同向",
+          "why": "检查量价与资金这两类事实是否互相印证，不把单一资金流当原因",
+          "evidence": [{"source": "fundflow_industry"}, {"source": "board_industry_main"}],
+          "view": "comparison",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "sector_review",
+      "title": "板块复盘",
+      "examples": [
+        "复盘传媒今天为什么强",
+        "这个板块是普遍上涨还是少数大票拉动",
+        "板块的强势有没有核心和梯队"
+      ],
+      "observations": [
+        {
+          "id": "sector_vs_benchmark",
+          "question": "板块相对指数是否独立走强",
+          "why": "区分板块自身强度与大盘整体带动",
+          "evidence": [{"source": "board_detail"}, {"source": "fundflow_industry"}, {"source": "market_overview"}],
+          "view": "comparison",
+          "compare": {"kind": "benchmark", "target": "大盘指数同窗口表现", "window": "当日"},
+          "optional": false
+        },
+        {
+          "id": "sector_breadth",
+          "question": "板块内是普遍上涨还是少数大票拉动",
+          "why": "区分板块广度与单点贡献",
+          "evidence": [{"source": "board_detail"}],
+          "view": "distribution",
+          "compare": {"kind": "cross_section", "target": "成分股涨跌分布与成交额", "window": "当日"},
+          "optional": false
+        },
+        {
+          "id": "sector_core_ladder",
+          "question": "强势是否形成清晰的核心与梯队",
+          "why": "看核心股与跟随股是否相互印证，而不是只看一只领涨",
+          "evidence": [{"source": "pool_snapshot"}, {"source": "lhb_today"}],
+          "view": "ranking",
+          "optional": false
+        },
+        {
+          "id": "sector_capital_sync",
+          "question": "板块资金与价格表现是否同向",
+          "why": "检查不同事实是否相互印证，不把单一资金流当原因",
+          "evidence": [{"source": "fundflow_industry"}, {"source": "fundflow_stock_rank"}],
+          "view": "comparison",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "stock_review",
+      "title": "个股复盘",
+      "examples": [
+        "这只票今天为什么这么走",
+        "它相对大盘是不是独立",
+        "现在处在什么位置，量价和资金对不对得上"
+      ],
+      "observations": [
+        {
+          "id": "stock_vs_benchmark",
+          "question": "个股相对指数与市场是否独立",
+          "why": "区分个股自身走势与大盘带动",
+          "evidence": [{"source": "quotes"}, {"source": "kline_daily"}, {"source": "market_overview"}],
+          "view": "comparison",
+          "compare": {"kind": "benchmark", "target": "大盘指数同窗口表现", "window": "当日与近60日"},
+          "optional": false
+        },
+        {
+          "id": "stock_position",
+          "question": "个股处在自身节奏的什么位置",
+          "why": "区分突破、回踩与破位，避免把随机波动当信号",
+          "evidence": [{"source": "kline_daily"}, {"source": "watch_metrics"}],
+          "view": "timeline",
+          "optional": false
+        },
+        {
+          "id": "stock_capital_anomaly",
+          "question": "量价、资金与异动是否互相印证",
+          "why": "检查不同事实是否同向，不把单一资金流当原因",
+          "evidence": [{"source": "watch_metrics"}, {"source": "anomaly_history"}, {"source": "fundflow_stock_rank"}],
+          "view": "comparison",
+          "optional": false
+        },
+        {
+          "id": "stock_news",
+          "question": "有没有消息能解释当日表现",
+          "why": "区分技术走势与事件驱动",
+          "evidence": [{"source": "news_keyword"}],
+          "view": "table",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "canvas_stage",
+      "title": "落画布/展台",
+      "examples": [
+        "把今天的涨停池落到画布",
+        "给我排一个能看出它相对大盘强弱的布局"
+      ],
+      "observations": [
+        {
+          "id": "stage_target_ready",
+          "question": "要落画布的对象当前有哪些可用数据",
+          "why": "先确认数据可用再排组件，避免摆出空白组件",
+          "evidence": [{"source": "quotes"}],
+          "view": "table",
+          "optional": false
+        },
+        {
+          "id": "stage_comparison",
+          "question": "要表达的比较需要哪个时间窗",
+          "why": "同窗口比较才能读出相对强弱",
+          "evidence": [{"source": "kline_daily"}],
+          "view": "timeline",
+          "optional": true
+        },
+        {
+          "id": "stage_context",
+          "question": "展示是否需要市场或板块背景",
+          "why": "只把能解释这次比较的背景放进画布，不平铺无关组件",
+          "evidence": [{"source": "market_overview"}],
+          "view": "text",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

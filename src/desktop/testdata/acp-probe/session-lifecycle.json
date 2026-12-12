@@ -1,0 +1,15 @@
+{
+  "name": "session-lifecycle",
+  "source": "按 ACP v1 官方 schema 手写（NewSessionRequest / ResumeSessionRequest，x-method 分别为 session/new 与 session/resume）；不是真实适配器录制",
+  "protocolVersion": 1,
+  "capabilities": {
+    "loadSession": true,
+    "sessionCapabilities": { "resume": {}, "close": {} }
+  },
+  "agentInfo": { "name": "acp-probe-fake-agent", "version": "0.1.0" },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-probe-1" } },
+    { "on": "session/resume", "reply": {} }
+  ]
+}

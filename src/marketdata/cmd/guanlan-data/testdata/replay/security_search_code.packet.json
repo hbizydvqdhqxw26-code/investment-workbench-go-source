@@ -1,0 +1,41 @@
+{
+  "as_of": null,
+  "data": {
+    "current_state": [
+      {
+        "code": "sh600519",
+        "full_name": null,
+        "market": "SH",
+        "name": "sh600519",
+        "source": "在线证券名单",
+        "source_code": "600519.SH",
+        "symbol": null
+      }
+    ],
+    "evidence": {
+      "etf_online": "not_requested",
+      "fund_local": "unavailable",
+      "matched": 1,
+      "returned": 1,
+      "tables_read": [
+        "在线证券名单",
+        "指数行情目录"
+      ],
+      "truncated": false
+    },
+    "gaps": [],
+    "process": null
+  },
+  "errors": {},
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "证券目录为本次读取时可见内容，as_of 无统一源日期。东方财富补源仅在明确开启且本地基金候选为空时只读查询。没有本机证券目录时只查在线 A 股名单与内置指数目录（不含港美股、基金与拼音检索）。",
+  "params": {
+    "limit": 20,
+    "online_etf": false,
+    "query": "600519"
+  },
+  "projection": "security_search",
+  "provider": "在线证券名单",
+  "status": "ok"
+}

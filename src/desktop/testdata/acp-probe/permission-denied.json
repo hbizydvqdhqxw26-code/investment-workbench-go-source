@@ -1,0 +1,28 @@
+{
+  "name": "permission-denied",
+  "source": "按 ACP v1 官方 schema 手写（RequestPermissionRequest / RequestPermissionResponse / PermissionOptionKind=allow_once|reject_once）；客户端选 reject_once，验 agent 拿到拒绝、不自动重试",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "agentInfo": { "name": "acp-probe-fake-agent", "version": "0.1.0" },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-perm" } },
+    {
+      "on": "session/prompt",
+      "emit": [
+        { "update": { "sessionUpdate": "tool_call", "toolCallId": "call-1", "title": "写入 a.txt", "kind": "edit", "status": "pending" } }
+      ],
+      "askPermission": {
+        "toolCall": { "toolCallId": "call-1", "title": "写入 a.txt", "kind": "edit", "status": "pending" },
+        "options": [
+          { "optionId": "allow-once", "name": "允许一次", "kind": "allow_once" },
+          { "optionId": "reject-once", "name": "拒绝", "kind": "reject_once" }
+        ]
+      },
+      "emitAfter": [
+        { "update": { "sessionUpdate": "agent_message_chunk", "content": { "type": "text", "text": "用户拒绝，未写入" } } }
+      ],
+      "reply": { "stopReason": "end_turn" }
+    }
+  ]
+}

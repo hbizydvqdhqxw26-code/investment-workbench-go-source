@@ -1,0 +1,35 @@
+{
+  "id": "rotate",
+  "version": 1,
+  "parent": null,
+  "kind": "hypothesis",
+  "status": "trial",
+  "all": [
+    {
+      "field": "mkt_pressure_quantile_v1",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "field": "rotation_3d_changed",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "rotation_dip_exists",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "action": "pool_select",
+  "choice_action": "watch_only",
+  "baseline_action": "wait_cash",
+  "pool_ids": ["rotation_dip"],
+  "cohort_ids": ["main_a_common"],
+  "settlement_method_id": "research_trade_v1",
+  "target_note": "非压力期且近 3 晚领先方向轮换时，仅观察有限涨幅分歧候选",
+  "metric_note": "次开至可卖开盘净变化相对持币及同晚前排的差（百分点），应均大于 0",
+  "horizon": "再下一可卖开盘",
+  "review_if": "跨期相对优势变号或潜在催化不可核实",
+  "source": "观澜行情识别与受控记录 / 上轮/同晚选择.csv"
+}

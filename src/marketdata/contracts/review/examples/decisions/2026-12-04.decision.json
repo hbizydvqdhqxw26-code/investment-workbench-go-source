@@ -1,0 +1,90 @@
+{
+  "issued": "2026-12-04",
+  "as_of": "2026-12-04",
+  "origin": "prospective_research",
+  "facts": {
+    "mkt_pressure_rule_v1": true,
+    "mkt_pressure_quantile_v1": true,
+    "mkt_fall5_pct": 29.3518,
+    "mkt_fall5_q75_60d_pct": 5.5981,
+    "prev_strong_hurt5_pct": 64.1447,
+    "prev_strong_hurt5_q75_60d_pct": 10.9644,
+    "prev_strong_edge_pp": -2.2487,
+    "head_body_median_pct": 3.7307,
+    "tail_above_vwap_pct": 12.5,
+    "tail_above_vwap_prev_pct": 62.5,
+    "tail_below_half": true,
+    "tail_falling": true,
+    "rotation_3d_changed": null,
+    "rotation_dip_exists": null,
+    "mkt_dry_accel_drop_v1": false
+  },
+  "evidence": [
+    "结果/逐日市场.csv",
+    "契约/2026-12-04依据.json",
+    "结果/方向路径.csv"
+  ],
+  "regime_note": "全场与昨日强股同时受压，旧方向内部集中",
+  "flip": "同一批核心与同伴的开收差、市场重亏比例，下一收盘核对",
+  "risk_stance": "wait",
+  "rules": [
+    "risk@1",
+    "breadth@1",
+    "exit@2",
+    "rotate@1",
+    "rebound@1"
+  ],
+  "active": [],
+  "watch": [
+    {
+      "name": "旧方向观察",
+      "priority": 1,
+      "pool_id": null,
+      "cohort_id": "theme_fixed_head",
+      "choice_action": "watch_only",
+      "settlement_method_id": "research_trade_v1",
+      "codes": ["sh600410", "sz002261", "sz000034", "sz000158", "sh600498"],
+      "reason": "固定对象，用来结算若不等而在次开买入的代价",
+      "evidence": "3日按前排候选，4日按3日成交前五"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "放弃直接追安全",
+      "priority": 1,
+      "pool_id": "theme_chase",
+      "cohort_id": "custom_frozen",
+      "choice_action": "wait_cash",
+      "settlement_method_id": "research_trade_v1",
+      "codes": [
+        "sh603232",
+        "sz002065",
+        "sz002642",
+        "sh600198",
+        "sz002232",
+        "sz003029",
+        "sz002104",
+        "sz002017"
+      ],
+      "reason": "对照其开盘溢价、可买性和剩余价值",
+      "evidence": "12月3日收盘的8只相关涨停"
+    }
+  ],
+  "plans": [
+    {
+      "layer": "market",
+      "digest": "b2354469348b20e1a5d9b08501d0ceacffa45f2e7f8eae8bff0a93f92772f9f3",
+      "record": "原生/2026-12-04market.json",
+      "issued": "2026-12-04",
+      "due": "2026-12-07"
+    },
+    {
+      "layer": "group",
+      "digest": "769fb5475e1ae286f905bcc9b37b763136792c93fdf657791ff52ef6c7301da9",
+      "record": "原生/2026-12-04group.json",
+      "issued": "2026-12-04",
+      "due": "2026-12-07"
+    }
+  ],
+  "positions_ref": null
+}

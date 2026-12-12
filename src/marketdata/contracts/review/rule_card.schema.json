@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RuleCard",
+  "description": "观澜受控交易经验卡：证据强弱（kind）与启停状态（status）分离；条件字段必须来自 metrics.json 或在 experimental_metrics 中声明 exp.*；观察组、策略池、交易选择与结算口径严格分开。",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "parent": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$" },
+    "kind": { "enum": ["hypothesis", "evidence", "discipline"] },
+    "status": { "enum": ["trial", "active", "retired"] },
+    "all": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": { "type": "string", "minLength": 1 },
+          "op": { "enum": ["gt", "ge", "lt", "le", "eq", "ne"] },
+          "value": { "type": ["number", "boolean"] }
+        },
+        "required": ["field", "op", "value"],
+        "additionalProperties": false
+      }
+    },
+    "action": { "enum": ["risk_cap", "pool_select", "hold_or_exit", "watch_only"] },
+    "choice_action": { "enum": ["buy_open", "hold", "exit_open", "wait_cash", "watch_only"] },
+    "baseline_action": { "enum": ["buy_open", "hold", "exit_open", "wait_cash", "watch_only"] },
+    "pool_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "cohort_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "settlement_method_id": { "type": "string", "minLength": 1 },
+    "target_note": { "type": "string", "minLength": 1 },
+    "metric_note": { "type": "string", "minLength": 1 },
+    "horizon": { "type": "string", "minLength": 1 },
+    "review_if": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "experimental_metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "value_type": { "enum": ["number", "boolean"] },
+          "unit": { "type": "string", "minLength": 1 },
+          "formula": { "type": "string", "minLength": 1 },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "min": { "type": "number" },
+              "max": { "type": "number" }
+            },
+            "required": ["min", "max"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["label", "value_type", "unit", "formula"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "parent",
+    "kind",
+    "status",
+    "all",
+    "action",
+    "choice_action",
+    "baseline_action",
+    "pool_ids",
+    "cohort_ids",
+    "settlement_method_id",
+    "target_note",
+    "metric_note",
+    "horizon",
+    "review_if",
+    "source"
+  ],
+  "additionalProperties": false
+}

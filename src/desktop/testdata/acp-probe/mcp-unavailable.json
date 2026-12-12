@@ -1,0 +1,14 @@
+{
+  "name": "mcp-unavailable",
+  "source": "负例：session/new 因 MCP 服务连不上返回 JSON-RPC 错误；验客户端不把失败会话当成功",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "agentInfo": { "name": "acp-probe-fake-agent", "version": "0.1.0" },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    {
+      "on": "session/new",
+      "replyError": { "code": -32603, "message": "failed to start MCP server workbench-tools: connection refused" }
+    }
+  ]
+}

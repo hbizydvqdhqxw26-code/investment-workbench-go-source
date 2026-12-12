@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  观澜 · 应用图标 小尺寸稿（16 / 20px 专用）—— WB-ICON-GUANLAN-A-20261109-01
+  同一版 A（几何「澜」），按 16px 的像素格重排：主笔线宽 2px、竖笔落在整列上，
+  细节减到能认出字为止（门内「柬」的方口做实心块，横与口之间断开，只留中竖与两腿）。
+  字形仍是 A：门外氵（两点 + 一挑）、门（点 + 左竖 + 上横接右竖带脚）、门内柬。
+  16 单位 = 16px；2px 线居中在整数、1px 线居中在 x.5，正好压满一整列/行，不发灰。
+  整组右移 1px：主稿上字是居中的，这一档氵贴到了方块左缘，右边空出一片。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <title>观澜 · 澜（小尺寸）</title>
+  <rect id="tile" x="0" y="0" width="16" height="16" rx="4" fill="#18181b"/>
+  <g id="glyph" transform="translate(1 0)" fill="none" stroke="#f3f3f1" stroke-linecap="round" stroke-linejoin="round">
+    <g id="shui" stroke-width="2">
+      <path id="shui-dot1" d="M1.5 3.5 L2.5 4.5"/>
+      <path id="shui-dot2" d="M1.5 6.5 L2.5 7.5"/>
+      <path id="shui-tick" d="M1.5 12 L3 9.5"/>
+    </g>
+    <g id="men" stroke-width="2">
+      <path id="men-left" d="M5 5 V12.5"/>
+      <path id="men-top-right" d="M7.5 4 H12 V12 Q12 12.5 11.5 12.5 H10"/>
+      <path id="men-dot" d="M5.5 2.5 L6.5 3.5"/>
+    </g>
+    <g id="jian" stroke-width="1">
+      <path id="jian-heng" d="M7 5.5 H10"/>
+      <path id="jian-shu" d="M8.5 4.5 V6 M8.5 9 V11"/>
+      <path id="jian-pie" d="M8.5 9.5 L7.5 11"/>
+      <path id="jian-na" d="M8.5 9.5 L9.5 11"/>
+    </g>
+    <rect id="jian-kou" x="7" y="7" width="3" height="2" fill="#f3f3f1" stroke="none"/>
+  </g>
+</svg>

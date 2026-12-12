@@ -1,0 +1,11 @@
+{
+  "name": "process-tree",
+  "source": "探针自有剧本：prompt 时假 Agent 派生一个写心跳的孙进程（测试二进制自身），用于验证 Windows Job Object 收树",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-tree" } },
+    { "on": "session/prompt", "spawnChild": true, "reply": { "stopReason": "end_turn" } }
+  ]
+}

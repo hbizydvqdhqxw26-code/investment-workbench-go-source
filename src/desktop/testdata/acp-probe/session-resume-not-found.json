@@ -1,0 +1,17 @@
+{
+  "name": "session-resume-not-found",
+  "source": "负例：agent 用 -32002（Resource not found，ACP ErrorCode）拒绝 resume 一个不存在的会话",
+  "protocolVersion": 1,
+  "capabilities": {
+    "loadSession": true,
+    "sessionCapabilities": { "resume": {} }
+  },
+  "agentInfo": { "name": "acp-probe-fake-agent", "version": "0.1.0" },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    {
+      "on": "session/resume",
+      "replyError": { "code": -32002, "message": "session sess-missing not found" }
+    }
+  ]
+}

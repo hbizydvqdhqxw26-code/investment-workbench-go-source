@@ -1,0 +1,11 @@
+{
+  "name": "stop-unknown",
+  "source": "负例：agent 回一个 schema 里没有的 stopReason，客户端必须保持未知，不能猜成 end_turn",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-stop" } },
+    { "on": "session/prompt", "reply": { "stopReason": "budget_exhausted" } }
+  ]
+}

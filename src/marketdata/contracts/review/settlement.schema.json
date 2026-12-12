@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Settlement",
+  "description": "观澜四维独立结算单：严格区分 issued/due/cutoff/as_of；每项收益与对照必须标注 settlement_method_id 与单位；支持修订前后同分母对照记录。",
+  "type": "object",
+  "$defs": {
+    "score_block": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": ["hit", "miss", "pending", "unknown", "not_triggered", "not_scored", "blocked"]
+        },
+        "settlement_method_id": { "type": "string", "minLength": 1 },
+        "metric_id": { "type": ["string", "null"] },
+        "metric": { "type": "string", "minLength": 1 },
+        "unit": { "type": ["string", "null"] },
+        "value": { "type": ["number", "null"] },
+        "baseline": { "type": ["number", "null"] },
+        "proof": { "type": "string", "minLength": 1 }
+      },
+      "required": [
+        "status",
+        "settlement_method_id",
+        "metric_id",
+        "metric",
+        "unit",
+        "value",
+        "baseline",
+        "proof"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "issued": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "due": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "cutoff": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "as_of": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "origin": { "enum": ["reconstruction", "prospective_research", "live"] },
+    "decision_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "triggers": {
+      "type": "object",
+      "additionalProperties": { "type": ["boolean", "null"] }
+    },
+    "regime": { "$ref": "#/$defs/score_block" },
+    "direction": { "$ref": "#/$defs/score_block" },
+    "method": { "$ref": "#/$defs/score_block" },
+    "execution": { "$ref": "#/$defs/score_block" },
+    "rule_effects": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/score_block" }
+    },
+    "revision_comparison": {
+      "type": ["object", "null"],
+      "properties": {
+        "old_rule": { "type": "string", "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$" },
+        "new_rule": { "type": "string", "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$" },
+        "settlement_method_id": { "type": "string", "minLength": 1 },
+        "total_decisions": { "type": "integer", "minimum": 1 },
+        "old_triggered": { "type": "integer", "minimum": 0 },
+        "new_triggered": { "type": "integer", "minimum": 0 },
+        "triggered_only_old_pp": { "type": "number" },
+        "triggered_only_new_pp": { "type": "number" },
+        "all_decisions_old_pp": { "type": "number" },
+        "all_decisions_new_pp": { "type": "number" },
+        "conclusion": { "type": "string", "minLength": 1 }
+      },
+      "required": [
+        "old_rule",
+        "new_rule",
+        "settlement_method_id",
+        "total_decisions",
+        "old_triggered",
+        "new_triggered",
+        "triggered_only_old_pp",
+        "triggered_only_new_pp",
+        "all_decisions_old_pp",
+        "all_decisions_new_pp",
+        "conclusion"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "issued",
+    "due",
+    "cutoff",
+    "as_of",
+    "origin",
+    "decision_digest",
+    "triggers",
+    "regime",
+    "direction",
+    "method",
+    "execution",
+    "rule_effects"
+  ],
+  "additionalProperties": false
+}

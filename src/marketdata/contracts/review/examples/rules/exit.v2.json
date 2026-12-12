@@ -1,0 +1,35 @@
+{
+  "id": "exit",
+  "version": 2,
+  "parent": "exit@1",
+  "kind": "hypothesis",
+  "status": "trial",
+  "all": [
+    {
+      "field": "tail_below_half",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "tail_falling",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "head_body_median_pct",
+      "op": "le",
+      "value": 0
+    }
+  ],
+  "action": "hold_or_exit",
+  "choice_action": "exit_open",
+  "baseline_action": "hold",
+  "pool_ids": [],
+  "cohort_ids": ["theme_fixed_head", "theme_fixed_tail"],
+  "settlement_method_id": "research_trade_v1",
+  "target_note": "后排掉队且固定前排开收中位不为正时，优先审查卖出原前排",
+  "metric_note": "退出相对续持价格变化差（百分点），须同时报告触发晚与全部决策晚同分母结果",
+  "horizon": "再下一可卖开盘",
+  "review_if": "分期均值变号或全分母不如旧版，暂不自动执行",
+  "source": "观澜行情识别与受控记录 / 持卖.csv"
+}

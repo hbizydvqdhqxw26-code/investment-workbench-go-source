@@ -1,0 +1,11 @@
+{
+  "name": "stop-refusal",
+  "source": "按 ACP v1 官方 schema 手写（StopReason const refusal）",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-stop" } },
+    { "on": "session/prompt", "reply": { "stopReason": "refusal" } }
+  ]
+}

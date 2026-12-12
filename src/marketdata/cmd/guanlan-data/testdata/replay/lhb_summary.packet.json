@@ -1,0 +1,654 @@
+{
+  "as_of": "2026-12-04",
+  "data": {
+    "current_state": {
+      "date": "2026-12-04",
+      "hotMoneyActivities": [
+        {
+          "hotMoneyName": "知春路",
+          "riskLevel": "中",
+          "stocks": [
+            {
+              "buy": 255026872.09,
+              "changeRate": 9.9744,
+              "closePrice": 8.6,
+              "net": 92969497.38,
+              "sell": 162057374.71,
+              "stockCode": "600839",
+              "stockName": "四川长虹"
+            }
+          ],
+          "style": "京系游资典型代表，出手阔绰，与武汉紫阳东路/成都北一环/南京太平南路资金步调高度协同(2026.05汉缆股份四席位同买、2026.08东山精密买三4.15亿)",
+          "tier": "2026一线",
+          "totalBuy": 255026872.09,
+          "totalSell": 162057374.71
+        },
+        {
+          "hotMoneyName": "湛江万豪世家",
+          "riskLevel": "中(倾向锁仓)",
+          "stocks": [
+            {
+              "buy": 30020426,
+              "changeRate": 8.0253,
+              "closePrice": 10.23,
+              "net": 30020426,
+              "sell": 0,
+              "stockCode": "002104",
+              "stockName": "恒宝股份"
+            },
+            {
+              "buy": 120601482,
+              "changeRate": 4.3182,
+              "closePrice": 4.59,
+              "net": -1258542,
+              "sell": 121860024,
+              "stockCode": "002131",
+              "stockName": "利欧股份"
+            },
+            {
+              "buy": 25077840.67,
+              "changeRate": 10.0195,
+              "closePrice": 16.91,
+              "net": 25077840.67,
+              "sell": 0,
+              "stockCode": "002268",
+              "stockName": "电科网安"
+            }
+          ],
+          "style": "储能/电池低位反弹主攻手，买入后常几乎不动(锁仓型)，2026.08东山精密买二4.79亿、圣阳股份净买榜第一；与紫阳东路/知春路/章盟主江苏路频繁同车形成国泰海通系联袂效应；市场归入消闲派体系(社区推断)。东财回测：近三月买入32次，上榜后2-3日平均涨幅3.8%+、上涨概率70%左右",
+          "tier": "2026新晋顶流",
+          "totalBuy": 175699748.67000002,
+          "totalSell": 121860024
+        },
+        {
+          "hotMoneyName": "紫阳东路",
+          "riskLevel": "高(隔日砸盘)",
+          "stocks": [
+            {
+              "buy": 76764518.14,
+              "changeRate": 20,
+              "closePrice": 8.28,
+              "net": 76764518.14,
+              "sell": 0,
+              "stockCode": "300366",
+              "stockName": "创意信息"
+            },
+            {
+              "buy": 154864475,
+              "changeRate": 9.9744,
+              "closePrice": 8.6,
+              "net": 154864475,
+              "sell": 0,
+              "stockCode": "600839",
+              "stockName": "四川长虹"
+            }
+          ],
+          "style": "暴力打板快进快出，约70%隔日一日游，单边上榜非量化；聚焦AI算力/CPO/电力/稀土/化工主线，低位首板二板重仓引导涨停、次日冲高兑现；与知春路/万豪世家协同，归属消闲派体系(社区推断)",
+          "tier": "2026顶流(全市场成交第8)",
+          "totalBuy": 231628993.14,
+          "totalSell": 0
+        },
+        {
+          "hotMoneyName": "作手新一",
+          "riskLevel": "低",
+          "stocks": [
+            {
+              "buy": 0,
+              "changeRate": 10.0155,
+              "closePrice": 14.17,
+              "net": -42404366,
+              "sell": 42404366,
+              "stockCode": "000066",
+              "stockName": "中国长城"
+            },
+            {
+              "buy": 11444723,
+              "changeRate": 9.9943,
+              "closePrice": 19.37,
+              "net": 11444723,
+              "sell": 0,
+              "stockCode": "603232",
+              "stockName": "格尔软件"
+            }
+          ],
+          "style": "分歧位重仓龙头、中线锁仓、攻防均衡、偏稳健短线，龙头接力与趋势并重",
+          "tier": "新生代一线",
+          "totalBuy": 11444723,
+          "totalSell": 42404366
+        },
+        {
+          "hotMoneyName": "小鳄鱼",
+          "riskLevel": "中",
+          "stocks": [
+            {
+              "buy": 33247918,
+              "changeRate": -7.3129,
+              "closePrice": 21.42,
+              "net": 33247918,
+              "sell": 0,
+              "stockCode": "002667",
+              "stockName": "*ST威领"
+            }
+          ],
+          "style": "连板接力、妖股炒作、隔日反包、热门题材补涨龙首板，打板与锁仓做T兼备",
+          "tier": "新生代顶级(90后第一人)",
+          "totalBuy": 33247918,
+          "totalSell": 0
+        },
+        {
+          "hotMoneyName": "炒股养家",
+          "riskLevel": "低",
+          "stocks": [
+            {
+              "buy": 12365640.11,
+              "changeRate": -6.8698,
+              "closePrice": 75.51,
+              "net": 12365640.11,
+              "sell": 0,
+              "stockCode": "688828",
+              "stockName": "国仪公司"
+            },
+            {
+              "buy": 13372019,
+              "changeRate": 10.0253,
+              "closePrice": 13.06,
+              "net": 13372019,
+              "sell": 0,
+              "stockCode": "605018",
+              "stockName": "长华集团"
+            },
+            {
+              "buy": 4405377.94,
+              "changeRate": 10.0043,
+              "closePrice": 25.51,
+              "net": 4405377.94,
+              "sell": 0,
+              "stockCode": "001255",
+              "stockName": "博菲电气"
+            }
+          ],
+          "style": "一字板通道排板、首板套利、趋势低吸，'高手买入龙头，超级高手卖出龙头'",
+          "tier": "顶级(情绪周期大师)",
+          "totalBuy": 30143037.05,
+          "totalSell": 0
+        },
+        {
+          "hotMoneyName": "章盟主",
+          "riskLevel": "低",
+          "stocks": [
+            {
+              "buy": 13985478.16,
+              "changeRate": 20.019,
+              "closePrice": 25.24,
+              "net": 13985478.16,
+              "sell": 0,
+              "stockCode": "688709",
+              "stockName": "成都华微"
+            }
+          ],
+          "style": "大市值主线龙头、趋势主升浪、波段为主，格局大、少砸盘，人称'善庄'",
+          "tier": "元老级百亿",
+          "totalBuy": 13985478.16,
+          "totalSell": 0
+        }
+      ],
+      "institutionActions": [
+        {
+          "buy": 277901851.38,
+          "buyCount": 1,
+          "changeRate": 10.014,
+          "net": 277901851.38,
+          "sell": 0,
+          "sellCount": 0,
+          "stockCode": "600895",
+          "stockName": "张江高科"
+        },
+        {
+          "buy": 124541091,
+          "buyCount": 1,
+          "changeRate": -3.1834,
+          "net": 124541091,
+          "sell": 0,
+          "sellCount": 0,
+          "stockCode": "600641",
+          "stockName": "先导基电"
+        },
+        {
+          "buy": 89576808.19,
+          "buyCount": 1,
+          "changeRate": 9.2857,
+          "net": 89576808.19,
+          "sell": 0,
+          "sellCount": 0,
+          "stockCode": "002642",
+          "stockName": "荣联科技"
+        },
+        {
+          "buy": 67578020.29,
+          "buyCount": 1,
+          "changeRate": -15.5874,
+          "net": 67578020.29,
+          "sell": 0,
+          "sellCount": 0,
+          "stockCode": "688146",
+          "stockName": "中船特气"
+        },
+        {
+          "buy": 73825288.19,
+          "buyCount": 1,
+          "changeRate": 10.0155,
+          "net": 13587329.599999994,
+          "sell": 60237958.59,
+          "sellCount": 1,
+          "stockCode": "000066",
+          "stockName": "中国长城"
+        },
+        {
+          "buy": 13061836.76,
+          "buyCount": 1,
+          "changeRate": 7.4956,
+          "net": 13061836.76,
+          "sell": 0,
+          "sellCount": 0,
+          "stockCode": "920564",
+          "stockName": "天润科技"
+        },
+        {
+          "buy": 12976627,
+          "buyCount": 1,
+          "changeRate": 4.9006,
+          "net": 12976627,
+          "sell": 0,
+          "sellCount": 0,
+          "stockCode": "300721",
+          "stockName": "怡达股份"
+        },
+        {
+          "buy": 23090419,
+          "buyCount": 1,
+          "changeRate": 10,
+          "net": 12707328,
+          "sell": 10383091,
+          "sellCount": 1,
+          "stockCode": "000545",
+          "stockName": "金浦钛业"
+        },
+        {
+          "buy": 28940300,
+          "buyCount": 1,
+          "changeRate": -9.9237,
+          "net": 12142490,
+          "sell": 16797810,
+          "sellCount": 1,
+          "stockCode": "002343",
+          "stockName": "慈文传媒"
+        },
+        {
+          "buy": 16146450,
+          "buyCount": 1,
+          "changeRate": 9.972,
+          "net": 9790031.17,
+          "sell": 6356418.83,
+          "sellCount": 1,
+          "stockCode": "000555",
+          "stockName": "神州信息"
+        },
+        {
+          "buy": 15822306.53,
+          "buyCount": 1,
+          "changeRate": 15.0219,
+          "net": 9332444.469999999,
+          "sell": 6489862.06,
+          "sellCount": 1,
+          "stockCode": "300963",
+          "stockName": "中洲特材"
+        },
+        {
+          "buy": 44926792.57,
+          "buyCount": 1,
+          "changeRate": 11.447,
+          "net": 6364461.5,
+          "sell": 38562331.07,
+          "sellCount": 1,
+          "stockCode": "920092",
+          "stockName": "汉鑫科技"
+        },
+        {
+          "buy": 3540630.86,
+          "buyCount": 1,
+          "changeRate": -11.0741,
+          "net": 3540630.86,
+          "sell": 0,
+          "sellCount": 0,
+          "stockCode": "920319",
+          "stockName": "天广实"
+        },
+        {
+          "buy": 13289840.33,
+          "buyCount": 1,
+          "changeRate": -7.4437,
+          "net": 1614566.290000001,
+          "sell": 11675274.04,
+          "sellCount": 1,
+          "stockCode": "920157",
+          "stockName": "宇特光电"
+        },
+        {
+          "buy": 3801309.19,
+          "buyCount": 1,
+          "changeRate": -7.8664,
+          "net": 523727.7799999998,
+          "sell": 3277581.41,
+          "sellCount": 1,
+          "stockCode": "920067",
+          "stockName": "华晟智能"
+        },
+        {
+          "buy": 15066396,
+          "buyCount": 1,
+          "changeRate": 8.4211,
+          "net": 442757,
+          "sell": 14623639,
+          "sellCount": 1,
+          "stockCode": "002528",
+          "stockName": "*ST英飞"
+        },
+        {
+          "buy": 443998.85,
+          "buyCount": 1,
+          "changeRate": -7.1942,
+          "net": 150097.21999999997,
+          "sell": 293901.63,
+          "sellCount": 1,
+          "stockCode": "920267",
+          "stockName": "鑫汇科"
+        },
+        {
+          "buy": 8848753.2,
+          "buyCount": 1,
+          "changeRate": -15.948,
+          "net": -176131.93000000156,
+          "sell": 9024885.13,
+          "sellCount": 1,
+          "stockCode": "300530",
+          "stockName": "领湃科技"
+        },
+        {
+          "buy": 4096135,
+          "buyCount": 1,
+          "changeRate": -10.0142,
+          "net": -433197,
+          "sell": 4529332,
+          "sellCount": 1,
+          "stockCode": "000668",
+          "stockName": "荣丰控股"
+        },
+        {
+          "buy": 21527365.53,
+          "buyCount": 1,
+          "changeRate": 6.764,
+          "net": -762812.3299999982,
+          "sell": 22290177.86,
+          "sellCount": 1,
+          "stockCode": "002017",
+          "stockName": "东信和平"
+        },
+        {
+          "buy": 39246750.97,
+          "buyCount": 1,
+          "changeRate": 6.7838,
+          "net": -1149775.5900000036,
+          "sell": 40396526.56,
+          "sellCount": 1,
+          "stockCode": "003029",
+          "stockName": "吉大正元"
+        },
+        {
+          "buy": 35518750,
+          "buyCount": 1,
+          "changeRate": 4.0082,
+          "net": -2760121.079999998,
+          "sell": 38278871.08,
+          "sellCount": 1,
+          "stockCode": "002197",
+          "stockName": "证通电子"
+        },
+        {
+          "buy": 13713309.89,
+          "buyCount": 1,
+          "changeRate": 5.3651,
+          "net": -2859265.709999999,
+          "sell": 16572575.6,
+          "sellCount": 1,
+          "stockCode": "300641",
+          "stockName": "正丹股份"
+        },
+        {
+          "buy": 21933605.2,
+          "buyCount": 1,
+          "changeRate": 3.6145,
+          "net": -3528705.8000000007,
+          "sell": 25462311,
+          "sellCount": 1,
+          "stockCode": "300541",
+          "stockName": "先进数通"
+        },
+        {
+          "buy": 8517087,
+          "buyCount": 1,
+          "changeRate": -7.3129,
+          "net": -4511400,
+          "sell": 13028487,
+          "sellCount": 1,
+          "stockCode": "002667",
+          "stockName": "*ST威领"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 10.0043,
+          "net": -6022026,
+          "sell": 6022026,
+          "sellCount": 1,
+          "stockCode": "001255",
+          "stockName": "博菲电气"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 20.019,
+          "net": -6095319.14,
+          "sell": 6095319.14,
+          "sellCount": 1,
+          "stockCode": "688709",
+          "stockName": "成都华微"
+        },
+        {
+          "buy": 14047346,
+          "buyCount": 1,
+          "changeRate": 5.5452,
+          "net": -9472559,
+          "sell": 23519905,
+          "sellCount": 1,
+          "stockCode": "000995",
+          "stockName": "皇台酒业"
+        },
+        {
+          "buy": 18561970.66,
+          "buyCount": 1,
+          "changeRate": -6.8698,
+          "net": -13391819.600000001,
+          "sell": 31953790.26,
+          "sellCount": 1,
+          "stockCode": "688828",
+          "stockName": "国仪公司"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 10.0195,
+          "net": -17153206,
+          "sell": 17153206,
+          "sellCount": 1,
+          "stockCode": "002268",
+          "stockName": "电科网安"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": -9.5119,
+          "net": -17795338.5,
+          "sell": 17795338.5,
+          "sellCount": 1,
+          "stockCode": "605198",
+          "stockName": "安德利"
+        },
+        {
+          "buy": 87142786,
+          "buyCount": 1,
+          "changeRate": 4.3182,
+          "net": -18712364.680000007,
+          "sell": 105855150.68,
+          "sellCount": 1,
+          "stockCode": "002131",
+          "stockName": "利欧股份"
+        },
+        {
+          "buy": 53627337.43,
+          "buyCount": 1,
+          "changeRate": -12.0405,
+          "net": -24243516.690000005,
+          "sell": 77870854.12,
+          "sellCount": 1,
+          "stockCode": "301313",
+          "stockName": "凡拓数创"
+        },
+        {
+          "buy": 42652038.25,
+          "buyCount": 1,
+          "changeRate": 5.0512,
+          "net": -26894212.739999995,
+          "sell": 69546250.99,
+          "sellCount": 1,
+          "stockCode": "003040",
+          "stockName": "楚天龙"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 4.2553,
+          "net": -33627179.72,
+          "sell": 33627179.72,
+          "sellCount": 1,
+          "stockCode": "300324",
+          "stockName": "旋极信息"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 10.0897,
+          "net": -37386347,
+          "sell": 37386347,
+          "sellCount": 1,
+          "stockCode": "002086",
+          "stockName": "东方海洋"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 3.102,
+          "net": -42378900.8,
+          "sell": 42378900.8,
+          "sellCount": 1,
+          "stockCode": "300520",
+          "stockName": "科大国创"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 8.0253,
+          "net": -43842569.26,
+          "sell": 43842569.26,
+          "sellCount": 1,
+          "stockCode": "002104",
+          "stockName": "恒宝股份"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 9.9941,
+          "net": -54294516.34,
+          "sell": 54294516.34,
+          "sellCount": 1,
+          "stockCode": "000628",
+          "stockName": "高新发展"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": -17.7686,
+          "net": -63571004.09,
+          "sell": 63571004.09,
+          "sellCount": 1,
+          "stockCode": "688268",
+          "stockName": "华特气体"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 10.0295,
+          "net": -66623768,
+          "sell": 66623768,
+          "sellCount": 1,
+          "stockCode": "002226",
+          "stockName": "江南化工"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": -9.8311,
+          "net": -86403068.68,
+          "sell": 86403068.68,
+          "sellCount": 1,
+          "stockCode": "603083",
+          "stockName": "剑桥科技"
+        },
+        {
+          "buy": 171596139.05,
+          "buyCount": 1,
+          "changeRate": 8.1843,
+          "net": -89419415.5,
+          "sell": 261015554.55,
+          "sellCount": 1,
+          "stockCode": "000158",
+          "stockName": "常山北明"
+        },
+        {
+          "buy": 0,
+          "buyCount": 0,
+          "changeRate": 9.9863,
+          "net": -90774226.65,
+          "sell": 90774226.65,
+          "sellCount": 1,
+          "stockCode": "002026",
+          "stockName": "山东威达"
+        }
+      ],
+      "stockCount": 76
+    },
+    "evidence": null,
+    "gaps": [],
+    "process": null
+  },
+  "errors": {},
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "与桌面端「龙虎榜-机构/游资动向」完全同源的加工汇总：直接给出机构净买/买卖家数、活跃游资及对应个股净额；跨股营业部换仓明细见 view=cross。",
+  "params": {
+    "date": "2026-12-04",
+    "view": "summary"
+  },
+  "projection": "lhb",
+  "provider": "东方财富龙虎榜游资/机构汇总",
+  "status": "ok"
+}

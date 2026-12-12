@@ -1,0 +1,120 @@
+{
+  "issued": "2026-12-03",
+  "due": "2026-12-04",
+  "cutoff": "2026-12-04",
+  "as_of": "2026-12-04",
+  "origin": "reconstruction",
+  "decision_digest": "8ca76b5cbdfed461b9e8841666172f1640a41938635a2900252224526cb2a398",
+  "triggers": {
+    "risk@1": false,
+    "breadth@1": false,
+    "exit@2": false,
+    "rotate@1": false,
+    "rebound@1": false
+  },
+  "regime": {
+    "status": "miss",
+    "settlement_method_id": "close_snapshot_v1",
+    "metric_id": "mkt_fall5_pct",
+    "metric": "主板重亏占比是否保持在60日75分位以下",
+    "unit": "百分数（3.5 表示 3.5%）",
+    "value": 29.6966,
+    "baseline": 5.5981,
+    "proof": "原生到期比较（样本 2,933 只，实得 29.70% > 5.60%）；严格研究样本 3,039 只实得 29.35%"
+  },
+  "direction": {
+    "status": "hit",
+    "settlement_method_id": "close_snapshot_v1",
+    "metric_id": "head_body_median_pct",
+    "metric": "固定昇腾相关组相对固定存储组开收中位",
+    "unit": "百分数（3.5 表示 3.5%）",
+    "value": -1.5674,
+    "baseline": -5.4359,
+    "proof": "原生到期比较（两组去重合 33 只，相对判断对但两组均亏）"
+  },
+  "method": {
+    "status": "pending",
+    "settlement_method_id": "research_trade_v1",
+    "metric_id": null,
+    "metric": "持币等待减观察组、放弃组假想新开净收益（分别核算）",
+    "unit": "百分点",
+    "value": null,
+    "baseline": null,
+    "proof": "最早 2026-12-07 开盘可核"
+  },
+  "execution": {
+    "status": "blocked",
+    "settlement_method_id": "research_trade_v1",
+    "metric_id": null,
+    "metric": "部分假想买入受阻，卖出窗口未到",
+    "unit": "只",
+    "value": 4,
+    "baseline": 11,
+    "proof": "观察组 3 只按近似可买，安全放弃组 8 只中 4 只涨停开保留现金；按池独立计位置"
+  },
+  "rule_effects": {
+    "risk@1": {
+      "status": "not_triggered",
+      "settlement_method_id": "research_trade_v1",
+      "metric_id": null,
+      "metric": "risk@1",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "条件未触发，不进入命中率"
+    },
+    "breadth@1": {
+      "status": "not_triggered",
+      "settlement_method_id": "close_snapshot_v1",
+      "metric_id": null,
+      "metric": "breadth@1",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "条件未触发，不进入命中率"
+    },
+    "exit@2": {
+      "status": "not_triggered",
+      "settlement_method_id": "research_trade_v1",
+      "metric_id": null,
+      "metric": "exit@2",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "条件未触发，不进入命中率"
+    },
+    "rotate@1": {
+      "status": "not_triggered",
+      "settlement_method_id": "research_trade_v1",
+      "metric_id": null,
+      "metric": "rotate@1",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "条件未触发，不进入命中率"
+    },
+    "rebound@1": {
+      "status": "not_triggered",
+      "settlement_method_id": "close_snapshot_v1",
+      "metric_id": null,
+      "metric": "rebound@1",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "条件未触发，不进入命中率"
+    }
+  },
+  "revision_comparison": {
+    "old_rule": "exit@1",
+    "new_rule": "exit@2",
+    "settlement_method_id": "research_trade_v1",
+    "total_decisions": 71,
+    "old_triggered": 37,
+    "new_triggered": 26,
+    "triggered_only_old_pp": 1.62,
+    "triggered_only_new_pp": 2.24,
+    "all_decisions_old_pp": 0.85,
+    "all_decisions_new_pp": 0.82,
+    "conclusion": "2026年7月后段仅看触发晚似乎进步(+1.62->+2.24)，放回全部71晚同分母却略退(+0.85->+0.82)，不予晋级"
+  }
+}

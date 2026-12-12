@@ -1,0 +1,18 @@
+{
+  "base": "e142dba",
+  "task": "修复全市场榜单在扶摇快照命中时只显示股票代码不显示中文名称的问题",
+  "premise": "扶摇全市场快照接口不返回个股名称字段，parseFuyaoSnapshot 用代码兜底并原样流入 universe.day 与 RankFrom，导致榜单名称列只显示 sz300086 等代码且 ST 判定失效。",
+  "change": "在 market 层提供可注入的名称补全入口 ConfigureStockNameLookup，在 parseFuyaoSnapshot、RankFrom 与 BundleFrom 中对缺名或仅含代码的行补全中文名称并重算 IsST；data 层在启动初始化时接入本地 all_stock_info / stock_info 名称查询。",
+  "scope": [
+    "src/desktop/backend/market/fuyao_snapshot*.go",
+    "src/desktop/backend/market/market_quotes.go",
+    "src/desktop/backend/data/market_api.go",
+    "src/desktop/tools/agentcheck/plan.json"
+  ],
+  "keep_out": [
+    "output/desktop",
+    "src/desktop/frontend-react/**"
+  ],
+  "test": "新增扶摇快照名称补全、ST 重算及 RankFrom 缺名行补全回归单测，跑通 backend/market、backend/data 与 agentcheck check，并在正式桌面复验榜单名称。",
+  "procedure_note": "仅在行缺名称或名称等于代码时触发查询，腾讯/通达信已有名称时零开销。"
+}

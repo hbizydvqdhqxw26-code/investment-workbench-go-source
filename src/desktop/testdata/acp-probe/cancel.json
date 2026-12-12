@@ -1,0 +1,19 @@
+{
+  "name": "cancel",
+  "source": "按 ACP v1 官方 schema 手写（CancelNotification + StopReason=cancelled；docs/protocol/v1/prompt-turn.mdx 取消语义）；不是真实适配器录制",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "agentInfo": { "name": "acp-probe-fake-agent", "version": "0.1.0" },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-cancel" } },
+    {
+      "on": "session/prompt",
+      "emit": [
+        { "update": { "sessionUpdate": "agent_message_chunk", "content": { "type": "text", "text": "开始" } } }
+      ],
+      "silent": true
+    },
+    { "on": "session/cancel", "cancelPending": true }
+  ]
+}

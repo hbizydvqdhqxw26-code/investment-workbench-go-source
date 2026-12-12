@@ -1,0 +1,108 @@
+{
+  "issued": "2026-12-04",
+  "due": "2026-12-07",
+  "cutoff": "2026-12-04",
+  "as_of": "2026-12-04",
+  "origin": "prospective_research",
+  "decision_digest": "7dff48139ffd4f40530133bad56ba79fa41eed5a1aa2b6d78d753c18fad1ea0e",
+  "triggers": {
+    "risk@1": true,
+    "breadth@1": true,
+    "exit@2": false,
+    "rotate@1": false,
+    "rebound@1": false
+  },
+  "regime": {
+    "status": "pending",
+    "settlement_method_id": "close_snapshot_v1",
+    "metric_id": "mkt_fall5_pct",
+    "metric": "原生市场风险界线预见",
+    "unit": "百分数（3.5 表示 3.5%）",
+    "value": null,
+    "baseline": null,
+    "proof": "2026-12-07 收盘到期"
+  },
+  "direction": {
+    "status": "pending",
+    "settlement_method_id": "close_snapshot_v1",
+    "metric_id": "head_body_median_pct",
+    "metric": "原生方向名单相对比较预见",
+    "unit": "百分数（3.5 表示 3.5%）",
+    "value": null,
+    "baseline": null,
+    "proof": "2026-12-07 收盘到期"
+  },
+  "method": {
+    "status": "pending",
+    "settlement_method_id": "research_trade_v1",
+    "metric_id": null,
+    "metric": "持币等待减观察组、放弃组假想新开净收益（分别核算）",
+    "unit": "百分点",
+    "value": null,
+    "baseline": null,
+    "proof": "最早 2026-12-08 开盘可核"
+  },
+  "execution": {
+    "status": "pending",
+    "settlement_method_id": "research_trade_v1",
+    "metric_id": null,
+    "metric": "模拟次开可买及后续可卖",
+    "unit": "只",
+    "value": null,
+    "baseline": null,
+    "proof": "无实盘，等待 2026-12-07 开盘"
+  },
+  "rule_effects": {
+    "risk@1": {
+      "status": "not_scored",
+      "settlement_method_id": "research_trade_v1",
+      "metric_id": null,
+      "metric": "risk@1",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "已触发，待到期后按四池及现金对照核对"
+    },
+    "breadth@1": {
+      "status": "not_scored",
+      "settlement_method_id": "close_snapshot_v1",
+      "metric_id": null,
+      "metric": "breadth@1",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "已触发，待 2026-12-07 收盘核对固定后排相对前排表现"
+    },
+    "exit@2": {
+      "status": "not_triggered",
+      "settlement_method_id": "research_trade_v1",
+      "metric_id": null,
+      "metric": "exit@2",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "固定前排开收中位 +3.73% > 0，退出条件未触发"
+    },
+    "rotate@1": {
+      "status": "not_triggered",
+      "settlement_method_id": "research_trade_v1",
+      "metric_id": null,
+      "metric": "rotate@1",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "处于压力期且轮动输入缺失，未触发"
+    },
+    "rebound@1": {
+      "status": "not_triggered",
+      "settlement_method_id": "close_snapshot_v1",
+      "metric_id": null,
+      "metric": "rebound@1",
+      "unit": null,
+      "value": null,
+      "baseline": null,
+      "proof": "条件未触发"
+    }
+  },
+  "revision_comparison": null
+}

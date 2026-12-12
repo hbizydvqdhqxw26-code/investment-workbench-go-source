@@ -1,0 +1,19 @@
+id: no-direct-wails-app-ts
+language: TypeScript
+severity: error
+message: 请通过 core/backend.ts 使用 Wails，保留浏览器 mock 和宿主检测。
+files: ['frontend-react/src/**/*.ts']
+ignores: ['frontend-react/src/core/backend.ts', 'frontend-react/src/core/settings.ts']
+rule:
+  any:
+    - pattern: window.go
+    - pattern: window?.go
+    - pattern: "window['go']"
+    - pattern: 'window["go"]'
+    - pattern: "window?.['go']"
+    - pattern: 'window?.["go"]'
+    - all:
+        - kind: import_statement
+        - has:
+            field: source
+            regex: '(^|/)wailsjs/go/main/App(\.js)?["'']$'

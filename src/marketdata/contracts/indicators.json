@@ -1,0 +1,136 @@
+{
+  "rule": "阶段 1 核心市场指标注册表（R-WB-205/206，规格《指标带前一交易日》FR-01）。面板、快照与模型共用这一份指标名、单位、精度、对比口径与好坏方向；Go 与前端不各写一份。字段：id / panel / label / unit / precision / compare_mode / higher_is / source。",
+  "maintainer": "Router（工作台口径契约）；执行会话发现样例错，在回执里给反例，不直接改本文件",
+  "compare_modes": {
+    "prev_close": "前一交易日终值（收盘后为全天值）",
+    "prev_same_time": "前一交易日同一时刻的累计值；没有分钟序列的指标不伪造同期"
+  },
+  "higher_is": {
+    "up": "数值变大偏好",
+    "down": "数值变小偏好",
+    "none": "不判断好坏，只看变化"
+  },
+  "panels": {
+    "sentiment": "短线情绪",
+    "breadth": "涨跌分布",
+    "markettemp": "大盘温度"
+  },
+  "notes": [
+    "最高板按连板高度计，单位用 units.json 词表里的「板」。",
+    "两市成交额单位是元（C04 基本单位），显示时换算成亿只在视图格式化里做。",
+    "涨跌中位数记在当日快照里；本地复盘批次不保存该字段，前一交易日值按 unavailable 返回，不补 0。",
+    "prev_same_time 在盘前或当日分时尚未到时回退为前一交易日终值：prev_at 为空，prev_as_of 只到日期，界面按「昨收」标注；不把昨收冒充盘中同期。"
+  ],
+  "indicators": [
+    {
+      "id": "zt_count",
+      "panel": "sentiment",
+      "label": "涨停数",
+      "unit": "家",
+      "precision": 0,
+      "compare_mode": "prev_close",
+      "higher_is": "up",
+      "source": "东财涨停池（GetPoolSnapshot）"
+    },
+    {
+      "id": "zb_count",
+      "panel": "sentiment",
+      "label": "炸板数",
+      "unit": "家",
+      "precision": 0,
+      "compare_mode": "prev_close",
+      "higher_is": "down",
+      "source": "东财炸板池（GetPoolSnapshot）"
+    },
+    {
+      "id": "dt_count",
+      "panel": "sentiment",
+      "label": "跌停数",
+      "unit": "家",
+      "precision": 0,
+      "compare_mode": "prev_close",
+      "higher_is": "down",
+      "source": "东财跌停池（GetPoolSnapshot）"
+    },
+    {
+      "id": "seal_rate",
+      "panel": "sentiment",
+      "label": "封板率",
+      "unit": "百分数（3.5 表示 3.5%）",
+      "precision": 1,
+      "compare_mode": "prev_close",
+      "higher_is": "up",
+      "source": "东财涨停池/炸板池（GetPoolSnapshot）"
+    },
+    {
+      "id": "max_board",
+      "panel": "sentiment",
+      "label": "最高板",
+      "unit": "板",
+      "precision": 0,
+      "compare_mode": "prev_close",
+      "higher_is": "up",
+      "source": "东财涨停池（GetPoolSnapshot）"
+    },
+    {
+      "id": "up_count",
+      "panel": "breadth",
+      "label": "上涨家数",
+      "unit": "家",
+      "precision": 0,
+      "compare_mode": "prev_close",
+      "higher_is": "up",
+      "source": "东财全市场快照（GetMarketOverview）· 历史取本地复盘批次"
+    },
+    {
+      "id": "flat_count",
+      "panel": "breadth",
+      "label": "平盘家数",
+      "unit": "家",
+      "precision": 0,
+      "compare_mode": "prev_close",
+      "higher_is": "none",
+      "source": "东财全市场快照（GetMarketOverview）· 历史取本地复盘批次"
+    },
+    {
+      "id": "down_count",
+      "panel": "breadth",
+      "label": "下跌家数",
+      "unit": "家",
+      "precision": 0,
+      "compare_mode": "prev_close",
+      "higher_is": "down",
+      "source": "东财全市场快照（GetMarketOverview）· 历史取本地复盘批次"
+    },
+    {
+      "id": "median_pct",
+      "panel": "breadth",
+      "label": "涨跌中位数",
+      "unit": "百分数（3.5 表示 3.5%）",
+      "precision": 2,
+      "compare_mode": "prev_close",
+      "higher_is": "up",
+      "source": "东财全市场快照（GetMarketOverview）"
+    },
+    {
+      "id": "amount_total",
+      "panel": "markettemp",
+      "label": "两市成交额",
+      "unit": "元",
+      "precision": 0,
+      "compare_mode": "prev_same_time",
+      "higher_is": "none",
+      "source": "东财分时 trends2（GetMarketTrend）"
+    },
+    {
+      "id": "sh_index_pct",
+      "panel": "markettemp",
+      "label": "上证指数涨幅",
+      "unit": "百分数（3.5 表示 3.5%）",
+      "precision": 2,
+      "compare_mode": "prev_same_time",
+      "higher_is": "up",
+      "source": "东财分时 trends2（GetMarketTrend）"
+    }
+  ]
+}

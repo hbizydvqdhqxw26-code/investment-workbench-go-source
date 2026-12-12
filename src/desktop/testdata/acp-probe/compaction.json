@@ -1,0 +1,19 @@
+{
+  "name": "compaction",
+  "source": "按 ACP v1 官方 schema 手写（CompactionUpdate: compactionId/status in_progress|completed，CompactionSummaryChunk 逐块追加）",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-cmp" } },
+    {
+      "on": "session/prompt",
+      "emit": [
+        { "update": { "sessionUpdate": "compaction_update", "compactionId": "cmp-1", "status": "in_progress" } },
+        { "update": { "sessionUpdate": "compaction_summary_chunk", "compactionId": "cmp-1", "content": { "type": "text", "text": "压缩摘要" } } },
+        { "update": { "sessionUpdate": "compaction_update", "compactionId": "cmp-1", "status": "completed" } }
+      ],
+      "reply": { "stopReason": "end_turn" }
+    }
+  ]
+}

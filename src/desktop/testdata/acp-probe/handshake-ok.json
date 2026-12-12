@@ -1,0 +1,15 @@
+{
+  "name": "handshake-ok",
+  "source": "按 ACP v1 官方 schema 手写（agentclientprotocol/agent-client-protocol schema/v1/schema.json @ main，2026-11-11）；不是真实适配器录制，本机未安装 ACP 适配器",
+  "protocolVersion": 1,
+  "capabilities": {
+    "loadSession": true,
+    "promptCapabilities": { "image": true, "audio": false, "embeddedContext": true },
+    "mcpCapabilities": { "http": true, "sse": false },
+    "sessionCapabilities": { "resume": {}, "close": {} }
+  },
+  "agentInfo": { "name": "acp-probe-fake-agent", "version": "0.1.0" },
+  "steps": [
+    { "on": "initialize", "reply": {} }
+  ]
+}

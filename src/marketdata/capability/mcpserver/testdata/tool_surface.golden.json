@@ -1,0 +1,3353 @@
+{
+ "instructions": "观澜只读行情数据。通则：\n1. A 股复盘先查微观结构和昨日名单的今日反馈，再看新闻。用四池、板块与 review_market 的离线定稿日线固定样本跨日跟踪；按 code、board_code、document_id 钻取。\n2. 禁停在 lhb summary/cross 和 stock_notices 表头。用 lhb seats 查买卖席位，区分单日和三日榜；用 stock_evidence_search 按 document_id 读原文页，用 historical_bars(period=minute) 核分时。\n3. 缺档先查 data_coverage(view=doctor)；不直读 stock.db，缺受治理口径就说明缺口。\n4. 读 C06 包先看 status、gaps、units、as_of、truncated。null 不等于 0；partial、stale 不是完整终值；unavailable 时 isError 为 true，原因在 errors。\n5. truncated 为 true 时按 note 缩小范围，或在支持的工具上传 detail=full。\n6. 静态目录资源：guanlan://catalog/screener、guanlan://catalog/indicators、guanlan://catalog/indicators/{id}。",
+ "resources": [
+  {
+   "description": "超级图表内置指标口径词典与自定义指标，同 screener_indicators 工具。",
+   "mimeType": "application/json",
+   "name": "screener_indicators",
+   "title": "Screener Indicator Dictionary",
+   "uri": "guanlan://catalog/indicators"
+  },
+  {
+   "description": "选股器 6 大域字段、单位与形态积木目录，同 screener_catalog 工具。",
+   "mimeType": "application/json",
+   "name": "screener_catalog",
+   "title": "Screener Field Catalog",
+   "uri": "guanlan://catalog/screener"
+  }
+ ],
+ "templates": [
+  {
+   "description": "单个指标的完整公式口径与防误读红线。",
+   "mimeType": "application/json",
+   "name": "screener_indicator",
+   "title": "Screener Indicator",
+   "uriTemplate": "guanlan://catalog/indicators/{id}"
+  }
+ ],
+ "tools": [
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "stock 默认读取单股同日封开板过程与收盘池证据；board_resonance 返回最近 200 条东财异动中按行业聚合的 5 分钟共振与同日财联社板块锚点（自动按本机快讯库补齐标题与摘要），无需 code。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "description": "A-share code required for stock view, for example sz000530",
+      "type": "string"
+     },
+     "date": {
+      "description": "Trading day YYYY-MM-DD; defaults to the latest day with observations for the stock",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Maximum board clusters and anchors per list; default 20, maximum 50",
+      "type": "integer"
+     },
+     "view": {
+      "description": "stock (default) or board_resonance (industry clusters and CLS anchors)",
+      "pattern": "^\\s*([sS][tT][oO][cC][kK]|[bB][oO][aA][rR][dD]_[rR][eE][sS][oO][nN][aA][nN][cC][eE])\\s*$",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "anomaly_process",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Limit Board Process and Board Resonance"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "用东财板块代码读取最新成分和行情。默认全分页成员明细；summary 只返回涨跌分布和覆盖。保留源报总数、取到的样本和失败页。context 返回桌面板块上下文、资金轨迹、近 15 日日线、事件和最多 15 只成分。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "description": "Eastmoney board code, for example BK0475; obtain codes from board_rank",
+      "type": "string"
+     },
+     "view": {
+      "description": "full (default) for every fetched member with quote fields; summary for distribution and coverage, or context for compact desktop board context",
+      "pattern": "^\\s*([fF][uU][lL][lL]|[sS][uU][mM][mM][aA][rR][yY]|[cC][oO][nN][tT][eE][xX][tT])\\s*$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "type": "object"
+   },
+   "name": "board_members",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Board Members"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "读取东财最新行业或概念板块排行，返回板块代码、排序结果和覆盖。到定稿时段优先读取本地定稿。默认单批最多 100 行；传入 query（名称/代码子串）或 codes（BK 代码列表）时在全量板块目录（含 500+ 概念）上过滤并返回真实全量排名 rank。需要完整成分分布时按行内代码调用 board_members。flow_lines 返回行业或概念的桌面盘中主力资金线、两侧排名和连续净流入天数。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "asc": {
+      "description": "Use ascending order; defaults to descending",
+      "type": "boolean"
+     },
+     "codes": {
+      "description": "Optional Eastmoney BK codes to look up across the full catalog, e.g. BK0578, BK1184",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "limit": {
+      "description": "Maximum rows to return; default and maximum 100",
+      "type": "integer"
+     },
+     "query": {
+      "description": "Optional case-insensitive substring filter on board name or BK code across the full catalog",
+      "type": "string"
+     },
+     "sort": {
+      "description": "Sort by change (change percentage, default) or main (source-reported main net inflow)",
+      "pattern": "^\\s*([cC][hH][aA][nN][gG][eE]|[mM][aA][iI][nN])\\s*$",
+      "type": "string"
+     },
+     "type": {
+      "description": "Board classification: industry (default) or concept",
+      "pattern": "^\\s*([iI][nN][dD][uU][sS][tT][rR][yY]|[cC][oO][nN][cC][eE][pP][tT])\\s*$",
+      "type": "string"
+     },
+     "view": {
+      "description": "rank (default) or flow_lines (desktop intraday capital flow leaders and laggards)",
+      "pattern": "^\\s*([rR][aA][nN][kK]|[fF][lL][oO][wW]_[lL][iI][nN][eE][sS])\\s*$",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "board_rank",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Board Ranking"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "查询沪深京 A 股个股及带交易所前缀的指数未复权收盘日线。默认最近 60 个交易日，最多 260 个，支持上海起止日期。优先本地，缺口在线补读；返回逐日来源、成交量（手）、成交额（元）、个股当日成交均价 vwap（成本线）和缺日。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "adjust": {
+      "description": "Price adjustment: none (default), qfq (forward), or hfq (backward)",
+      "type": "string"
+     },
+     "code": {
+      "description": "A-share stock or exchange-qualified index, e.g. sz300308, sh000001, bj899050",
+      "type": "string"
+     },
+     "end_date": {
+      "description": "Inclusive Shanghai date YYYY-MM-DD; defaults to the latest closed trade date",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Latest trading days within the interval, 1 to 260 (default 60)",
+      "type": "integer"
+     },
+     "start_date": {
+      "description": "Inclusive Shanghai date YYYY-MM-DD",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "type": "object"
+   },
+   "name": "daily_bars",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Daily Bars"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "coverage（默认）列出四池近 250 个交易日、异动、TDX 和指数日线、TickFlow 清单、资金、期指、政策新闻及市场分位的本地覆盖，并给出 daily_bars、historical_bars、historical_snapshot、fund_flow_history、futures_history 和 policy_news_archive 查询入口。期指按确切合约列出。market_state 仅提供最新行情。doctor 检查配置状态、行情库和归档文件，脱敏且只读，不探测网络。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "view": {
+      "description": "Local archive coverage (default) or redacted profile diagnostics",
+      "enum": [
+       "coverage",
+       "doctor"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "data_coverage",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Local Archive Coverage"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "只读查看 dynamic-boards.json 中的动态板块定义、当前已确认在池成员与最近入池/出池事件；不修改配置或触发调度。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "board_id": {
+      "description": "Optional exact dynamic board ID; empty returns all boards",
+      "type": "string"
+     },
+     "events_limit": {
+      "description": "Max recent enter/exit events returned (default 30, max 200)",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "name": "dynamic_boards",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Dynamic Boards"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按东财板块类型、代码和上海日期查询主力资金日归档（元）。返回收盘后采集标记和缺日。长区间指定 page_days，保留标的和原日期，按 params.window.continue_with 续读。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "before": {
+      "description": "Exclusive date from params.window.continue_with.before",
+      "type": "string"
+     },
+     "code": {
+      "description": "Eastmoney board code, such as BK0475",
+      "type": "string"
+     },
+     "end_date": {
+      "description": "Last Shanghai date YYYY-MM-DD inclusive; at most 366 calendar days",
+      "type": "string"
+     },
+     "kind": {
+      "description": "industry or concept",
+      "pattern": "^\\s*([iI][nN][dD][uU][sS][tT][rR][yY]|[cC][oO][nN][cC][eE][pP][tT])\\s*$",
+      "type": "string"
+     },
+     "page_days": {
+      "description": "Calendar days per page, 1 to 366",
+      "type": "integer"
+     },
+     "start_date": {
+      "description": "First Shanghai date YYYY-MM-DD inclusive",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "code",
+     "start_date",
+     "end_date"
+    ],
+    "type": "object"
+   },
+   "name": "fund_flow_history",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Board Fund Flow History"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按确切合约和上海交易日查本机期指归档。已收盘当日缺档时在线只读补查，见 evidence.online_fill。用 data_coverage 查合约和覆盖；长区间指定 page_days，按 params.window.continue_with 续读。持仓为多头榜、空头榜各前20名的合计（手）；基差为该品种对应现货指数同日收盘减期指结算（点），正值表示期货结算价低于现货收盘。缺少指数日线的日期见 spot_missing_dates。最近两个相邻交易日可比时单独返回净持仓变动、空头榜增减仓及可计算的减仓比例。主力标记只代表采集观察。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "before": {
+      "description": "Exclusive date from params.window.continue_with.before",
+      "type": "string"
+     },
+     "contract": {
+      "description": "Exact CFFEX equity-index futures contract, e.g. IF2612; no continuous main contract",
+      "type": "string"
+     },
+     "end_date": {
+      "description": "Last Shanghai trade date YYYY-MM-DD inclusive; at most 366 calendar days",
+      "type": "string"
+     },
+     "page_days": {
+      "description": "Calendar days per page, 1 to 366",
+      "type": "integer"
+     },
+     "start_date": {
+      "description": "First Shanghai trade date YYYY-MM-DD inclusive",
+      "type": "string"
+     }
+    },
+    "required": [
+     "contract",
+     "start_date",
+     "end_date"
+    ],
+    "type": "object"
+   },
+   "name": "futures_history",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Index Futures History"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "读取指定 IANA 时区的当前民用时间，默认 Asia/Shanghai。返回本地日期时间（含 UTC 偏移）、同一时刻的 UTC 时间、星期和夏令时状态。trading_context 始终使用上海日期，提供 A 股交易日、交易阶段、基准交易日、上一交易日及日历可用性。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "timezone": {
+      "description": "IANA time zone such as Asia/Shanghai (default) or America/New_York",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "get_current_time",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Current Time and Trading Context"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按证券查历史行情。1d/5m 读本地冻结档；常规日线优先 daily_bars。minute 取单日通达信分时采样价和供应商均价（免 Key）；1m 取单日 TickFlow 未复权原生 OHLCV、成交额和累计均价（冷取需 Key，缺开头或连续性时均价为 null）。单日分钟结果按 columns 解读 rows，已定稿可离线读取。time 截取 end_date 上已结束的点或线。冻结档可设 page_days，用 params.next_before 续页；仅沪深日线可用 online_fill=true 从腾讯补缺。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "before": {
+      "description": "Exclusive Shanghai date for an earlier page; pass params.next_before from the previous result",
+      "type": "string"
+     },
+     "code": {
+      "description": "One A-share code, for example sh600519",
+      "type": "string"
+     },
+     "end_date": {
+      "description": "Last Shanghai date YYYY-MM-DD, inclusive",
+      "type": "string"
+     },
+     "online_fill": {
+      "description": "Opt in to bounded Tencent unadjusted daily gap fill for Shanghai and Shenzhen only; default reads only frozen TickFlow",
+      "type": "boolean"
+     },
+     "page_days": {
+      "description": "Calendar days per page, 1 to 550; omit to query the entire requested range",
+      "type": "integer"
+     },
+     "period": {
+      "description": "1d, 5m, minute, or 1m; minute and 1m query one Shanghai date",
+      "enum": [
+       "1d",
+       "5m",
+       "minute",
+       "1m"
+      ],
+      "type": "string"
+     },
+     "start_date": {
+      "description": "First Shanghai date YYYY-MM-DD, inclusive",
+      "type": "string"
+     },
+     "time": {
+      "description": "Shanghai cutoff on end_date, HH:MM or HH:MM:SS, default 15:00",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "period",
+     "start_date",
+     "end_date"
+    ],
+    "type": "object"
+   },
+   "name": "historical_bars",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Historical Frozen Bars"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "读取本机已登记的历史冻结快照。coverage 列日期和上海时点，summary 读样本汇总，members 分页读成员，securities 读指定证券。compare 或 compare_members 默认按 adjacent 比较同一时点的相邻来源交易日，可显式使用 comparison_mode=snapshot_pair 比较两个已登记端点及成员迁移。series 以 date 为基准，按同一时点和跨日共同样本返回指标序列与历史分位。保留样本边界、未知和原件证据。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "action": {
+      "description": "coverage (default), summary, members, securities, compare, compare_members, or series",
+      "enum": [
+       "coverage",
+       "summary",
+       "members",
+       "securities",
+       "compare",
+       "compare_members",
+       "series"
+      ],
+      "type": "string"
+     },
+     "codes": {
+      "description": "For securities: 1 to 10 codes with sh/sz/bj market prefixes, in request order",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "comparison_mode": {
+      "description": "For compare or compare_members: adjacent (default) or snapshot_pair to compare endpoint states",
+      "enum": [
+       "adjacent",
+       "snapshot_pair"
+      ],
+      "type": "string"
+     },
+     "cursor": {
+      "description": "Repeat the preceding members or compare_members query with its next_cursor",
+      "type": "string"
+     },
+     "date": {
+      "description": "Exact earlier or single snapshot date YYYY-MM-DD from coverage",
+      "type": "string"
+     },
+     "group": {
+      "description": "members: all, up, down, flat, unknown; compare_members: entered, exited, common, pct_both, pct_earlier_only, pct_later_only, pct_neither, amount_both, amount_earlier_only, amount_later_only, amount_neither",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Rows per members or compare_members page: 1 to 200, default 25",
+      "type": "integer"
+     },
+     "time": {
+      "description": "Exact Asia/Shanghai time HH:MM or HH:MM:SS; required when that date has multiple configured times",
+      "type": "string"
+     },
+     "to_date": {
+      "description": "Later snapshot date YYYY-MM-DD for compare or compare_members at the same time",
+      "type": "string"
+     },
+     "transition": {
+      "description": "For compare_members instead of group: two states (earlier and later), each up, down, flat or unknown",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "window": {
+      "description": "series only: maximum earlier registered snapshots, 1 to 250 (default 250)",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "name": "historical_snapshot",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Historical Frozen Snapshots"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "查询与桌面端「龙虎榜」同源的机构与游资动向：summary（默认：当日机构买卖与活跃游资汇总）、cross（同一营业部当日跨多只上榜股的买卖汇总，优先列出双向换仓席位）、rank（当日龙虎榜完整榜单，3 日榜时 ACCUM_AMOUNT 为 3 日累计）、seats（单只个股买五卖五席位明细与机构/游资/北向识别，须传 code）。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "description": "A-share stock code required when view=seats",
+      "type": "string"
+     },
+     "date": {
+      "description": "Trading day YYYY-MM-DD; defaults to latest published LHB trading day",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Max rows returned in rank or cross view (default 50, max 100)",
+      "type": "integer"
+     },
+     "view": {
+      "description": "summary (default: aggregated institution \u0026 hot-money flows), cross (same-department cross-stock buy/sell summary for seat rotation tracking), rank (full day ranked LHB list), or seats (buy/sell top-5 seat details for one stock, requires code)",
+      "pattern": "^\\s*([sS][uU][mM][mM][aA][rR][yY]|[cC][rR][oO][sS][sS]|[rR][aA][nN][kK]|[sS][eE][aA][tT][sS])\\s*$",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "lhb",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Dragon-Tiger List"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "查询桌面榜单共用的最新 A 股行情快照，可选排序指标、方向、板别与排除 ST，最多返回 100 条。返回名单、报价和过滤覆盖、主动截断标记，以及源行情时点和快照取得时点。刷新失败时可能沿用上次快照。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "asc": {
+      "description": "Sort ascending; defaults to descending",
+      "type": "boolean"
+     },
+     "boards": {
+      "description": "Optional filters: 主板, 创业板, 科创板, 北交所",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "exclude_st": {
+      "description": "Exclude rows marked ST by the market snapshot",
+      "type": "boolean"
+     },
+     "field": {
+      "description": "Sort field. Defaults to change_pct; also price, speed, turnover, volume_ratio, amount, main_net, main_net_pct, volume, float_mv, total_mv",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Maximum returned rows, 1 to 100. Defaults to 100",
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "name": "market_rank",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Market Rank"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "读取与桌面端同源的行情视角：state（涨跌分布、五指数、两市成交额）、process（分时及量能过程）、full（两者，默认）、positions（桌面同源 11+ 核心指标今昨对比与 250 日精确历史分位）、history（近 N 日涨跌宽度、全 A 成交额、连板高度、宽基收益及本地 TDX 统计，支持 end_date 严格截止）、background（一键复盘背景包：合并五大指数 60 日均线与区间位置 + 当日广度与两市成交 + 250 日分位 + 近 N 日节奏序列；传历史 end_date 时严格屏蔽当日实时数以防写预期前泄露）。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "days": {
+      "description": "Number of recent trading days for history (default 20, max 30) or background view (default 15, max 30)",
+      "type": "integer"
+     },
+     "end_date": {
+      "description": "Optional inclusive cutoff date YYYY-MM-DD for history or background view; prevents leaking today's figures when writing pre-result expectations",
+      "type": "string"
+     },
+     "view": {
+      "description": "state for breadth and index quotes, process for intraday indices and turnover, full for both (default), positions for 250-day historical percentiles and prev-day comparisons, history for breadth, ladder, broad-index returns and archived daily price/amount distributions, or background for one-shot review background (5-index 60d trend skeleton + breadth/turnover + 250d positions + recent history)",
+      "pattern": "^\\s*([sS][tT][aA][tT][eE]|[pP][rR][oO][cC][eE][sS][sS]|[fF][uU][lL][lL]|[pP][oO][sS][iI][tT][iI][oO][nN][sS]|[hH][iI][sS][tT][oO][rR][yY]|[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD])\\s*$",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "market_state",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Market State"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "查询 1 至 40 个沪深北股票、ETF、指数或同花顺 .TI 板块的分时。返回当前已确认交易日的上海分钟报价、昨收，以及各标的来源、取得时间与错误。休市期间可返回最近已确认交易日。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "codes": {
+      "description": "1 to 40 mainland stock, ETF, index, or native Tonghuashun .TI sector codes, e.g. sh600519, 510300.SH, sh000001, 881121.TI",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     }
+    },
+    "required": [
+     "codes"
+    ],
+    "type": "object"
+   },
+   "name": "minute_sparks",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Minute Sparks"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "查询本机政策新闻归档，按发布日期区间和可选来源、标题关键词过滤。返回标题、原文链接、发布日期和首次入库时点，支持续页。无正文，归档可能含后续补采且覆盖不完整。用 data_coverage 查归档范围和实际来源全名。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "cursor": {
+      "description": "Pass the previous page next_cursor with the same filters",
+      "type": "string"
+     },
+     "end_date": {
+      "description": "Last publication date YYYY-MM-DD inclusive",
+      "type": "string"
+     },
+     "keyword": {
+      "description": "Literal text to find in the title",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Page size 1 to 50; default 30",
+      "type": "integer"
+     },
+     "source": {
+      "description": "Exact archived source name",
+      "type": "string"
+     },
+     "start_date": {
+      "description": "First publication date YYYY-MM-DD inclusive",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start_date",
+     "end_date"
+    ],
+    "type": "object"
+   },
+   "name": "policy_news_archive",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Policy News Archive"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "读取与桌面端同源的短线四池多视角加工投影：structure（推荐：封板结构、一字板、首封节奏、晋级阶梯、昨涨停去向及按首封时段/市值/板型/昨板数分层统计 yzt_breakdown（含今昨额比中位数）、昨跌停/昨一字次日转化率、主线题材/行业前 10 及封流比/封成比）、by_theme（按题材完整分组）、theme_series（近 1–15 个交易日题材和行业涨停轮动矩阵，自动并入当日新爆前 5 题材）、ladder（近 10–15 日连板天梯矩阵与高度序列，支持 date 严格截止）、paths（批量前复权 5/10/20/60 日涨跌、启动前回撤、量能倍数、今额/昨额、个股 CYS13、封流比/封成比、60 日新高与近 5 日客观板型序列）、screen（桌面跨日复盘专题筛选）、summary（仅计数）或 full（原始成员）。四池默认覆盖沪深非 ST。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "description": "In full view, restrict member details to this A-share code; counts and groups still describe the archive",
+      "type": "string"
+     },
+     "date": {
+      "description": "Trading day YYYY-MM-DD or YYYYMMDD; defaults to the latest trading day",
+      "type": "string"
+     },
+     "days": {
+      "description": "Trading days for ladder or theme_series (default 10, range 1 to 15)",
+      "type": "integer"
+     },
+     "limit": {
+      "description": "Max rows returned in paths view (default 30, max 80)",
+      "type": "integer"
+     },
+     "pool": {
+      "description": "In full or paths view, restrict to zt, zb, dt or yzt",
+      "pattern": "^\\s*([zZ][tT]|[zZ][bB]|[dD][tT]|[yY][zZ][tT])\\s*$",
+      "type": "string"
+     },
+     "preset": {
+      "description": "Preset name for screen view (leave empty to list available presets)",
+      "type": "string"
+     },
+     "view": {
+      "description": "summary (counts only), full (raw members, default), structure (processed seal/first-seal/yzt-outcome/cross-day-transitions/top-themes), by_theme (grouped by theme), theme_series (daily theme and industry rotation), ladder (multi-day 10d ladder matrix), paths (batch QFQ objective 5/10/20/60d returns, drawdowns and 5d bar sequence), or screen (desktop cross-day pool presets)",
+      "pattern": "^\\s*([sS][uU][mM][mM][aA][rR][yY]|[fF][uU][lL][lL]|[sS][tT][rR][uU][cC][tT][uU][rR][eE]|[bB][yY]_[tT][hH][eE][mM][eE]|[tT][hH][eE][mM][eE]_[sS][eE][rR][iI][eE][sS]|[lL][aA][dD][dD][eE][rR]|[pP][aA][tT][hH][sS]|[sS][cC][rR][eE][eE][nN])\\s*$",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "pool_snapshot",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Limit Pools Snapshot"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "离线定稿复盘。先传 view=schema 看表。用 codes/pool/group/pick 固定名单，track/groups/relative/reactions/decisions 跨日跟踪，regime 看逐日全市场与四池梯队，panorama 看几条固定关系今日在近期的罕见程度（不打分、不含新闻），feedback 看已结算参与反馈，sql 自由只读查询。cost_matrix 用 anchors 查锚定日成本和浮盈；catalysts 用 days 查本地快讯和异动。save=true 在 data.process.record 返回原判记录，作为 record 传回可重放结算。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "anchor": {
+      "description": "Freeze membership and level on this YYYY-MM-DD",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "anchors": {
+      "description": "Anchor dates for cost_matrix",
+      "items": {
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "codes": {
+      "description": "A-share codes with sh/sz/bj prefix",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "control": {
+      "description": "Strata for compare view: comma list of venue,ret5,vol20,amount20",
+      "type": "string"
+     },
+     "date": {
+      "description": "Shanghai close cutoff YYYY-MM-DD",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "days": {
+      "description": "Visible sessions 1-550; for catalysts, 1-366 calendar days (default 7)",
+      "maximum": 550,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "detail": {
+      "description": "summary keeps whole rows within 24000 bytes; full returns every row",
+      "enum": [
+       "summary",
+       "full"
+      ],
+      "type": "string"
+     },
+     "due": {
+      "description": "Exact later trading date YYYY-MM-DD",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "expect": {
+      "description": "One-row SELECT returning result 1, 0 or NULL",
+      "type": "string"
+     },
+     "group": {
+      "description": "Current watchlist group (not historical membership)",
+      "type": "string"
+     },
+     "layer": {
+      "description": "Judgment layer recorded with save",
+      "enum": [
+       "market",
+       "group",
+       "trade"
+      ],
+      "type": "string"
+     },
+     "level": {
+      "description": "Reference price; default close",
+      "enum": [
+       "close",
+       "vwap",
+       "high",
+       "low",
+       "prev_high",
+       "prev_low"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "description": "Maximum rows; default 100, 0 returns all",
+      "minimum": 0,
+      "type": [
+       "null",
+       "integer"
+      ]
+     },
+     "metric": {
+      "description": "Matched comparison metric; requires control",
+      "enum": [
+       "ret",
+       "gap",
+       "body",
+       "vwap_gap",
+       "above",
+       "up",
+       "over_high",
+       "under_low",
+       "amount_delta"
+      ],
+      "type": "string"
+     },
+     "min_cell": {
+      "description": "Minimum observations per side per stratum; default 5",
+      "minimum": 1,
+      "type": "integer"
+     },
+     "neighbors": {
+      "description": "Peers per member for the peers view; default 30",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "parent": {
+      "description": "Digest of the earlier record this one keeps, revises or overturns",
+      "type": "string"
+     },
+     "pick": {
+      "description": "Anchor-day SELECT returning code and optional cohort and level",
+      "type": "string"
+     },
+     "pool": {
+      "description": "Frozen limit pool on the anchor day",
+      "enum": [
+       "zt",
+       "zb",
+       "dt",
+       "yzt"
+      ],
+      "type": "string"
+     },
+     "record": {
+      "additionalProperties": false,
+      "description": "A record returned earlier with save=true, to replay and settle",
+      "properties": {
+       "anchor": {
+        "type": "string"
+       },
+       "digest": {
+        "type": "string"
+       },
+       "due": {
+        "type": "string"
+       },
+       "evidence_meta": {
+        "additionalProperties": false,
+        "properties": {
+         "anchor_digest": {
+          "type": "string"
+         },
+         "anchor_rows": {
+          "type": "integer"
+         },
+         "pools_fetched_at": {
+          "additionalProperties": {
+           "type": "string"
+          },
+          "type": "object"
+         },
+         "window_end": {
+          "type": "string"
+         },
+         "window_start": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "window_start",
+         "window_end",
+         "anchor_rows",
+         "anchor_digest"
+        ],
+        "type": [
+         "null",
+         "object"
+        ]
+       },
+       "expect": {
+        "type": "string"
+       },
+       "issued": {
+        "type": "string"
+       },
+       "layer": {
+        "type": "string"
+       },
+       "level": {
+        "type": "string"
+       },
+       "members": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "code": {
+           "type": "string"
+          },
+          "cohort": {
+           "type": "string"
+          },
+          "level": {
+           "type": [
+            "null",
+            "number"
+           ]
+          }
+         },
+         "required": [
+          "code",
+          "level"
+         ],
+         "type": "object"
+        },
+        "type": [
+         "null",
+         "array"
+        ]
+       },
+       "parent_digest": {
+        "type": "string"
+       },
+       "pick": {
+        "type": "string"
+       },
+       "reference": {
+        "type": "string"
+       },
+       "revision": {
+        "type": "string"
+       },
+       "saved_at": {
+        "type": "string"
+       },
+       "scope": {
+        "type": "string"
+       },
+       "selection": {
+        "type": "string"
+       },
+       "stance": {
+        "type": "string"
+       },
+       "start": {
+        "type": "string"
+       },
+       "thesis": {
+        "type": "string"
+       },
+       "version": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "version",
+       "issued",
+       "start",
+       "anchor",
+       "selection",
+       "level",
+       "members",
+       "saved_at",
+       "digest"
+      ],
+      "type": [
+       "null",
+       "object"
+      ]
+     },
+     "reference": {
+      "description": "Dated comparison forecast, source and horizon",
+      "type": "string"
+     },
+     "revision": {
+      "description": "Relation to parent",
+      "enum": [
+       "keep",
+       "revise",
+       "overturn"
+      ],
+      "type": "string"
+     },
+     "save": {
+      "description": "Return a new forecast record in data.process.record; nothing is written",
+      "type": "boolean"
+     },
+     "scope_mode": {
+      "description": "Sample semantics; default by view and never changed by save",
+      "enum": [
+       "daily_market",
+       "lookback_from_cutoff",
+       "fixed_forward"
+      ],
+      "type": "string"
+     },
+     "sql": {
+      "description": "One read-only SQLite SELECT or WITH query; see the schema view",
+      "type": "string"
+     },
+     "stance": {
+      "description": "Stance relative to reference",
+      "enum": [
+       "aligned",
+       "opposed",
+       "unclear"
+      ],
+      "type": "string"
+     },
+     "thesis": {
+      "description": "Reason, expectation and invalidation conditions",
+      "type": "string"
+     },
+     "view": {
+      "description": "Projection; default summary, or track when record is given",
+      "enum": [
+       "summary",
+       "inspect",
+       "rows",
+       "compare",
+       "track",
+       "groups",
+       "relative",
+       "reactions",
+       "decisions",
+       "peers",
+       "regime",
+       "feedback",
+       "panorama",
+       "schema",
+       "cost_matrix",
+       "catalysts"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "date"
+    ],
+    "type": "object"
+   },
+   "name": "review_market",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Offline Market Review"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "只读返回与桌面端同源的选股器 6 大域字段注册表（含单位、分档快选、更新频率、历史防穿越语义、Batch 1/2 状态）及 26 个可参数化中文形态积木目录，目录字段的 id（例如 change_pct）填在 spec.rules[].field。expressions 只接受时序公式（例如 close \u003e ma(close, 20)）。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "domain": {
+      "description": "Optional domain filter: quote_valuation, financials, capital_chips, technical_pattern, sentiment_pool, basic_events",
+      "type": "string"
+     },
+     "ready_only": {
+      "description": "Only return ready (Batch 1 implemented) fields; default false includes Batch 2 planned slots",
+      "type": "boolean"
+     },
+     "with_blocks": {
+      "description": "Include parameterized Chinese pattern blocks (default true)",
+      "type": [
+       "null",
+       "boolean"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "name": "screener_catalog",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Screener Field Catalog"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "只读校验桌面端 ScreenSpec 草案，返回规范化结果、积木编译预览、数据集依赖与历史回放限制。",
+   "inputSchema": {
+    "$defs": {
+     "screenRuleNode": {
+      "additionalProperties": false,
+      "properties": {
+       "children": {
+        "items": {
+         "$ref": "#/$defs/screenRuleNode"
+        },
+        "type": "array"
+       },
+       "enabled": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "rule": {
+        "additionalProperties": false,
+        "properties": {
+         "enabled": {
+          "type": "boolean"
+         },
+         "field": {
+          "type": "string"
+         },
+         "id": {
+          "type": "string"
+         },
+         "op": {
+          "type": "string"
+         },
+         "value": true,
+         "value2": true
+        },
+        "type": [
+         "null",
+         "object"
+        ]
+       }
+      },
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "properties": {
+     "spec": {
+      "additionalProperties": false,
+      "description": "Structured ScreenSpec from the desktop screener",
+      "properties": {
+       "builtIn": {
+        "type": "boolean"
+       },
+       "description": {
+        "type": "string"
+       },
+       "exclude": {
+        "additionalProperties": false,
+        "properties": {
+         "excludeBoards": {
+          "items": {
+           "type": "string"
+          },
+          "type": [
+           "null",
+           "array"
+          ]
+         },
+         "excludeNewDays": {
+          "type": "integer"
+         },
+         "excludeSt": {
+          "type": "boolean"
+         },
+         "excludeSuspended": {
+          "type": "boolean"
+         }
+        },
+        "type": "object"
+       },
+       "excludeSt": {
+        "type": "boolean"
+       },
+       "forceRefresh": {
+        "type": "boolean"
+       },
+       "groupBy": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "limit": {
+        "type": "integer"
+       },
+       "mode": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "pinnedGroupId": {
+        "type": "integer"
+       },
+       "ruleGroups": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "enabled": {
+           "type": "boolean"
+          },
+          "id": {
+           "type": "string"
+          },
+          "logic": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "rules": {
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "enabled": {
+              "type": "boolean"
+             },
+             "field": {
+              "type": "string"
+             },
+             "id": {
+              "type": "string"
+             },
+             "op": {
+              "type": "string"
+             },
+             "value": true,
+             "value2": true
+            },
+            "type": "object"
+           },
+           "type": [
+            "null",
+            "array"
+           ]
+          }
+         },
+         "type": "object"
+        },
+        "type": [
+         "null",
+         "array"
+        ]
+       },
+       "rules": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "enabled": {
+           "type": "boolean"
+          },
+          "field": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "op": {
+           "type": "string"
+          },
+          "value": true,
+          "value2": true
+         },
+         "type": "object"
+        },
+        "type": [
+         "null",
+         "array"
+        ]
+       },
+       "scope": {
+        "additionalProperties": false,
+        "properties": {
+         "codes": {
+          "items": {
+           "type": "string"
+          },
+          "type": [
+           "null",
+           "array"
+          ]
+         },
+         "kind": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "sortBy": {
+        "type": "string"
+       },
+       "sortDir": {
+        "type": "string"
+       },
+       "sortExpr": {
+        "type": "string"
+       },
+       "updatedAt": {
+        "type": "string"
+       },
+       "where": {
+        "additionalProperties": false,
+        "properties": {
+         "children": {
+          "items": {
+           "$ref": "#/$defs/screenRuleNode"
+          },
+          "type": "array"
+         },
+         "enabled": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "rule": {
+          "additionalProperties": false,
+          "properties": {
+           "enabled": {
+            "type": "boolean"
+           },
+           "field": {
+            "type": "string"
+           },
+           "id": {
+            "type": "string"
+           },
+           "op": {
+            "type": "string"
+           },
+           "value": true,
+           "value2": true
+          },
+          "type": [
+           "null",
+           "object"
+          ]
+         }
+        },
+        "type": [
+         "null",
+         "object"
+        ]
+       }
+      },
+      "type": [
+       "null",
+       "object"
+      ]
+     },
+     "spec_json": {
+      "description": "ScreenSpec as JSON text",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "screener_draft",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Screener Draft Validation"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "只读查询超级图表 25 个内置指标术语词典（含观澜原式公式口径、图例说明与防误读红线）及桌面端 custom-indicators.json 中的自定义指标定义。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "indicator_id": {
+      "description": "Optional built-in or custom indicator ID filter",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "screener_indicators",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Screener Indicator Dictionary"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "使用桌面端 ScreenSpec 或白名单公式在本地通达信盘后日线上做历史命中验证：每个回放日按回放日定点前复权求值、冷却期去重（默认 10 日）、按 T+1 开盘买入并剔除停牌与一字涨停，统计 1/3/5/10/20 日胜率、均值、中位数、P10/P90 与相对全市场等权超额，并附按年/按日拆解及具体命中样本。",
+   "inputSchema": {
+    "$defs": {
+     "screenRuleNode": {
+      "additionalProperties": false,
+      "properties": {
+       "children": {
+        "items": {
+         "$ref": "#/$defs/screenRuleNode"
+        },
+        "type": "array"
+       },
+       "enabled": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "rule": {
+        "additionalProperties": false,
+        "properties": {
+         "enabled": {
+          "type": "boolean"
+         },
+         "field": {
+          "type": "string"
+         },
+         "id": {
+          "type": "string"
+         },
+         "op": {
+          "type": "string"
+         },
+         "value": true,
+         "value2": true
+        },
+        "type": [
+         "null",
+         "object"
+        ]
+       }
+      },
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "properties": {
+     "board": {
+      "description": "Optional board filter: 主板, 创业板, 科创板, 北交所",
+      "type": "string"
+     },
+     "codes": {
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "cooldown_days": {
+      "description": "Per-stock cooldown dedup trading days (default 10)",
+      "type": "integer"
+     },
+     "end_date": {
+      "description": "Optional inclusive end date YYYY-MM-DD (default latest archived trading day)",
+      "type": "string"
+     },
+     "exclude_boards": {
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "exclude_st": {
+      "description": "Exclude ST stocks on signal date",
+      "type": "boolean"
+     },
+     "expressions": {
+      "description": "1 to 8 whitelist time-series expressions (daily OHLCV/indicators/limit flags)",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "horizons": {
+      "description": "Forward holding horizons in trading days (default [1,3,5,10,20])",
+      "items": {
+       "type": "integer"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "lookback_days": {
+      "description": "Trading days to load from local TDX archive (default 120)",
+      "type": "integer"
+     },
+     "max_hits": {
+      "description": "Max hit sample rows returned (default 50, max 200)",
+      "type": "integer"
+     },
+     "spec": {
+      "additionalProperties": false,
+      "properties": {
+       "builtIn": {
+        "type": "boolean"
+       },
+       "description": {
+        "type": "string"
+       },
+       "exclude": {
+        "additionalProperties": false,
+        "properties": {
+         "excludeBoards": {
+          "items": {
+           "type": "string"
+          },
+          "type": [
+           "null",
+           "array"
+          ]
+         },
+         "excludeNewDays": {
+          "type": "integer"
+         },
+         "excludeSt": {
+          "type": "boolean"
+         },
+         "excludeSuspended": {
+          "type": "boolean"
+         }
+        },
+        "type": "object"
+       },
+       "excludeSt": {
+        "type": "boolean"
+       },
+       "forceRefresh": {
+        "type": "boolean"
+       },
+       "groupBy": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "limit": {
+        "type": "integer"
+       },
+       "mode": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "pinnedGroupId": {
+        "type": "integer"
+       },
+       "ruleGroups": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "enabled": {
+           "type": "boolean"
+          },
+          "id": {
+           "type": "string"
+          },
+          "logic": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "rules": {
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "enabled": {
+              "type": "boolean"
+             },
+             "field": {
+              "type": "string"
+             },
+             "id": {
+              "type": "string"
+             },
+             "op": {
+              "type": "string"
+             },
+             "value": true,
+             "value2": true
+            },
+            "type": "object"
+           },
+           "type": [
+            "null",
+            "array"
+           ]
+          }
+         },
+         "type": "object"
+        },
+        "type": [
+         "null",
+         "array"
+        ]
+       },
+       "rules": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "enabled": {
+           "type": "boolean"
+          },
+          "field": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "op": {
+           "type": "string"
+          },
+          "value": true,
+          "value2": true
+         },
+         "type": "object"
+        },
+        "type": [
+         "null",
+         "array"
+        ]
+       },
+       "scope": {
+        "additionalProperties": false,
+        "properties": {
+         "codes": {
+          "items": {
+           "type": "string"
+          },
+          "type": [
+           "null",
+           "array"
+          ]
+         },
+         "kind": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "sortBy": {
+        "type": "string"
+       },
+       "sortDir": {
+        "type": "string"
+       },
+       "sortExpr": {
+        "type": "string"
+       },
+       "updatedAt": {
+        "type": "string"
+       },
+       "where": {
+        "additionalProperties": false,
+        "properties": {
+         "children": {
+          "items": {
+           "$ref": "#/$defs/screenRuleNode"
+          },
+          "type": "array"
+         },
+         "enabled": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "rule": {
+          "additionalProperties": false,
+          "properties": {
+           "enabled": {
+            "type": "boolean"
+           },
+           "field": {
+            "type": "string"
+           },
+           "id": {
+            "type": "string"
+           },
+           "op": {
+            "type": "string"
+           },
+           "value": true,
+           "value2": true
+          },
+          "type": [
+           "null",
+           "object"
+          ]
+         }
+        },
+        "type": [
+         "null",
+         "object"
+        ]
+       }
+      },
+      "type": [
+       "null",
+       "object"
+      ]
+     },
+     "spec_json": {
+      "type": "string"
+     },
+     "start_date": {
+      "description": "Optional inclusive start date YYYY-MM-DD",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "screener_study",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Screener Historical Study"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按名称、代码片段或带交易所代码搜索证券：在线沪深京 A 股名单与内置沪深指数目录（不含港美股与拼音检索）。回包保留可用表、各行来源及缺口。需要时显式 online_etf=true，只读查东财场内 ETF，无缓存写入。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "description": "Maximum returned matches, 1 to 50 (default 20)",
+      "type": "integer"
+     },
+     "online_etf": {
+      "description": "Permit one read-only Eastmoney ETF suggestion request when the local fund lookup does not hit",
+      "type": "boolean"
+     },
+     "query": {
+      "description": "Security name, code fragment or explicit exchange code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   },
+   "name": "security_search",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Security Search"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按证券和关键词搜索公告、研报，返回标题、日期、来源与原文入口。选中后用本工具传入搜索或基本面摘要提供的 document_id 和所需页，引用实际读到的内容。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "description": "One A-share stock code for search, e.g. sh601188",
+      "type": "string"
+     },
+     "document_id": {
+      "description": "Read this document_id from a search hit instead of searching",
+      "type": "string"
+     },
+     "end_date": {
+      "description": "Inclusive Shanghai disclosure date; defaults to today",
+      "type": "string"
+     },
+     "page": {
+      "description": "Page to read. Prefer read_page in a search hit, or start at page 1",
+      "type": "integer"
+     },
+     "query": {
+      "description": "One literal Chinese or English search term",
+      "type": "string"
+     },
+     "start_date": {
+      "description": "Inclusive Shanghai disclosure date; defaults to the last 365 days",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "stock_evidence_search",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Stock Evidence Search"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按确切证券代码读取个股基本面摘要。公司资料、已披露财务、重要公告与机构预测分别提供，保留来源、时点依据和缺口。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "as_of": {
+      "description": "Last Shanghai publication date YYYY-MM-DD; defaults to today",
+      "type": "string"
+     },
+     "code": {
+      "description": "Exact Shanghai Shenzhen or Beijing A-share code",
+      "type": "string"
+     },
+     "start_date": {
+      "description": "First publication date YYYY-MM-DD; defaults to 180 days before as_of inclusive",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "type": "object"
+   },
+   "name": "stock_fundamentals",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Stock Fundamentals"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按确切沪深北证券代码查询东方财富在线公告列表。返回标题、发布日期、公告 ID、详情链接及取数时点。默认首页，保留相同代码与 limit，按 next_page 续读。结果无公告正文，源的列表和页序会更新。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "description": "One Shanghai, Shenzhen or Beijing stock code, e.g. sh600519 or 600519.SH",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Rows per page, 1 to 10 (default 10)",
+      "type": "integer"
+     },
+     "page": {
+      "description": "Page number beginning at 1 (default 1)",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "type": "object"
+   },
+   "name": "stock_notices",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Stock Notices"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按带交易所的确切代码查询沪深北证券最新报价（quote 视图必须带市场前缀，因 sh000001 上证指数与 sz000001 平安银行不同）。context 仅支持 A 股个股（同时兼容 6 位裸码如 000831），返回同日核心报价、四池身份、龙虎榜席位、异动与财联社锚点、前复权路径。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "description": "Exact mainland-market security identifier sh/sz/bj plus six digits, or format 600519.SH; view=context also accepts bare 6-digit A-share stock codes",
+      "type": "string"
+     },
+     "view": {
+      "description": "quote (default) or context (quote, pools, LHB, anomalies, and adjusted daily path)",
+      "pattern": "^\\s*([qQ][uU][oO][tT][eE]|[cC][oO][nN][tT][eE][xX][tT])\\s*$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "type": "object"
+   },
+   "name": "stock_quote",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Stock Quote"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按确切证券和上海发布日期查询东财研报摘要。须提供 start_date/end_date 或明确 days，最多 365 天。按 params.window.continue_with 续读，保留标的。无正文。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "description": "One Shanghai, Shenzhen or Beijing stock code, e.g. sh600519 or 600519.SH",
+      "type": "string"
+     },
+     "days": {
+      "description": "Inclusive calendar days 1 to 365, alternative to start_date",
+      "type": "integer"
+     },
+     "end_date": {
+      "description": "Inclusive Shanghai publication date YYYY-MM-DD; defaults to today only with days",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Rows per page, 1 to 10 (default 10)",
+      "type": "integer"
+     },
+     "page": {
+      "description": "Page number beginning at 1 (default 1)",
+      "type": "integer"
+     },
+     "start_date": {
+      "description": "Inclusive Shanghai publication date YYYY-MM-DD; set end_date with it",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "type": "object"
+   },
+   "name": "stock_research_reports",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Stock Research Reports"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "使用桌面端 ScreenSpec 或白名单公式筛选。spec.rules[].field 填目录字段 id（例如 change_pct）；expressions 只填写时序公式（例如 close \u003e ma(close, 20)）。规则省略 enabled 时默认启用。支持范围、排雷、AND/OR 规则组、形态积木、排序、分组和漏斗（最多 8 条表达式，如 exist(in_zt, 10)、均线金叉+放量+MACD、自定义底分型等）。每条命中返回精确触发日期、关键 K 线列表与具体数值依据；offline=true 时仅读本地档案，不联网。",
+   "inputSchema": {
+    "$defs": {
+     "screenRuleNode": {
+      "additionalProperties": false,
+      "properties": {
+       "children": {
+        "items": {
+         "$ref": "#/$defs/screenRuleNode"
+        },
+        "type": "array"
+       },
+       "enabled": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "rule": {
+        "additionalProperties": false,
+        "properties": {
+         "enabled": {
+          "type": "boolean"
+         },
+         "field": {
+          "type": "string"
+         },
+         "id": {
+          "type": "string"
+         },
+         "op": {
+          "type": "string"
+         },
+         "value": true,
+         "value2": true
+        },
+        "type": [
+         "null",
+         "object"
+        ]
+       }
+      },
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "properties": {
+     "board": {
+      "description": "Optional board filter: 主板, 创业板, 科创板, 北交所",
+      "type": "string"
+     },
+     "codes": {
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "date": {
+      "description": "Optional target trading date YYYY-MM-DD; empty uses latest trading day",
+      "type": "string"
+     },
+     "exclude_boards": {
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "exclude_new_days": {
+      "type": "integer"
+     },
+     "exclude_st": {
+      "description": "Exclude ST stocks on target date",
+      "type": "boolean"
+     },
+     "exclude_suspended": {
+      "type": "boolean"
+     },
+     "expressions": {
+      "description": "1 to 8 time-series expressions; optional with spec, group_by or sort_expr. Supports C \u003e VWAP and C \u003e REF(VWAP, 1). Catalog IDs such as change_pct belong in spec.rules[].field.",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "group_by": {
+      "type": "string"
+     },
+     "limit": {
+      "description": "Max returned hits (1 to 200, default 50)",
+      "type": "integer"
+     },
+     "offline": {
+      "description": "Strict offline mode (read only local TDX daily packages; never fetch live quotes)",
+      "type": "boolean"
+     },
+     "sort_by": {
+      "type": "string"
+     },
+     "sort_dir": {
+      "type": "string"
+     },
+     "sort_expr": {
+      "type": "string"
+     },
+     "spec": {
+      "additionalProperties": false,
+      "properties": {
+       "builtIn": {
+        "type": "boolean"
+       },
+       "description": {
+        "type": "string"
+       },
+       "exclude": {
+        "additionalProperties": false,
+        "properties": {
+         "excludeBoards": {
+          "items": {
+           "type": "string"
+          },
+          "type": [
+           "null",
+           "array"
+          ]
+         },
+         "excludeNewDays": {
+          "type": "integer"
+         },
+         "excludeSt": {
+          "type": "boolean"
+         },
+         "excludeSuspended": {
+          "type": "boolean"
+         }
+        },
+        "type": "object"
+       },
+       "excludeSt": {
+        "type": "boolean"
+       },
+       "forceRefresh": {
+        "type": "boolean"
+       },
+       "groupBy": {
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "limit": {
+        "type": "integer"
+       },
+       "mode": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "pinnedGroupId": {
+        "type": "integer"
+       },
+       "ruleGroups": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "enabled": {
+           "type": "boolean"
+          },
+          "id": {
+           "type": "string"
+          },
+          "logic": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "rules": {
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "enabled": {
+              "type": "boolean"
+             },
+             "field": {
+              "type": "string"
+             },
+             "id": {
+              "type": "string"
+             },
+             "op": {
+              "type": "string"
+             },
+             "value": true,
+             "value2": true
+            },
+            "type": "object"
+           },
+           "type": [
+            "null",
+            "array"
+           ]
+          }
+         },
+         "type": "object"
+        },
+        "type": [
+         "null",
+         "array"
+        ]
+       },
+       "rules": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "enabled": {
+           "type": "boolean"
+          },
+          "field": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "op": {
+           "type": "string"
+          },
+          "value": true,
+          "value2": true
+         },
+         "type": "object"
+        },
+        "type": [
+         "null",
+         "array"
+        ]
+       },
+       "scope": {
+        "additionalProperties": false,
+        "properties": {
+         "codes": {
+          "items": {
+           "type": "string"
+          },
+          "type": [
+           "null",
+           "array"
+          ]
+         },
+         "kind": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "sortBy": {
+        "type": "string"
+       },
+       "sortDir": {
+        "type": "string"
+       },
+       "sortExpr": {
+        "type": "string"
+       },
+       "updatedAt": {
+        "type": "string"
+       },
+       "where": {
+        "additionalProperties": false,
+        "properties": {
+         "children": {
+          "items": {
+           "$ref": "#/$defs/screenRuleNode"
+          },
+          "type": "array"
+         },
+         "enabled": {
+          "type": "boolean"
+         },
+         "id": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "rule": {
+          "additionalProperties": false,
+          "properties": {
+           "enabled": {
+            "type": "boolean"
+           },
+           "field": {
+            "type": "string"
+           },
+           "id": {
+            "type": "string"
+           },
+           "op": {
+            "type": "string"
+           },
+           "value": true,
+           "value2": true
+          },
+          "type": [
+           "null",
+           "object"
+          ]
+         }
+        },
+        "type": [
+         "null",
+         "object"
+        ]
+       }
+      },
+      "type": [
+       "null",
+       "object"
+      ]
+     },
+     "spec_json": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "stock_screener",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Stock Screener"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "按财联社编号（article_ids，如 board_resonance 返回的 article_id）或上海日期/关键词/来源查询本机市场快讯归档（telegraph_list，含财联社电报/新浪财经/外媒完整标题与正文，时间统一换算为上海时间）；未命中编号在在线模式下尝试财联社近期实时缓存兜底。",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "article_ids": {
+      "description": "One or more CLS article_id / source_id values (e.g. from board_resonance sector_anchors)",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "null",
+       "array"
+      ]
+     },
+     "date": {
+      "description": "Optional Shanghai calendar date YYYY-MM-DD (filters local telegraph_list)",
+      "type": "string"
+     },
+     "keyword": {
+      "description": "Optional literal substring matched against title or content",
+      "type": "string"
+     },
+     "limit": {
+      "description": "Max rows returned (1 to 50, default 20)",
+      "type": "integer"
+     },
+     "source": {
+      "description": "Optional exact source filter, e.g. 财联社电报, 新浪财经, 外媒",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "name": "telegraph",
+   "outputSchema": {
+    "properties": {
+     "layer": {
+      "enum": [
+       "live",
+       "frozen"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "empty",
+       "partial",
+       "stale",
+       "unavailable"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "provider",
+     "projection",
+     "params",
+     "as_of",
+     "fetched_at",
+     "status",
+     "errors",
+     "note",
+     "data"
+    ],
+    "type": "object"
+   },
+   "title": "Market Telegraph Archive"
+  }
+ ]
+}

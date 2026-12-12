@@ -1,0 +1,11 @@
+{
+  "name": "stop-max-turn-requests",
+  "source": "按 ACP v1 官方 schema 手写（StopReason const max_turn_requests）",
+  "protocolVersion": 1,
+  "capabilities": { "loadSession": false },
+  "steps": [
+    { "on": "initialize", "reply": {} },
+    { "on": "session/new", "reply": { "sessionId": "sess-stop" } },
+    { "on": "session/prompt", "reply": { "stopReason": "max_turn_requests" } }
+  ]
+}

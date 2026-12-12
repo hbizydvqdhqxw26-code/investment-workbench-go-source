@@ -1,0 +1,28 @@
+{
+  "rule": "C03 数值解析。num(v)：有限数原样；字符串去空白与千分位逗号后按数解析；空串、-、--、—、null、非有限数返回 null；带 % 或中文单位的字符串返回 null（由投影显式换算）。0 永远是 0。",
+  "maintainer": "Router（工作台口径契约 C03）",
+  "cases": [
+    {"raw": 3.5, "want": 3.5},
+    {"raw": 0, "want": 0},
+    {"raw": -1.25, "want": -1.25},
+    {"raw": "3.5", "want": 3.5},
+    {"raw": "0", "want": 0},
+    {"raw": "0.00", "want": 0},
+    {"raw": "-0.5", "want": -0.5},
+    {"raw": "  12.3 ", "want": 12.3},
+    {"raw": "1,234.5", "want": 1234.5},
+    {"raw": "+2.1", "want": 2.1},
+    {"raw": "1e8", "want": 100000000},
+    {"raw": "", "want": null},
+    {"raw": "-", "want": null},
+    {"raw": "--", "want": null},
+    {"raw": "—", "want": null},
+    {"raw": null, "want": null},
+    {"raw": "3.5%", "want": null},
+    {"raw": "12.3亿", "want": null},
+    {"raw": "abc", "want": null},
+    {"raw": "NaN", "want": null},
+    {"raw": "Infinity", "want": null},
+    {"raw": true, "want": null}
+  ]
+}

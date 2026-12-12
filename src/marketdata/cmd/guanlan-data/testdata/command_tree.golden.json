@@ -1,0 +1,3149 @@
+[
+  {
+    "path": "guanlan-data",
+    "short": "Guanlan read-only market data CLI and MCP server",
+    "flags": [
+      {
+        "name": "data-dir",
+        "type": "string",
+        "default": "",
+        "usage": "standalone market data directory"
+      },
+      {
+        "name": "fields",
+        "type": "strings",
+        "default": "",
+        "usage": "tabular projections only: keep these row fields (comma separated)"
+      },
+      {
+        "name": "format",
+        "type": "string",
+        "default": "json",
+        "usage": "output format {json|md|csv}"
+      },
+      {
+        "name": "no-store",
+        "type": "bool",
+        "default": "false",
+        "usage": "use only in-memory market data"
+      },
+      {
+        "name": "offline",
+        "type": "bool",
+        "default": "false",
+        "usage": "strict offline mode (read local archives only)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data anomaly-process",
+    "hidden": true,
+    "legacy": true,
+    "short": "Single-stock seal/open process or board resonance",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share securities code"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "trading day YYYY-MM-DD"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "board resonance entries per list (default 20, max 50)"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {stock|board_resonance}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data board",
+    "short": "Board rank, members, and dynamic boards"
+  },
+  {
+    "path": "guanlan-data board dynamic",
+    "short": "Dynamic boards, members, and events",
+    "flags": [
+      {
+        "name": "board-id",
+        "type": "string",
+        "default": "",
+        "usage": "optional exact dynamic board ID"
+      },
+      {
+        "name": "boards-file",
+        "type": "string",
+        "default": "",
+        "usage": "optional path to dynamic-boards.json"
+      },
+      {
+        "name": "events-limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max recent events (default 30, max 200)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data board members",
+    "short": "Board constituents by Eastmoney BK code",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "Eastmoney board code, e.g. BK0475"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {full|summary|context}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data board rank",
+    "short": "Industry or concept board rank",
+    "flags": [
+      {
+        "name": "asc",
+        "type": "bool",
+        "default": "false",
+        "usage": "sort ascending"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "exact BK codes; repeat or separate with commas"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "maximum rows (default and upper limit 100)"
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "default": "",
+        "usage": "filter full board catalog by name or BK code substring"
+      },
+      {
+        "name": "sort",
+        "type": "string",
+        "default": "",
+        "usage": "sort key {change|main}"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "default": "",
+        "usage": "board type {industry|concept}"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {rank|flow_lines}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data board-members",
+    "hidden": true,
+    "legacy": true,
+    "short": "Board constituents by Eastmoney BK code",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "Eastmoney board code, e.g. BK0475"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {full|summary|context}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data board-rank",
+    "hidden": true,
+    "legacy": true,
+    "short": "Industry or concept board rank",
+    "flags": [
+      {
+        "name": "asc",
+        "type": "bool",
+        "default": "false",
+        "usage": "sort ascending"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "exact BK codes; repeat or separate with commas"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "maximum rows (default and upper limit 100)"
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "default": "",
+        "usage": "filter full board catalog by name or BK code substring"
+      },
+      {
+        "name": "sort",
+        "type": "string",
+        "default": "",
+        "usage": "sort key {change|main}"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "default": "",
+        "usage": "board type {industry|concept}"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {rank|flow_lines}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data breadth-probe",
+    "hidden": true,
+    "legacy": true,
+    "short": "Probe online breadth provider directly without writing to SQLite",
+    "flags": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "交易日 YYYY-MM-DD（必填）"
+      },
+      {
+        "name": "force",
+        "type": "bool",
+        "default": "false",
+        "usage": "忽略来源能力声明，直接探测"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "只测试此来源"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data catalysts",
+    "hidden": true,
+    "legacy": true,
+    "short": "Recent catalyst events for a stock set",
+    "flags": [
+      {
+        "name": "anchors",
+        "type": "strings",
+        "default": "",
+        "usage": "anchor dates YYYY-MM-DD"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "stock codes; repeat or separate with commas"
+      },
+      {
+        "name": "codes",
+        "type": "strings",
+        "default": "",
+        "usage": "alias for --code",
+        "hidden": true
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "local archive cutoff YYYY-MM-DD"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "7",
+        "usage": "calendar days of catalysts"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "default": "",
+        "usage": "watchlist group name"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data cost-matrix",
+    "hidden": true,
+    "legacy": true,
+    "short": "Multi-stock anchor cost matrix",
+    "flags": [
+      {
+        "name": "anchors",
+        "type": "strings",
+        "default": "",
+        "usage": "anchor dates YYYY-MM-DD"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "stock codes; repeat or separate with commas"
+      },
+      {
+        "name": "codes",
+        "type": "strings",
+        "default": "",
+        "usage": "alias for --code",
+        "hidden": true
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "local archive cutoff YYYY-MM-DD"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "7",
+        "usage": "calendar days of catalysts"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "default": "",
+        "usage": "watchlist group name"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data current-time",
+    "hidden": true,
+    "legacy": true,
+    "short": "Current civil time in an IANA time zone",
+    "flags": [
+      {
+        "name": "timezone",
+        "type": "string",
+        "default": "",
+        "usage": "IANA time zone (default Asia/Shanghai)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data daily-bars",
+    "hidden": true,
+    "legacy": true,
+    "short": "Daily bars for stocks and indices (--adjust none|qfq|hfq)",
+    "flags": [
+      {
+        "name": "adjust",
+        "type": "string",
+        "default": "",
+        "usage": "price adjustment (default none) {none|qfq|hfq}"
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share stock or exchange-qualified index code"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --start-date",
+        "hidden": true
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "maximum trading days (default 60, max 260)"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --end-date",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data data",
+    "short": "Archive coverage and current time"
+  },
+  {
+    "path": "guanlan-data data collect",
+    "short": "Collect time-limited facts into the standalone archive (once, or --follow in the foreground)",
+    "flags": [
+      {
+        "name": "domain",
+        "type": "strings",
+        "default": "",
+        "usage": "collect only these domains: anomaly, concepts, fundflow, futures, minute, policy, pools, telegraph"
+      },
+      {
+        "name": "follow",
+        "type": "bool",
+        "default": "false",
+        "usage": "keep collecting in the foreground until interrupted (one JSON record per run)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data data compare",
+    "short": "Compare per-day archive coverage of an explicit legacy stock.db with the standalone archive",
+    "flags": [
+      {
+        "name": "days",
+        "type": "int",
+        "default": "10",
+        "usage": "most recent dates with data to compare"
+      },
+      {
+        "name": "from-stock-db",
+        "type": "string",
+        "default": "",
+        "usage": "explicit legacy SQLite database (read only)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data data coverage",
+    "short": "Local archive coverage"
+  },
+  {
+    "path": "guanlan-data data doctor",
+    "short": "Inspect the standalone profile and data coverage",
+    "flags": [
+      {
+        "name": "probe",
+        "type": "bool",
+        "default": "false",
+        "usage": "run the existing online source probes"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data data export",
+    "short": "Export the standalone archive (optionally a date range) to a portable directory",
+    "flags": [
+      {
+        "name": "end",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date to include (YYYY-MM-DD)"
+      },
+      {
+        "name": "start",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date to include (YYYY-MM-DD)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "target directory (must not already hold an export)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data data import",
+    "short": "Import explicitly selected legacy archives into the standalone profile",
+    "flags": [
+      {
+        "name": "boards-file",
+        "type": "string",
+        "default": "",
+        "usage": "explicit dynamic-boards.json to import"
+      },
+      {
+        "name": "dry-run",
+        "type": "bool",
+        "default": "false",
+        "usage": "report source coverage without writing the standalone profile"
+      },
+      {
+        "name": "from-stock-db",
+        "type": "string",
+        "default": "",
+        "usage": "explicit source SQLite database (read only)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data data jobs",
+    "short": "Show collection jobs; cancel or resume a domain"
+  },
+  {
+    "path": "guanlan-data data jobs cancel",
+    "short": "Stop collecting a domain until it is resumed"
+  },
+  {
+    "path": "guanlan-data data jobs resume",
+    "short": "Clear a cancellation and collect the domain at the next run"
+  },
+  {
+    "path": "guanlan-data data plan",
+    "short": "Check which query inputs are available offline"
+  },
+  {
+    "path": "guanlan-data data prepare",
+    "short": "Fetch and store inputs for a query"
+  },
+  {
+    "path": "guanlan-data data time",
+    "short": "Current civil time in an IANA time zone",
+    "flags": [
+      {
+        "name": "timezone",
+        "type": "string",
+        "default": "",
+        "usage": "IANA time zone (default Asia/Shanghai)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data data-coverage",
+    "hidden": true,
+    "legacy": true,
+    "short": "Local archive coverage"
+  },
+  {
+    "path": "guanlan-data dynamic-boards",
+    "hidden": true,
+    "legacy": true,
+    "short": "Dynamic boards, members, and events",
+    "flags": [
+      {
+        "name": "board-id",
+        "type": "string",
+        "default": "",
+        "usage": "optional exact dynamic board ID"
+      },
+      {
+        "name": "boards-file",
+        "type": "string",
+        "default": "",
+        "usage": "optional path to dynamic-boards.json"
+      },
+      {
+        "name": "events-limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max recent events (default 30, max 200)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data fund-flow-history",
+    "hidden": true,
+    "legacy": true,
+    "short": "Daily board main-fund flow archive",
+    "flags": [
+      {
+        "name": "before",
+        "type": "string",
+        "default": "",
+        "usage": "exclusive continuation date from params.window"
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "Eastmoney board code"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --start-date",
+        "hidden": true
+      },
+      {
+        "name": "kind",
+        "type": "string",
+        "default": "",
+        "usage": "board kind {industry|concept}"
+      },
+      {
+        "name": "page-days",
+        "type": "int",
+        "default": "0",
+        "usage": "calendar days per page (1 to 366)"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --end-date",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data futures-history",
+    "hidden": true,
+    "legacy": true,
+    "short": "Index futures daily position archive",
+    "flags": [
+      {
+        "name": "before",
+        "type": "string",
+        "default": "",
+        "usage": "exclusive continuation date from params.window"
+      },
+      {
+        "name": "contract",
+        "type": "string",
+        "default": "",
+        "usage": "exact futures contract, e.g. IF2612"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --start-date",
+        "hidden": true
+      },
+      {
+        "name": "page-days",
+        "type": "int",
+        "default": "0",
+        "usage": "calendar days per page (1 to 366)"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --end-date",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data historical-bars",
+    "hidden": true,
+    "legacy": true,
+    "short": "Frozen daily and 5m bars, TDX minutes, or native TickFlow 1m",
+    "flags": [
+      {
+        "name": "before",
+        "type": "string",
+        "default": "",
+        "usage": "exclusive continuation date from params.next_before"
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "security code"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --start-date",
+        "hidden": true
+      },
+      {
+        "name": "online-fill",
+        "type": "bool",
+        "default": "false",
+        "usage": "fill missing unadjusted Shanghai/Shenzhen daily dates from Tencent"
+      },
+      {
+        "name": "page-days",
+        "type": "int",
+        "default": "0",
+        "usage": "calendar days per page (1 to 550)"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "default": "",
+        "usage": "frozen 1d/5m or single-day TDX minute / TickFlow native 1m {1d|5m|minute|1m}"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai cutoff on the end date (default: afternoon close)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --end-date",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data historical-snapshot",
+    "hidden": true,
+    "legacy": true,
+    "short": "Registered frozen historical snapshots",
+    "flags": [
+      {
+        "name": "action",
+        "type": "string",
+        "default": "coverage",
+        "usage": "action {coverage|summary|members|securities|compare|compare-members|series}"
+      },
+      {
+        "name": "comparison-mode",
+        "type": "string",
+        "default": "",
+        "usage": "adjacent (default) or snapshot_pair"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "default": "",
+        "usage": "continue from the preceding next_cursor"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "frozen snapshot date YYYY-MM-DD"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "default": "",
+        "usage": "member group"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "25",
+        "usage": "members per page, 1..200"
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai time HH:MM or HH:MM:SS"
+      },
+      {
+        "name": "to-date",
+        "type": "string",
+        "default": "",
+        "usage": "later frozen date for comparison"
+      },
+      {
+        "name": "transition",
+        "type": "string",
+        "default": "",
+        "usage": "comma-separated earlier,later return states for compare-members"
+      },
+      {
+        "name": "window",
+        "type": "int",
+        "default": "0",
+        "usage": "series history window, 1..250 (default 250)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data history",
+    "short": "Frozen snapshots, bars, fund flow, futures"
+  },
+  {
+    "path": "guanlan-data history bars",
+    "short": "Frozen daily and 5m bars, TDX minutes, or native TickFlow 1m",
+    "flags": [
+      {
+        "name": "before",
+        "type": "string",
+        "default": "",
+        "usage": "exclusive continuation date from params.next_before"
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "security code"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --to",
+        "hidden": true
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "online-fill",
+        "type": "bool",
+        "default": "false",
+        "usage": "fill missing unadjusted Shanghai/Shenzhen daily dates from Tencent"
+      },
+      {
+        "name": "page-days",
+        "type": "int",
+        "default": "0",
+        "usage": "calendar days per page (1 to 550)"
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "default": "",
+        "usage": "frozen 1d/5m or single-day TDX minute / TickFlow native 1m {1d|5m|minute|1m}"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai cutoff on the end date (default: afternoon close)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data history fund-flow",
+    "short": "Daily board main-fund flow archive",
+    "flags": [
+      {
+        "name": "before",
+        "type": "string",
+        "default": "",
+        "usage": "exclusive continuation date from params.window"
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "Eastmoney board code"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --to",
+        "hidden": true
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "kind",
+        "type": "string",
+        "default": "",
+        "usage": "board kind {industry|concept}"
+      },
+      {
+        "name": "page-days",
+        "type": "int",
+        "default": "0",
+        "usage": "calendar days per page (1 to 366)"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data history futures",
+    "short": "Index futures daily position archive",
+    "flags": [
+      {
+        "name": "before",
+        "type": "string",
+        "default": "",
+        "usage": "exclusive continuation date from params.window"
+      },
+      {
+        "name": "contract",
+        "type": "string",
+        "default": "",
+        "usage": "exact futures contract, e.g. IF2612"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --to",
+        "hidden": true
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "page-days",
+        "type": "int",
+        "default": "0",
+        "usage": "calendar days per page (1 to 366)"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data history snapshot",
+    "short": "Registered frozen historical snapshots",
+    "flags": [
+      {
+        "name": "action",
+        "type": "string",
+        "default": "coverage",
+        "usage": "action {coverage|summary|members|securities|compare|compare-members|series}"
+      },
+      {
+        "name": "comparison-mode",
+        "type": "string",
+        "default": "",
+        "usage": "adjacent (default) or snapshot_pair"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "default": "",
+        "usage": "continue from the preceding next_cursor"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "frozen snapshot date YYYY-MM-DD"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "default": "",
+        "usage": "member group"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "25",
+        "usage": "members per page, 1..200"
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai time HH:MM or HH:MM:SS"
+      },
+      {
+        "name": "to-date",
+        "type": "string",
+        "default": "",
+        "usage": "later frozen date for comparison"
+      },
+      {
+        "name": "transition",
+        "type": "string",
+        "default": "",
+        "usage": "comma-separated earlier,later return states for compare-members"
+      },
+      {
+        "name": "window",
+        "type": "int",
+        "default": "0",
+        "usage": "series history window, 1..250 (default 250)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data index-probe",
+    "hidden": true,
+    "legacy": true,
+    "short": "Probe online index daily provider directly without writing to SQLite",
+    "flags": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "交易日 YYYY-MM-DD（必填）"
+      },
+      {
+        "name": "force",
+        "type": "bool",
+        "default": "false",
+        "usage": "忽略来源能力声明，直接探测"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "只测试此来源"
+      },
+      {
+        "name": "symbol",
+        "type": "string",
+        "default": "",
+        "usage": "指数 sh000001 或 sz399106（必填）"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data lhb",
+    "legacy": true,
+    "short": "Dragon-tiger list summary, cross flows, rank, and seats",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share code (required for seats)"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "trading day YYYY-MM-DD"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows in rank or cross view (default 50, max 100)"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {summary|cross|rank|seats}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data lhb cross",
+    "short": "Compare the same seats' buy and sell flows across stocks",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share code (required for seats)"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "trading day YYYY-MM-DD"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows in rank or cross view (default 50, max 100)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data lhb rank",
+    "short": "Show the full ranked dragon-tiger stock list for the day",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share code (required for seats)"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "trading day YYYY-MM-DD"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows in rank or cross view (default 50, max 100)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data lhb seats",
+    "short": "Show buy and sell seats for one stock (requires --code)",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share code (required for seats)"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "trading day YYYY-MM-DD"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows in rank or cross view (default 50, max 100)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data lhb summary",
+    "short": "Summarize dragon-tiger institutional and hot-money flows",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share code (required for seats)"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "trading day YYYY-MM-DD"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows in rank or cross view (default 50, max 100)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data market",
+    "short": "Market state, rank, sparks, and anomaly process"
+  },
+  {
+    "path": "guanlan-data market anomaly",
+    "short": "Single-stock seal/open process or board resonance",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share securities code"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "trading day YYYY-MM-DD"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "board resonance entries per list (default 20, max 50)"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {stock|board_resonance}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data market rank",
+    "short": "Whole-market latest rank",
+    "flags": [
+      {
+        "name": "asc",
+        "type": "bool",
+        "default": "false",
+        "usage": "sort ascending"
+      },
+      {
+        "name": "board",
+        "type": "string",
+        "default": "",
+        "usage": "board filter; repeat for each board"
+      },
+      {
+        "name": "exclude-st",
+        "type": "bool",
+        "default": "false",
+        "usage": "exclude ST rows"
+      },
+      {
+        "name": "field",
+        "type": "string",
+        "default": "",
+        "usage": "sort field (default change_pct)"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "maximum rows, 1 to 100 (default 100)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data market sparks",
+    "short": "Current trading-day minute sparks",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "instrument code; repeat per instrument (max 40)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data market state",
+    "short": "Market distribution, indices, volume process, positions, history",
+    "flags": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "inclusive cutoff YYYY-MM-DD for history or background"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "0",
+        "usage": "trading days for history (default 20) or background (default 15, max 30)"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --date",
+        "hidden": true
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {full|state|process|positions|history|background}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data market-rank",
+    "hidden": true,
+    "legacy": true,
+    "short": "Whole-market latest rank",
+    "flags": [
+      {
+        "name": "asc",
+        "type": "bool",
+        "default": "false",
+        "usage": "sort ascending"
+      },
+      {
+        "name": "board",
+        "type": "string",
+        "default": "",
+        "usage": "board filter; repeat for each board"
+      },
+      {
+        "name": "exclude-st",
+        "type": "bool",
+        "default": "false",
+        "usage": "exclude ST rows"
+      },
+      {
+        "name": "field",
+        "type": "string",
+        "default": "",
+        "usage": "sort field (default change_pct)"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "maximum rows, 1 to 100 (default 100)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data market-state",
+    "hidden": true,
+    "legacy": true,
+    "short": "Market distribution, indices, volume process, positions, history",
+    "flags": [
+      {
+        "name": "days",
+        "type": "int",
+        "default": "0",
+        "usage": "trading days for history (default 20) or background (default 15, max 30)"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "inclusive cutoff YYYY-MM-DD for history or background"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {full|state|process|positions|history|background}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data mcp",
+    "short": "Serve the read-only data tools over MCP stdio",
+    "flags": [
+      {
+        "name": "store-write",
+        "type": "bool",
+        "default": "false",
+        "usage": "allow MCP to persist market data"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data mcp serve",
+    "short": "Serve the read-only data tools over MCP stdio"
+  },
+  {
+    "path": "guanlan-data minute-sparks",
+    "hidden": true,
+    "legacy": true,
+    "short": "Current trading-day minute sparks",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "instrument code; repeat per instrument (max 40)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data news",
+    "short": "Telegraph and policy news archives"
+  },
+  {
+    "path": "guanlan-data news policy",
+    "short": "Archived policy news titles",
+    "flags": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "default": "",
+        "usage": "the next_cursor from the preceding page"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --to",
+        "hidden": true
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "keyword",
+        "type": "string",
+        "default": "",
+        "usage": "title substring"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "page size 1 to 50 (default 30)"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "exact archived source"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data news telegraph",
+    "short": "Archived telegraph search",
+    "flags": [
+      {
+        "name": "article-id",
+        "type": "strings",
+        "default": "",
+        "usage": "CLS article_id / source_id values; repeat or separate with commas"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai calendar date YYYY-MM-DD"
+      },
+      {
+        "name": "keyword",
+        "type": "string",
+        "default": "",
+        "usage": "literal substring matched against title or content"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows returned, 1 to 50 (default 20)"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "exact archived source name"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data policy-news-archive",
+    "hidden": true,
+    "legacy": true,
+    "short": "Archived policy news titles",
+    "flags": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "default": "",
+        "usage": "the next_cursor from the preceding page"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --start-date",
+        "hidden": true
+      },
+      {
+        "name": "keyword",
+        "type": "string",
+        "default": "",
+        "usage": "title substring"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "page size 1 to 50 (default 30)"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "exact archived source"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --end-date",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data pool",
+    "short": "Four-pool archived snapshots"
+  },
+  {
+    "path": "guanlan-data pool snapshot",
+    "short": "Archived four-pool projections",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "details for this A-share securities code"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "archived trading day YYYY-MM-DD"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "0",
+        "usage": "trading days for ladder or theme_series (default 10, max 15)"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows for paths view (default 30, max 80)"
+      },
+      {
+        "name": "pool",
+        "type": "string",
+        "default": "",
+        "usage": "details for one pool: zt, zb, dt or yzt"
+      },
+      {
+        "name": "preset",
+        "type": "string",
+        "default": "",
+        "usage": "preset name for screen view"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {full|summary|structure|by_theme|theme_series|ladder|paths|screen}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data pool-snapshot",
+    "hidden": true,
+    "legacy": true,
+    "short": "Archived four-pool projections",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "details for this A-share securities code"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "archived trading day YYYY-MM-DD"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "0",
+        "usage": "trading days for ladder or theme_series (default 10, max 15)"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows for paths view (default 30, max 80)"
+      },
+      {
+        "name": "pool",
+        "type": "string",
+        "default": "",
+        "usage": "details for one pool: zt, zb, dt or yzt"
+      },
+      {
+        "name": "preset",
+        "type": "string",
+        "default": "",
+        "usage": "preset name for screen view"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {full|summary|structure|by_theme|theme_series|ladder|paths|screen}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data pools-probe",
+    "hidden": true,
+    "legacy": true,
+    "short": "Probe online four-pool providers directly without writing to SQLite",
+    "flags": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "交易日 YYYY-MM-DD 或 YYYYMMDD（必填）"
+      },
+      {
+        "name": "force",
+        "type": "bool",
+        "default": "false",
+        "usage": "能力声明不支持（超出历史深度）也照样请求"
+      },
+      {
+        "name": "list-days",
+        "type": "int",
+        "default": "0",
+        "usage": "以 --date 为终点往前 N 个交易日，逐日对比盘后包算出的涨停/炸板/跌停名单与同花顺三池"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "只测一个来源：eastmoney-push2ex / ths-datacenter（默认全部）"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data probe",
+    "short": "Per-source online probes (no writes)"
+  },
+  {
+    "path": "guanlan-data probe breadth",
+    "short": "Probe online breadth provider directly without writing to SQLite",
+    "flags": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "交易日 YYYY-MM-DD（必填）"
+      },
+      {
+        "name": "force",
+        "type": "bool",
+        "default": "false",
+        "usage": "忽略来源能力声明，直接探测"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "只测试此来源"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data probe index",
+    "short": "Probe online index daily provider directly without writing to SQLite",
+    "flags": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "交易日 YYYY-MM-DD（必填）"
+      },
+      {
+        "name": "force",
+        "type": "bool",
+        "default": "false",
+        "usage": "忽略来源能力声明，直接探测"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "只测试此来源"
+      },
+      {
+        "name": "symbol",
+        "type": "string",
+        "default": "",
+        "usage": "指数 sh000001 或 sz399106（必填）"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data probe pools",
+    "short": "Probe online four-pool providers directly without writing to SQLite",
+    "flags": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "交易日 YYYY-MM-DD 或 YYYYMMDD（必填）"
+      },
+      {
+        "name": "force",
+        "type": "bool",
+        "default": "false",
+        "usage": "能力声明不支持（超出历史深度）也照样请求"
+      },
+      {
+        "name": "list-days",
+        "type": "int",
+        "default": "0",
+        "usage": "以 --date 为终点往前 N 个交易日，逐日对比盘后包算出的涨停/炸板/跌停名单与同花顺三池"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "只测一个来源：eastmoney-push2ex / ths-datacenter（默认全部）"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data review",
+    "short": "Offline review packages"
+  },
+  {
+    "path": "guanlan-data review catalysts",
+    "short": "Recent catalyst events for a stock set",
+    "flags": [
+      {
+        "name": "anchors",
+        "type": "strings",
+        "default": "",
+        "usage": "anchor dates YYYY-MM-DD"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "stock codes; repeat or separate with commas"
+      },
+      {
+        "name": "codes",
+        "type": "strings",
+        "default": "",
+        "usage": "alias for --code",
+        "hidden": true
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "local archive cutoff YYYY-MM-DD"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "7",
+        "usage": "calendar days of catalysts"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "default": "",
+        "usage": "watchlist group name"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data review cost-matrix",
+    "short": "Multi-stock anchor cost matrix",
+    "flags": [
+      {
+        "name": "anchors",
+        "type": "strings",
+        "default": "",
+        "usage": "anchor dates YYYY-MM-DD"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "stock codes; repeat or separate with commas"
+      },
+      {
+        "name": "codes",
+        "type": "strings",
+        "default": "",
+        "usage": "alias for --code",
+        "hidden": true
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "local archive cutoff YYYY-MM-DD"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "7",
+        "usage": "calendar days of catalysts"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "default": "",
+        "usage": "watchlist group name"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data review market",
+    "short": "Offline market review with fixed cohorts, cross-day tracking, and read-only SQL",
+    "flags": [
+      {
+        "name": "anchor",
+        "type": "string",
+        "default": "",
+        "usage": "freeze membership and level here (YYYY-MM-DD)"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "A-share codes; repeat or separate with commas"
+      },
+      {
+        "name": "codes",
+        "type": "strings",
+        "default": "",
+        "usage": "alias for --code",
+        "hidden": true
+      },
+      {
+        "name": "codes-file",
+        "type": "string",
+        "default": "",
+        "usage": "UTF-8 code list file or - for stdin"
+      },
+      {
+        "name": "control",
+        "type": "string",
+        "default": "",
+        "usage": "compare: comma-separated venue,ret5,vol20,amount20 fixed on anchor"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai close cutoff YYYY-MM-DD (required)"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "5",
+        "usage": "visible sessions, extended back to anchor if needed (1..550)"
+      },
+      {
+        "name": "detail",
+        "type": "string",
+        "default": "summary",
+        "usage": "payload budget: summary keeps whole rows within 24KB (default unless --limit 0 or csv); full returns every row {summary|full}"
+      },
+      {
+        "name": "due",
+        "type": "string",
+        "default": "",
+        "usage": "exact later trading date YYYY-MM-DD"
+      },
+      {
+        "name": "expect",
+        "type": "string",
+        "default": "",
+        "usage": "one-row SELECT returning result (1,0,NULL); optional expected_n, valid_n, min_coverage columns gate coverage"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "default": "",
+        "usage": "current watchlist group (not historical membership)"
+      },
+      {
+        "name": "layer",
+        "type": "string",
+        "default": "",
+        "usage": "judgment layer recorded with --save {market|group|trade}"
+      },
+      {
+        "name": "level",
+        "type": "string",
+        "default": "",
+        "usage": "reference price level {close|vwap|high|low|prev_high|prev_low}"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "100",
+        "usage": "maximum displayed rows, 0 returns all"
+      },
+      {
+        "name": "load",
+        "type": "string",
+        "default": "",
+        "usage": "read a record or --save - JSON packet from a file or - (stdin)"
+      },
+      {
+        "name": "metric",
+        "type": "string",
+        "default": "",
+        "usage": "matched comparison metric {ret|gap|body|vwap_gap|above|up|over_high|under_low|amount_delta}"
+      },
+      {
+        "name": "min-cell",
+        "type": "int",
+        "default": "5",
+        "usage": "minimum observations per side per stratum"
+      },
+      {
+        "name": "neighbors",
+        "type": "int",
+        "default": "30",
+        "usage": "historical neighbors per center for peers (use --days 61)"
+      },
+      {
+        "name": "offline",
+        "type": "bool",
+        "default": "false",
+        "usage": "read only finalized local market archives"
+      },
+      {
+        "name": "parent",
+        "type": "string",
+        "default": "",
+        "usage": "digest of the earlier record this one keeps, revises or overturns"
+      },
+      {
+        "name": "pick",
+        "type": "string",
+        "default": "",
+        "usage": "anchor-only SELECT returning code and optionally cohort and level"
+      },
+      {
+        "name": "pool",
+        "type": "string",
+        "default": "",
+        "usage": "frozen anchor pool {zt|zb|dt|yzt}"
+      },
+      {
+        "name": "reference",
+        "type": "string",
+        "default": "",
+        "usage": "dated comparison forecast, source and horizon"
+      },
+      {
+        "name": "revision",
+        "type": "string",
+        "default": "",
+        "usage": "relation to --parent {keep|revise|overturn}"
+      },
+      {
+        "name": "save",
+        "type": "string",
+        "default": "",
+        "usage": "create a new JSON record, or - to return data.process.record without writing"
+      },
+      {
+        "name": "scope-mode",
+        "type": "string",
+        "default": "",
+        "usage": "sample semantics; default by view, never changed by --save {daily_market|lookback_from_cutoff|fixed_forward}"
+      },
+      {
+        "name": "sql",
+        "type": "string",
+        "default": "",
+        "usage": "read-only SQLite SELECT over daily, latest, members, selected, track, sessions"
+      },
+      {
+        "name": "sql-file",
+        "type": "string",
+        "default": "",
+        "usage": "UTF-8 SQL file or - for stdin"
+      },
+      {
+        "name": "stance",
+        "type": "string",
+        "default": "",
+        "usage": "forecast stance relative to reference {aligned|opposed|unclear}"
+      },
+      {
+        "name": "thesis",
+        "type": "string",
+        "default": "",
+        "usage": "reason, expectation and invalidation conditions"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "projection view {summary|inspect|rows|compare|track|groups|relative|reactions|decisions|peers|regime|feedback|panorama|schema}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screen",
+    "short": "Screener catalog, indicators, draft, scan, study"
+  },
+  {
+    "path": "guanlan-data screen catalog",
+    "short": "Screener fields, formulas, and pattern blocks",
+    "flags": [
+      {
+        "name": "domain",
+        "type": "string",
+        "default": "",
+        "usage": "optional domain filter"
+      },
+      {
+        "name": "no-blocks",
+        "type": "bool",
+        "default": "false",
+        "usage": "omit parameterized pattern blocks"
+      },
+      {
+        "name": "ready-only",
+        "type": "bool",
+        "default": "false",
+        "usage": "only return ready fields"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screen draft",
+    "short": "Validate and compile a ScreenSpec draft",
+    "flags": [
+      {
+        "name": "spec-file",
+        "type": "string",
+        "default": "",
+        "usage": "read a ScreenSpec from a JSON file"
+      },
+      {
+        "name": "spec-json",
+        "type": "string",
+        "default": "",
+        "usage": "structured ScreenSpec as JSON text"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screen indicators",
+    "short": "Saved custom indicator definitions",
+    "flags": [
+      {
+        "name": "indicator-id",
+        "type": "string",
+        "default": "",
+        "usage": "optional built-in or custom indicator ID/abbr"
+      },
+      {
+        "name": "indicators-file",
+        "type": "string",
+        "default": "",
+        "usage": "optional path to custom-indicators.json"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screen scan",
+    "short": "Whole-market or pool condition screening",
+    "flags": [
+      {
+        "name": "board",
+        "type": "string",
+        "default": "",
+        "usage": "optional board filter"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "security codes; repeat or separate with commas"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "optional target trading day YYYY-MM-DD"
+      },
+      {
+        "name": "exclude-board",
+        "type": "strings",
+        "default": "",
+        "usage": "exclude boards; repeat or separate with commas"
+      },
+      {
+        "name": "exclude-new-days",
+        "type": "int",
+        "default": "0",
+        "usage": "exclude stocks listed for fewer calendar days"
+      },
+      {
+        "name": "exclude-st",
+        "type": "bool",
+        "default": "false",
+        "usage": "exclude ST stocks"
+      },
+      {
+        "name": "exclude-suspended",
+        "type": "bool",
+        "default": "false",
+        "usage": "exclude suspended stocks"
+      },
+      {
+        "name": "expr",
+        "type": "string",
+        "default": "",
+        "usage": "whitelist time-series expression; repeat up to 8 times"
+      },
+      {
+        "name": "group-by",
+        "type": "string",
+        "default": "",
+        "usage": "aggregate by industry, board, board_count, board_type or reason"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max returned hits (1 to 200, default 50)"
+      },
+      {
+        "name": "sort-by",
+        "type": "string",
+        "default": "",
+        "usage": "sort by a catalog field, code or name"
+      },
+      {
+        "name": "sort-dir",
+        "type": "string",
+        "default": "",
+        "usage": "sort direction: asc or desc"
+      },
+      {
+        "name": "sort-expr",
+        "type": "string",
+        "default": "",
+        "usage": "sort by a whitelist numeric expression"
+      },
+      {
+        "name": "spec-file",
+        "type": "string",
+        "default": "",
+        "usage": "read a ScreenSpec from a JSON file"
+      },
+      {
+        "name": "spec-json",
+        "type": "string",
+        "default": "",
+        "usage": "structured ScreenSpec as JSON text"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screen study",
+    "short": "Historical screening rule event study",
+    "flags": [
+      {
+        "name": "board",
+        "type": "string",
+        "default": "",
+        "usage": "optional board filter"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "security codes; repeat or separate with commas"
+      },
+      {
+        "name": "cooldown-days",
+        "type": "int",
+        "default": "0",
+        "usage": "per-stock cooldown trading days (default 10)"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --to",
+        "hidden": true
+      },
+      {
+        "name": "exclude-board",
+        "type": "strings",
+        "default": "",
+        "usage": "exclude boards; repeat or separate with commas"
+      },
+      {
+        "name": "exclude-st",
+        "type": "bool",
+        "default": "false",
+        "usage": "exclude ST stocks on signal date"
+      },
+      {
+        "name": "expr",
+        "type": "string",
+        "default": "",
+        "usage": "whitelist time-series expression; repeat up to 8 times"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "horizons",
+        "type": "string",
+        "default": "",
+        "usage": "comma-separated holding horizons in trading days (default 1,3,5,10,20)"
+      },
+      {
+        "name": "lookback-days",
+        "type": "int",
+        "default": "0",
+        "usage": "trading days to load from local TDX archive (default 120)"
+      },
+      {
+        "name": "max-hits",
+        "type": "int",
+        "default": "0",
+        "usage": "max hit sample rows returned (default 50, max 200)"
+      },
+      {
+        "name": "spec-file",
+        "type": "string",
+        "default": "",
+        "usage": "read a ScreenSpec from a JSON file"
+      },
+      {
+        "name": "spec-json",
+        "type": "string",
+        "default": "",
+        "usage": "structured ScreenSpec as JSON text"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screener-catalog",
+    "hidden": true,
+    "legacy": true,
+    "short": "Screener fields, formulas, and pattern blocks",
+    "flags": [
+      {
+        "name": "domain",
+        "type": "string",
+        "default": "",
+        "usage": "optional domain filter"
+      },
+      {
+        "name": "no-blocks",
+        "type": "bool",
+        "default": "false",
+        "usage": "omit parameterized pattern blocks"
+      },
+      {
+        "name": "ready-only",
+        "type": "bool",
+        "default": "false",
+        "usage": "only return ready fields"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screener-draft",
+    "hidden": true,
+    "legacy": true,
+    "short": "Validate and compile a ScreenSpec draft",
+    "flags": [
+      {
+        "name": "spec-file",
+        "type": "string",
+        "default": "",
+        "usage": "read a ScreenSpec from a JSON file"
+      },
+      {
+        "name": "spec-json",
+        "type": "string",
+        "default": "",
+        "usage": "structured ScreenSpec as JSON text"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screener-indicators",
+    "hidden": true,
+    "legacy": true,
+    "short": "Saved custom indicator definitions",
+    "flags": [
+      {
+        "name": "indicator-id",
+        "type": "string",
+        "default": "",
+        "usage": "optional built-in or custom indicator ID/abbr"
+      },
+      {
+        "name": "indicators-file",
+        "type": "string",
+        "default": "",
+        "usage": "optional path to custom-indicators.json"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data screener-study",
+    "hidden": true,
+    "legacy": true,
+    "short": "Historical screening rule event study",
+    "flags": [
+      {
+        "name": "board",
+        "type": "string",
+        "default": "",
+        "usage": "optional board filter"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "security codes; repeat or separate with commas"
+      },
+      {
+        "name": "cooldown-days",
+        "type": "int",
+        "default": "0",
+        "usage": "per-stock cooldown trading days (default 10)"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "exclude-board",
+        "type": "strings",
+        "default": "",
+        "usage": "exclude boards; repeat or separate with commas"
+      },
+      {
+        "name": "exclude-st",
+        "type": "bool",
+        "default": "false",
+        "usage": "exclude ST stocks on signal date"
+      },
+      {
+        "name": "expr",
+        "type": "string",
+        "default": "",
+        "usage": "whitelist time-series expression; repeat up to 8 times"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --start-date",
+        "hidden": true
+      },
+      {
+        "name": "horizons",
+        "type": "string",
+        "default": "",
+        "usage": "comma-separated holding horizons in trading days (default 1,3,5,10,20)"
+      },
+      {
+        "name": "lookback-days",
+        "type": "int",
+        "default": "0",
+        "usage": "trading days to load from local TDX archive (default 120)"
+      },
+      {
+        "name": "max-hits",
+        "type": "int",
+        "default": "0",
+        "usage": "max hit sample rows returned (default 50, max 200)"
+      },
+      {
+        "name": "spec-file",
+        "type": "string",
+        "default": "",
+        "usage": "read a ScreenSpec from a JSON file"
+      },
+      {
+        "name": "spec-json",
+        "type": "string",
+        "default": "",
+        "usage": "structured ScreenSpec as JSON text"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --end-date",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data security-search",
+    "hidden": true,
+    "legacy": true,
+    "short": "Security search (online A-share list and built-in indices)",
+    "flags": [
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "return up to N matches (1 to 50, default 20)"
+      },
+      {
+        "name": "online-etf",
+        "type": "bool",
+        "default": "false",
+        "usage": "permit a read-only Eastmoney ETF fallback"
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "default": "",
+        "usage": "name, code fragment, or explicit exchange code"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock",
+    "short": "Security search, quote, bars, fundamentals, notices, reports, evidence"
+  },
+  {
+    "path": "guanlan-data stock bars",
+    "short": "Daily bars for stocks and indices (--adjust none|qfq|hfq)",
+    "flags": [
+      {
+        "name": "adjust",
+        "type": "string",
+        "default": "",
+        "usage": "price adjustment (default none) {none|qfq|hfq}"
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "A-share stock or exchange-qualified index code"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --to",
+        "hidden": true
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "maximum trading days (default 60, max 260)"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock evidence",
+    "short": "Search notices/reports and page through PDF text",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "exact A-share stock code for search"
+      },
+      {
+        "name": "document-id",
+        "type": "string",
+        "default": "",
+        "usage": "read a document from a previous search"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --to",
+        "hidden": true
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "page",
+        "type": "int",
+        "default": "0",
+        "usage": "document page number"
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "default": "",
+        "usage": "literal search term"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock fundamentals",
+    "short": "Company, financials, key notices, and expectations",
+    "flags": [
+      {
+        "name": "as-of",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --date",
+        "hidden": true
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "exact A-share stock code"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai publication date YYYY-MM-DD"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai publication date YYYY-MM-DD"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock notices",
+    "short": "Eastmoney notice list for one stock",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai, Shenzhen or Beijing security code"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "rows per page, 1 to 10 (default 10)"
+      },
+      {
+        "name": "page",
+        "type": "int",
+        "default": "0",
+        "usage": "page starting at 1 (default 1)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock quote",
+    "short": "Explicit Shanghai/Shenzhen/Beijing quote",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "exact security code with market"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {quote|context}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock reports",
+    "short": "Eastmoney research report list for one stock",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai, Shenzhen or Beijing security code"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "0",
+        "usage": "inclusive Shanghai calendar days, 1 to 365"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --to",
+        "hidden": true
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "rows per page, 1 to 10 (default 10)"
+      },
+      {
+        "name": "page",
+        "type": "int",
+        "default": "0",
+        "usage": "page starting at 1 (default 1)"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --from",
+        "hidden": true
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock search",
+    "short": "Security search (online A-share list and built-in indices)",
+    "flags": [
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "return up to N matches (1 to 50, default 20)"
+      },
+      {
+        "name": "online-etf",
+        "type": "bool",
+        "default": "false",
+        "usage": "permit a read-only Eastmoney ETF fallback"
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "default": "",
+        "usage": "name, code fragment, or explicit exchange code"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock-evidence-search",
+    "hidden": true,
+    "legacy": true,
+    "short": "Search notices/reports and page through PDF text",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "exact A-share stock code for search"
+      },
+      {
+        "name": "document-id",
+        "type": "string",
+        "default": "",
+        "usage": "read a document from a previous search"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --start-date",
+        "hidden": true
+      },
+      {
+        "name": "page",
+        "type": "int",
+        "default": "0",
+        "usage": "document page number"
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "default": "",
+        "usage": "literal search term"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --end-date",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock-fundamentals",
+    "hidden": true,
+    "legacy": true,
+    "short": "Company, financials, key notices, and expectations",
+    "flags": [
+      {
+        "name": "as-of",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai publication date YYYY-MM-DD"
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "exact A-share stock code"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai publication date YYYY-MM-DD"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock-notices",
+    "hidden": true,
+    "legacy": true,
+    "short": "Eastmoney notice list for one stock",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai, Shenzhen or Beijing security code"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "rows per page, 1 to 10 (default 10)"
+      },
+      {
+        "name": "page",
+        "type": "int",
+        "default": "0",
+        "usage": "page starting at 1 (default 1)"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock-quote",
+    "hidden": true,
+    "legacy": true,
+    "short": "Explicit Shanghai/Shenzhen/Beijing quote",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "exact security code with market"
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "default": "",
+        "usage": "view {quote|context}"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock-research-reports",
+    "hidden": true,
+    "legacy": true,
+    "short": "Eastmoney research report list for one stock",
+    "flags": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai, Shenzhen or Beijing security code"
+      },
+      {
+        "name": "days",
+        "type": "int",
+        "default": "0",
+        "usage": "inclusive Shanghai calendar days, 1 to 365"
+      },
+      {
+        "name": "end-date",
+        "type": "string",
+        "default": "",
+        "usage": "last Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --start-date",
+        "hidden": true
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "rows per page, 1 to 10 (default 10)"
+      },
+      {
+        "name": "page",
+        "type": "int",
+        "default": "0",
+        "usage": "page starting at 1 (default 1)"
+      },
+      {
+        "name": "start-date",
+        "type": "string",
+        "default": "",
+        "usage": "first Shanghai date YYYY-MM-DD (inclusive)"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "default": "",
+        "usage": "alias for --end-date",
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data stock-screener",
+    "hidden": true,
+    "legacy": true,
+    "short": "Whole-market or pool condition screening",
+    "flags": [
+      {
+        "name": "board",
+        "type": "string",
+        "default": "",
+        "usage": "optional board filter"
+      },
+      {
+        "name": "code",
+        "type": "strings",
+        "default": "",
+        "usage": "security codes; repeat or separate with commas"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "optional target trading day YYYY-MM-DD"
+      },
+      {
+        "name": "exclude-board",
+        "type": "strings",
+        "default": "",
+        "usage": "exclude boards; repeat or separate with commas"
+      },
+      {
+        "name": "exclude-new-days",
+        "type": "int",
+        "default": "0",
+        "usage": "exclude stocks listed for fewer calendar days"
+      },
+      {
+        "name": "exclude-st",
+        "type": "bool",
+        "default": "false",
+        "usage": "exclude ST stocks"
+      },
+      {
+        "name": "exclude-suspended",
+        "type": "bool",
+        "default": "false",
+        "usage": "exclude suspended stocks"
+      },
+      {
+        "name": "expr",
+        "type": "string",
+        "default": "",
+        "usage": "whitelist time-series expression; repeat up to 8 times"
+      },
+      {
+        "name": "group-by",
+        "type": "string",
+        "default": "",
+        "usage": "aggregate by industry, board, board_count, board_type or reason"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max returned hits (1 to 200, default 50)"
+      },
+      {
+        "name": "sort-by",
+        "type": "string",
+        "default": "",
+        "usage": "sort by a catalog field, code or name"
+      },
+      {
+        "name": "sort-dir",
+        "type": "string",
+        "default": "",
+        "usage": "sort direction: asc or desc"
+      },
+      {
+        "name": "sort-expr",
+        "type": "string",
+        "default": "",
+        "usage": "sort by a whitelist numeric expression"
+      },
+      {
+        "name": "spec-file",
+        "type": "string",
+        "default": "",
+        "usage": "read a ScreenSpec from a JSON file"
+      },
+      {
+        "name": "spec-json",
+        "type": "string",
+        "default": "",
+        "usage": "structured ScreenSpec as JSON text"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data telegraph",
+    "hidden": true,
+    "legacy": true,
+    "short": "Archived telegraph search",
+    "flags": [
+      {
+        "name": "article-id",
+        "type": "strings",
+        "default": "",
+        "usage": "CLS article_id / source_id values; repeat or separate with commas"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "",
+        "usage": "Shanghai calendar date YYYY-MM-DD"
+      },
+      {
+        "name": "keyword",
+        "type": "string",
+        "default": "",
+        "usage": "literal substring matched against title or content"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": "0",
+        "usage": "max rows returned, 1 to 50 (default 20)"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "default": "",
+        "usage": "exact archived source name"
+      }
+    ]
+  },
+  {
+    "path": "guanlan-data version",
+    "short": "Print build version, commit, and protocol baseline"
+  }
+]

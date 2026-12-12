@@ -1,0 +1,15 @@
+anyio==4.16.0
+certifi==2026.10.23
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.20
+numpy==2.4.6
+pandas==3.0.6
+pyarrow==26.0.0
+python-dateutil==3.0.0
+six==1.17.0
+tickflow==0.1.26
+typing_extensions==4.16.0
+tzdata==2026.5
+zstandard==0.25.0

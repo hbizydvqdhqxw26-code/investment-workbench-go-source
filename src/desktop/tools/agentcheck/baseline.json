@@ -1,0 +1,282 @@
+{
+  "counts": {
+    "DOC1": {
+      "docs/requirements/工作台.md": 72,
+      "docs/requirements/研判.md": 1,
+      "docs/工作台口径契约.md": 2
+    },
+    "DS1": {
+      "src/marketdata/capability/historical_snapshot.go": 1
+    },
+    "DS2": {
+      "src/desktop/backend/data/ai_assistant_api.go": 1,
+      "src/desktop/backend/data/bk_fund_flow_api.go": 2,
+      "src/desktop/backend/data/eastmoney_kline_api.go": 3,
+      "src/desktop/backend/data/eastmoney_kline_chromedp.go": 1,
+      "src/desktop/backend/data/f10_data_api.go": 11,
+      "src/desktop/backend/data/fund_data_api.go": 12,
+      "src/desktop/backend/data/fund_kline_api.go": 1,
+      "src/desktop/backend/data/futures_position_api.go": 4,
+      "src/desktop/backend/data/gov_policy_lib_api.go": 1,
+      "src/desktop/backend/data/intraday_pulse_api.go": 1,
+      "src/desktop/backend/data/intraday_sample.go": 1,
+      "src/desktop/backend/data/lhb_seat_api.go": 1,
+      "src/desktop/backend/data/markdown_to_image.go": 3,
+      "src/desktop/backend/data/market_news_api.go": 16,
+      "src/desktop/backend/data/online_metrics_api.go": 8,
+      "src/desktop/backend/data/screener_store.go": 3,
+      "src/desktop/backend/data/search_stock_api.go": 3,
+      "src/desktop/backend/data/sina_kline_api.go": 4,
+      "src/desktop/backend/data/stock_data_api.go": 10,
+      "src/desktop/backend/data/wallstreetcn_api.go": 4,
+      "src/desktop/backend/data/watchlist_batch.go": 1,
+      "src/desktop/backend/data/xueqiu_chromedp.go": 1,
+      "src/marketdata/capability/clock.go": 1,
+      "src/marketdata/market/bk_constituents_api.go": 3,
+      "src/marketdata/market/bk_constituents_quotes.go": 1,
+      "src/marketdata/market/board_cache.go": 2,
+      "src/marketdata/market/eastmoney_disclosures.go": 1,
+      "src/marketdata/market/egress/route_windows.go": 1,
+      "src/marketdata/market/holiday_cache.go": 4,
+      "src/marketdata/market/security_quotes.go": 2,
+      "src/marketdata/market/tdx/connect.go": 2,
+      "src/marketdata/market/tdx/route_windows.go": 1,
+      "src/marketdata/market/trading_calendar.go": 3
+    },
+    "DS3": {
+      "src/desktop/backend/data/ai_config_view.go": 1,
+      "src/desktop/backend/data/bk_fund_flow_api.go": 1,
+      "src/desktop/backend/data/cls_market_api.go": 1,
+      "src/desktop/backend/data/download_progress.go": 1,
+      "src/desktop/backend/data/eastmoney_kline_api.go": 5,
+      "src/desktop/backend/data/eastmoney_kline_chromedp.go": 4,
+      "src/desktop/backend/data/fund_data_api.go": 1,
+      "src/desktop/backend/data/futures_position_api.go": 1,
+      "src/desktop/backend/data/gov_policy_lib_api.go": 2,
+      "src/desktop/backend/data/httpclient.go": 3,
+      "src/desktop/backend/data/korea_stock_api.go": 1,
+      "src/desktop/backend/data/markdown_to_image.go": 3,
+      "src/desktop/backend/data/market_news_api.go": 8,
+      "src/desktop/backend/data/market_provider_keys.go": 1,
+      "src/desktop/backend/data/online_metrics_api.go": 7,
+      "src/desktop/backend/data/policy_news_api.go": 1,
+      "src/desktop/backend/data/proxy_acceleration.go": 1,
+      "src/desktop/backend/data/screener_engine.go": 2,
+      "src/desktop/backend/data/sina_kline_api.go": 4,
+      "src/desktop/backend/data/stock_data_api.go": 3,
+      "src/desktop/backend/data/tdx_icfqs_api.go": 1,
+      "src/desktop/backend/data/wallstreetcn_api.go": 4,
+      "src/desktop/backend/data/xueqiu_chromedp.go": 4,
+      "src/marketdata/capability/prev_metric.go": 1,
+      "src/marketdata/capability/stock_evidence.go": 1,
+      "src/marketdata/capability/stock_fundamentals.go": 1,
+      "src/marketdata/market/bk_constituents_api.go": 2,
+      "src/marketdata/market/board_rank_api.go": 2,
+      "src/marketdata/market/board_series.go": 4,
+      "src/marketdata/market/eastmoney_disclosures.go": 1,
+      "src/marketdata/market/egress/egress.go": 8,
+      "src/marketdata/market/futures_daily.go": 1,
+      "src/marketdata/market/market_collection.go": 2,
+      "src/marketdata/market/market_snapshot_api.go": 5,
+      "src/marketdata/market/security_quotes.go": 1,
+      "src/marketdata/market/source_helpers.go": 2,
+      "src/marketdata/market/stock_evidence.go": 2,
+      "src/marketdata/market/tdx/connect.go": 2,
+      "src/marketdata/market/tencent_daily.go": 1,
+      "src/marketdata/market/tencent_minute.go": 1,
+      "src/marketdata/market/trading_calendar.go": 1
+    },
+    "DS5": {
+      "src/marketdata/market/breadth_close.go": 1,
+      "src/marketdata/market/market_collection.go": 1,
+      "src/marketdata/market/market_quotes.go": 1,
+      "src/marketdata/market/market_snapshot_api.go": 1
+    },
+    "DS7": {
+      "src/desktop/backend/chat/external_mcp.go": 1,
+      "src/desktop/backend/chat/model.go": 1,
+      "src/desktop/backend/data/cls_market_api.go": 1,
+      "src/desktop/backend/data/eastmoney_kline_api.go": 1,
+      "src/desktop/backend/data/httpclient.go": 7,
+      "src/desktop/backend/data/wallstreetcn_api.go": 1,
+      "src/marketdata/market/egress/egress.go": 1,
+      "src/marketdata/market/egress/tdx_archive_other.go": 2,
+      "src/marketdata/market/egress/tdx_archive_windows.go": 5,
+      "src/marketdata/market/holiday_cache.go": 1,
+      "src/marketdata/market/source_helpers.go": 2
+    },
+    "F1-TZ": {
+      "src/desktop/app.go": 1,
+      "src/desktop/app_common.go": 2,
+      "src/desktop/backend/data/judgment_api.go": 1,
+      "src/marketdata/contract/asof.go": 1,
+      "src/marketdata/market/market_snapshot_api.go": 1
+    },
+    "F11-SUSP": {
+      "src/marketdata/capability/security_quote.go": 1
+    }
+  },
+  "sets": {
+    "DEAD1": [
+      "src/desktop/backend/models/models.go#OldSettings.TableName"
+    ]
+  },
+  "accepted": [
+    {
+      "rule": "DOC1",
+      "file": "docs/ACP接入准备与Skill沉淀.md",
+      "reason": "DOC1 上线前已有的失效引用（旧架构 / 外部协议文档 / 已删工具），待随该文档更新时清理",
+      "count": 1
+    },
+    {
+      "rule": "DOC1",
+      "file": "docs/requirements/工作台.md",
+      "reason": "DOC1 上线前已有的失效引用（旧架构 / 外部协议文档 / 已删工具），待随该文档更新时清理",
+      "count": 72
+    },
+    {
+      "rule": "DOC1",
+      "file": "docs/requirements/研判.md",
+      "reason": "DOC1 上线前已有的失效引用（旧架构 / 外部协议文档 / 已删工具），待随该文档更新时清理",
+      "count": 1
+    },
+    {
+      "rule": "DOC1",
+      "file": "docs/工作台口径契约.md",
+      "reason": "DOC1 上线前已有的失效引用（旧架构 / 外部协议文档 / 已删工具），待随该文档更新时清理",
+      "count": 3
+    },
+    {
+      "rule": "DOC1",
+      "file": "docs/数据源索引/观澜/06-使用与未使用结论.md",
+      "reason": "DOC1 上线前已有的失效引用（旧架构 / 外部协议文档 / 已删工具），待随该文档更新时清理",
+      "count": 2
+    },
+    {
+      "rule": "DOC1",
+      "file": "src/desktop/frontend-react/README.md",
+      "reason": "DOC1 上线前已有的失效引用（旧架构 / 外部协议文档 / 已删工具），待随该文档更新时清理",
+      "count": 5
+    },
+    {
+      "rule": "DOC1",
+      "file": "src/research/README.md",
+      "reason": "DOC1 上线前已有的失效引用（旧架构 / 外部协议文档 / 已删工具），待随该文档更新时清理",
+      "count": 1
+    },
+    {
+      "rule": "DOC1",
+      "file": "docs/requirements/工作台.md",
+      "reason": "历史需求台账（含用户原话），引用的 tools/*.py 在外层工作区、backend/agent 是已被 eino 取代的旧包；改写会破坏台账，读时以当前代码为准",
+      "count": 72
+    },
+    {
+      "rule": "DOC1",
+      "file": "docs/requirements/研判.md",
+      "reason": "需求台账，tools/daily_production.py 属于外层工作区的研判产线，不在本仓库",
+      "count": 1
+    },
+    {
+      "rule": "DOC1",
+      "file": "docs/工作台口径契约.md",
+      "reason": "tools/workbench_view_convention.py 是外层工作区的视图约定检查脚本，不在本仓库",
+      "count": 2
+    },
+    {
+      "rule": "DOC1",
+      "file": "docs/ACP接入准备与Skill沉淀.md",
+      "reason": "tools/list 是 MCP 协议的方法名，不是文件路径",
+      "count": 1
+    },
+    {
+      "rule": "DS5",
+      "file": "src/marketdata/market/market_quotes.go",
+      "reason": "从 market_snapshot_api / market_overview_api 挪来（原 6 处拼接合成 quotesProblem 一处）：给人看的说明文字；状态本身在 QuotesState.Stale 与数据集信封里",
+      "count": 1
+    },
+    {
+      "rule": "F1-TZ",
+      "file": "*",
+      "reason": "P2 上线：6 处自建上海时区（根包、contract、data、market），时区真源下沉前先记账，只许减",
+      "count": 6
+    },
+    {
+      "rule": "F2-EX",
+      "file": "*",
+      "reason": "P2 上线：现存平行归一 / 分类实现（原 WHL1 归一条目 + C02 豁免的 backend/data + 前端两处），并入 contract 前先记账，只许减",
+      "count": 18
+    },
+    {
+      "rule": "F3-CS",
+      "file": "*",
+      "reason": "P2 上线：真源外的熔断器 / 限流器 / Transport 构造（含 P0 后仍在的 2 处 NewBreaker），收口到 market 前先记账，只许减",
+      "count": 9
+    },
+    {
+      "rule": "F11-SUSP",
+      "file": "src/marketdata/capability/security_quote.go",
+      "reason": "W3 initial F11 baseline: pre-existing call outside authorized edit whitelist; no allowlist expansion",
+      "count": 1
+    },
+    {
+      "rule": "DS2",
+      "file": "src/marketdata/market/egress/route_windows.go",
+      "reason": "从 data/market_route_windows.go 原样迁入：TUN 探测结果的 5 秒缓存计时，原用 resolve.SystemClock().Now()；egress 属 market 层，depguard 不许引 resolve，且这里是网卡状态缓存而非交易日判定",
+      "count": 1
+    },
+    {
+      "rule": "DS3",
+      "file": "src/marketdata/market/egress/egress.go",
+      "reason": "从 data/httpclient.go 原样迁入（data 同文件基线 11→3）：拨号/握手/保活与东财、TickFlow 限流间隔是出口线路参数，不是数据集预算或单源超时",
+      "count": 8
+    },
+    {
+      "rule": "DS7",
+      "file": "src/marketdata/market/egress/egress.go",
+      "reason": "从 data/httpclient.go 原样迁入：Windows 物理网卡回退客户端，只在出口内部使用",
+      "count": 1
+    },
+    {
+      "rule": "DS7",
+      "file": "src/marketdata/market/source_helpers.go",
+      "reason": "替代 data/httpclient.go 的 marketHTTPClient（data 同文件基线 9→7）：market 默认 JSON 读取经行情出口，不再靠 data init 注入",
+      "count": 2
+    },
+    {
+      "rule": "DS2",
+      "file": "src/marketdata/market/tdx/connect.go",
+      "reason": "从 data/tdx_kline_api.go 原样迁入 market/tdx：通达信主站拨测缓存的过期计时；market 层 depguard 不许引 resolve，且这里是网络可达性缓存而非交易日判定",
+      "count": 2
+    },
+    {
+      "rule": "DS2",
+      "file": "src/marketdata/market/tdx/route_windows.go",
+      "reason": "从 data/tdx_route_windows.go 迁入 market/tdx：拨测单个主站的 TCP 往返耗时（time.Since 起点），原用 resolve.SystemClock()；market 层不许引 resolve，且这是测延迟而非取当前时间",
+      "count": 1
+    },
+    {
+      "rule": "DS3",
+      "file": "src/marketdata/market/tdx/connect.go",
+      "reason": "从 data/tdx_kline_api.go 原样迁入：通达信 TCP 主站拨测的单站超时（3s）与可达性缓存时长（10min），属 TCP 连接选择而非 HTTP Provider，DatasetSpec.Budget / Capability.Timeout 管不到",
+      "count": 2
+    },
+    {
+      "rule": "DS7",
+      "file": "src/marketdata/market/egress/tdx_archive_other.go",
+      "reason": "从 data/tdx_official_http_other.go 迁入 egress（F3 真源目录）：非 Windows 下官方档案直接用 http.DefaultClient；计数 +1 是注释里提到 http.DefaultClient",
+      "count": 2
+    },
+    {
+      "rule": "DS7",
+      "file": "src/marketdata/market/egress/tdx_archive_windows.go",
+      "reason": "从 data/tdx_official_http_windows.go 迁入 egress（F3 真源目录）：Windows 下官方档案经系统 curl.exe 下载（行为原样，未改）；计数 +1 是注释里提到 http.DefaultClient",
+      "count": 5
+    },
+    {
+      "rule": "DS3",
+      "file": "src/marketdata/capability/prev_metric.go",
+      "reason": "从 data/prev_metric.go 原样迁入（原基线 1）：前一交易日池子快照的 10 分钟进程内缓存时长，不是取数超时；收敛到 pools 数据集缓存放在 M3 四池迁移",
+      "count": 1
+    }
+  ]
+}

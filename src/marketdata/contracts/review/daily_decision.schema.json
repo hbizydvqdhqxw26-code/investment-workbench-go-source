@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DailyDecision",
+  "description": "观澜每日受控复盘单：issued（签发日）与 as_of（信息截止日）严格分离；active/watch/rejected 三类备选分开留档且不代表旧仓卖出；原生 ReviewPlan 原样引用。",
+  "type": "object",
+  "$defs": {
+    "selection_item": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "priority": { "type": "integer", "minimum": 1 },
+        "pool_id": { "type": ["string", "null"] },
+        "cohort_id": { "type": ["string", "null"] },
+        "choice_action": { "enum": ["buy_open", "hold", "exit_open", "wait_cash", "watch_only"] },
+        "settlement_method_id": { "type": "string", "minLength": 1 },
+        "codes": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^(sh|sz|bj)[0-9]{6}$" }
+        },
+        "reason": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "string", "minLength": 1 }
+      },
+      "required": [
+        "name",
+        "priority",
+        "pool_id",
+        "cohort_id",
+        "choice_action",
+        "settlement_method_id",
+        "codes",
+        "reason",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "issued": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "as_of": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "origin": { "enum": ["reconstruction", "prospective_research", "live"] },
+    "facts": {
+      "type": "object",
+      "additionalProperties": { "type": ["number", "boolean", "null"] }
+    },
+    "experimental_metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "value_type": { "enum": ["number", "boolean"] },
+          "unit": { "type": "string", "minLength": 1 },
+          "formula": { "type": "string", "minLength": 1 },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "min": { "type": "number" },
+              "max": { "type": "number" }
+            },
+            "required": ["min", "max"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["label", "value_type", "unit", "formula"],
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "regime_note": { "type": "string", "minLength": 1 },
+    "flip": { "type": "string", "minLength": 1 },
+    "risk_stance": { "enum": ["wait", "shrink", "limited", "normal"] },
+    "rules": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*@[1-9][0-9]*$" }
+    },
+    "active": { "type": "array", "items": { "$ref": "#/$defs/selection_item" } },
+    "watch": { "type": "array", "items": { "$ref": "#/$defs/selection_item" } },
+    "rejected": { "type": "array", "items": { "$ref": "#/$defs/selection_item" } },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "layer": { "enum": ["market", "group", "trade"] },
+          "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "record": { "type": "string", "minLength": 1 },
+          "issued": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "due": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        },
+        "required": ["layer", "digest", "record", "issued", "due"],
+        "additionalProperties": false
+      }
+    },
+    "positions_ref": { "type": ["string", "null"] }
+  },
+  "required": [
+    "issued",
+    "as_of",
+    "origin",
+    "facts",
+    "evidence",
+    "regime_note",
+    "flip",
+    "risk_stance",
+    "rules",
+    "active",
+    "watch",
+    "rejected",
+    "plans",
+    "positions_ref"
+  ],
+  "additionalProperties": false
+}

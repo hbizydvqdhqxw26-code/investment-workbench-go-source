@@ -1,0 +1,104 @@
+{
+  "as_of": "2026-12-04 16:14:53",
+  "data": {
+    "current_state": {
+      "amount": 8658150000,
+      "asks": [
+        {
+          "level": 1,
+          "orderbook_volume": 1,
+          "price": 1513.66
+        },
+        {
+          "level": 2,
+          "orderbook_volume": 1,
+          "price": 1513.96
+        },
+        {
+          "level": 3,
+          "orderbook_volume": 4,
+          "price": 1514.7
+        },
+        {
+          "level": 4,
+          "orderbook_volume": 1,
+          "price": 1514.77
+        },
+        {
+          "level": 5,
+          "orderbook_volume": 1,
+          "price": 1514.88
+        }
+      ],
+      "bids": [
+        {
+          "level": 1,
+          "orderbook_volume": 5,
+          "price": 1513
+        },
+        {
+          "level": 2,
+          "orderbook_volume": 2,
+          "price": 1512.44
+        },
+        {
+          "level": 3,
+          "orderbook_volume": 1,
+          "price": 1512.28
+        },
+        {
+          "level": 4,
+          "orderbook_volume": 2,
+          "price": 1512.25
+        },
+        {
+          "level": 5,
+          "orderbook_volume": 1,
+          "price": 1512.12
+        }
+      ],
+      "change_amount": 28,
+      "change_pct": 1.8855218855218854,
+      "code": "sh600519",
+      "currency": "CNY",
+      "high": 1518.51,
+      "low": 1472.8,
+      "name": "贵州茅台",
+      "open": 1489.88,
+      "pre_close": 1485,
+      "price": 1513,
+      "volume": 57515,
+      "volume_ratio": 1.47,
+      "vwap": 1505.3725115187342
+    },
+    "evidence": {
+      "endpoint": "https://qt.gtimg.cn/"
+    },
+    "gaps": [],
+    "process": null
+  },
+  "errors": {},
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "live",
+  "note": "报价为源最新响应，休市期间可能是上个交易日的观察。证券按报价币种计价，指数价格为点。",
+  "params": {
+    "code": "sh600519"
+  },
+  "projection": "stock_quote",
+  "provider": "腾讯",
+  "status": "ok",
+  "units": {
+    "amount": "元",
+    "change_amount": "元",
+    "change_pct": "百分数（3.5 表示 3.5%）",
+    "high": "元",
+    "low": "元",
+    "open": "元",
+    "orderbook_volume": "手",
+    "pre_close": "元",
+    "price": "元",
+    "volume": "手",
+    "volume_ratio": "倍",
+    "vwap": "元（当日成交额/成交股数，成本均价）"
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "scopes": [
+    {
+      "prefix": "src/desktop/backend/acpclient/",
+      "title": "纯 Go ACP Client",
+      "notes": [
+        "直接用 caelis stable v1 与 transport/stdio，权限无答复时拒绝并留痕。",
+        "用 TestACPClientProcess 验收真实子进程、协议与未知更新，用 TestACPClientProcessTree 验收进程树。"
+      ],
+      "read": ["docs/ACP接入准备与Skill沉淀.md §1–§4.7"],
+      "commands": ["go test -race -v -count=1 ./backend/acpclient/..."]
+    },
+    {
+      "prefix": "src/desktop/backend/mcpbridge/",
+      "title": "Windows 双 MCP 桌面接缝",
+      "notes": [
+        "使用 Microsoft go-winio 命名管道，按当前 Windows 用户限制访问。调用令牌仅用于本地授权，UIExecutor 承接现有命令校验与确认。",
+        "界面 MCP（guanlan_ui_execute）由桌面可执行文件的 --mcp-ui 提供（ServeUI），固定启动器 guanlan-mcp.cmd 调起它；取数工具是另一个服务 guanlan-data mcp，取数 CLI 不依赖本包。",
+        "使用 TestNamedPipeUIBridge 与 TestUnifiedMCPLauncher 验收真实 Windows 管道与原生 MCP 子进程。"
+      ],
+      "read": ["docs/ACP接入准备与Skill沉淀.md §4.8"],
+      "commands": ["go test -race -v ./backend/mcpbridge/..."]
+    },
+    {
+      "prefix": "src/marketdata/resolve/",
+      "title": "统一解析器（取数算法本身）",
+      "notes": [
+        "这里只放与数据集无关的通用算法（时钟、路由、熔断、对冲、缓存、补数、五态）；任何具体来源 / 口径都写到 backend/datasets/。",
+        "改行为必须先在 resolver_test.go 写出场景（假时钟 + 假来源），再改实现。",
+        "像 Excel：输入列 = 在线源的原始返回（resolve.RawCache / datasets/sources，收盘日存下就不变）；公式列 = 四池、涨跌家数等结果，入库就算、算完就存，并记着公式版本（Spec.Basis）。公式改了就改 Basis：读到旧版本的值时用本地输入重算覆盖，不重新下载。历史读取用 Resolver.Cached（只用本地）。不要为结果另加「更好才覆盖 / 修复 / 历史表」之类的规则。",
+        "交易时段边界只读 market.TradingSessionBounds()，不写时间字面量（TestTradingWindowLiteralRatchet 会拦）。"
+      ],
+      "read": ["docs/取数层重构方案.md 第二节"],
+      "commands": ["go -C src/marketdata test -race ./resolve/..."]
+    },
+    {
+      "prefix": "src/marketdata/datasets/",
+      "title": "数据集（每个数据域一个包）",
+      "notes": [
+        "一个包 = 一个 DatasetSpec + 若干 Provider + 对外入口函数；以 datasets/pools 为样板。",
+        "来源能力（历史深度、优先级、超时、补数节奏）写在 Supports 返回的 Capability 里，不写 if 链。",
+        "选源只从 a-stock-data-pro 技能现成端点里挑（astock.py list），先实网确认字段再写 Provider，真实响应做成测试样例，注释写明端点名；顺序按技能：零 Key 主力源（腾讯 / 交易所与官方含通达信盘后包 / 同花顺数据中心）优先，东财只用于别处拿不到的数据，有 Key 时 TickFlow / 扶摇。",
+        "能由原始数据切分 / 拼出来的就直接算（昨涨停 = 前一日涨停名单 + 当日行情；停牌 / 复牌 / 交易所是状态字段），不当成「只有某个源有」，也不交给人或模型逐条判断。",
+        "唯一真值是在线源，本地库没有沉没成本：不导入旧数据，随时能从在线源重建，不假定用户有我们的环境。",
+        "对账以独立来源为准（TickFlow 逐股重算、官方值），旧库只作参考，不把「和旧版一致」当验收线；排障用逐源探针（pools-probe / breadth-probe / index-probe），不写一次性脚本。"
+      ],
+      "read": ["src/marketdata/datasets/pools/pools.go", "src/marketdata/datasets/pools/providers.go"],
+      "commands": ["go -C src/marketdata test ./datasets/..."]
+    },
+    {
+      "prefix": "src/desktop/backend/data/",
+      "title": "旧取数层（迁移中，只减不增）",
+      "notes": [
+        "先看 docs/取数层重构方案.md「迁移进度」：已迁移的域只改 datasets/，这里只留对外签名。",
+        "未迁移的域：修 bug 可以，但不要再加新的来源分支、缓存、超时、归档读取；需求大于修 bug 时先迁移该域。",
+        "没人调用的函数已在 2026-11-22 清空（DEAD1 基线只剩 gorm 反射调用的 TableName）；新加的函数必须有调用方，agentcheck deadcode 会拦。"
+      ],
+      "read": ["docs/取数层重构方案.md「迁移进度」与「20 个目录的归档形态与边界」"],
+      "commands": ["go test ./backend/data/"]
+    },
+    {
+      "prefix": "src/marketdata/market/",
+      "title": "行情公共层（在线源取数的共用实现）",
+      "notes": [
+        "交易日 / 时段判定只有 trading_calendar.go 一处（TradingDayAt / TradingPhaseAt / TradingSessionBounds）。",
+        "只直连在线源，不另存一份自己口径的结果表（结果由 datasets/* 读时现算）；测试用 market.UseSourceGetter 模拟在线源。"
+      ],
+      "commands": ["go -C src/marketdata test ./market/"]
+    },
+    {
+      "prefix": "src/desktop/backend/chat/",
+      "title": "观澜 AI（eino ADK）",
+      "notes": [
+        "只用 eino / eino-ext 官方部件（见下方框架边界）；新能力先查官方是否已有 middleware / component。",
+        "工具实现调用 backend/capability，不在 chat 里另写取数。"
+      ],
+      "commands": ["go test ./backend/chat/"]
+    },
+    {
+      "prefix": "src/marketdata/capability/",
+      "title": "模型取数能力（MCP / guanlan-data 共用）",
+      "notes": [
+        "输出遵守 contracts/packet.schema.json 五态包；口径同源、载体分离：面向外部 ACP Agent 直连 MCP 与 CLI 消费，默认档在源头有界（≤ 24,000 UTF-8 字节）、按完整行裁减并过 C06 校验，不依赖内置侧栏兜底。",
+        "四池、广度、指数读 datasets/*。guanlan-data / MCP 是独立产品：不打开桌面 stock.db、不读桌面数据目录，只读本机档案的工具给结构化缺口（TestStandaloneDependencyGraph 守依赖图）。"
+      ],
+      "read": ["src/marketdata/contracts/packet.schema.json", "docs/工作台口径契约.md"],
+      "commands": ["go -C src/marketdata test ./capability/... ./cmd/guanlan-data/"]
+    },
+    {
+      "prefix": "src/desktop/frontend-react/",
+      "title": "前端（React）",
+      "notes": [
+        "前端只消费后端算好的读数：不重算涨跌幅、涨跌停幅、分位；状态读 status / issues，不对说明文字做正则。",
+        "组件按四层边界放置（ui/ → views/ → panels/ → state）；新视觉原语先看 views/ 是否已有。",
+        "配色、信息层级、成组与窄宽图密度遵循 docs/DESIGN.md，界面改动须在组件开发台（component-workbench.html）浅/深双主题实测验收。"
+      ],
+      "read": ["docs/DESIGN.md", "docs/组件开箱即用重构方案.md", "docs/工作台口径契约.md"],
+      "commands": ["npm run typecheck", "npm run check:standards", "npm test"]
+    },
+    {
+      "prefix": "src/research/",
+      "title": "研究底座（Python 日更与回放）",
+      "notes": [
+        "桌面端不读这里的文件（不经环境变量、不导入）；这里只产出研究用数据。",
+        "依赖写进 requirements.txt；能用 a-stock-data-pro 技能现成端点的，不要重写抓取。"
+      ],
+      "read": ["src/research/README.md"]
+    },
+    {
+      "prefix": "docs/",
+      "title": "文档",
+      "notes": [
+        "规矩只写在一处：可执行的写进 tools/agentcheck（rules.go / config.json），其余写 AGENTS.md；不要新开一份「规范」文档。",
+        "交接给另一个模型的任务写到 docs/交接/，必须有：禁止事项、现成命令、验收标准、恢复点与回滚、报告模板；开头写明分支，提交推送后把任务书全文原样发出，不另拼提示词。",
+        "文档里用反引号写的仓库路径必须存在（DOC1）：删除、迁移文件的同一提交里顺手改文档；已完成的交接文档直接删（git 历史里有）。",
+        "交接要让对方自己推进到底：技术步骤不写「等用户同意 / 当场授权」关卡，用恢复点 + 自查 + 不达标即回滚兜底；只有打断用户正在用的东西、或回滚失败时才用大白话问用户。"
+      ]
+    }
+  ],
+  "integrations": [
+    {
+      "name": "cobra",
+      "imports": ["github.com/spf13/cobra", "github.com/spf13/pflag"],
+      "allowed": ["src/marketdata/cmd/guanlan-data/"],
+      "official": "https://github.com/spf13/cobra",
+      "do": [
+        "根命令设 SilenceErrors=true、SilenceUsage=true，用 PersistentFlags 声明通用选项，用单源 enumFlag 统一校验与帮助，用 RunE 返回语义化错误"
+      ],
+      "dont": [
+        "在 backend/ 包里 import cobra 或 pflag",
+        "在 cobra 之外再手写第二套 args 字符串预处理循环"
+      ],
+      "acceptance": ["TestCLIStandardContract"]
+    },
+    {
+      "name": "caelis-acp",
+      "imports": ["github.com/caelis-labs/acp-go-sdk"],
+      "allowed": ["src/desktop/backend/acpclient/"],
+      "official": "https://github.com/caelis-labs/acp-go-sdk/tree/v1.9.1",
+      "do": ["固定 v1.9.1，直接使用 stable v1 Client 与 transport/stdio 进程管理"],
+      "dont": ["引入 experimental/v2", "手写 JSON-RPC、NDJSON 或 Windows Job Object", "自动批准权限请求"],
+      "acceptance": ["TestACPClientProcess", "TestACPClientProcessTree"]
+    },
+    {
+      "name": "eino",
+      "imports": ["github.com/cloudwego/eino"],
+      "allowed": ["src/desktop/backend/chat/", "src/desktop/app_ai_chat.go", "src/desktop/app_review.go"],
+      "official": "https://github.com/cloudwego/eino（adk/、adk/middlewares/）与 https://github.com/cloudwego/eino-ext",
+      "do": [
+        "adk.NewChatModelAgent + adk.Runner 是唯一的 agent 运行时",
+        "技能 / 文件系统 / AGENTS.md 读取用官方 adk/middlewares（skill、filesystem、agentsmd）",
+        "MCP 工具用 eino-ext components/tool/mcp/officialmcp；模型用 eino-ext components/model（openai / deepseek）"
+      ],
+      "dont": [
+        "在 adk.Runner 外自建 agent 循环、工具调度器、会话状态机",
+        "为「以后可能换框架」写抽象接口层；直接使用 eino 的类型",
+        "把官方 middleware / component 的代码复制进仓库改写"
+      ],
+      "acceptance": ["TestOfficialEinoSkillFilesystemMCPAndReplay"]
+    },
+    {
+      "name": "mcp-go-sdk",
+      "imports": ["github.com/modelcontextprotocol/go-sdk"],
+      "allowed": ["src/marketdata/capability/mcpserver/", "src/desktop/backend/chat/", "src/desktop/backend/mcpbridge/", "src/marketdata/cmd/guanlan-data/", "src/marketdata/client/"],
+      "official": "https://github.com/modelcontextprotocol/go-sdk",
+      "do": ["服务端用 mcp.NewServer + mcp.AddTool，工具实现直接调用 backend/capability", "跨工具通则写 ServerOptions.Instructions（≤1500 字节），Capabilities 显式声明；每个工具填 Title 与四项 Annotations、枚举入参写 enum/pattern、OutputSchema 为 C06 外壳", "isError 恰在 C06 status=unavailable 时为 true，正文仍是同一份包；静态目录登记为 Resources", "桌面界面工具 guanlan_ui_execute 是单独的服务（backend/mcpbridge ServeUI，桌面可执行文件 --mcp-ui），不并进取数服务"],
+      "dont": ["手写 JSON-RPC / stdio 协议处理", "在 capability 之外再维护一套工具注册表"],
+      "acceptance": ["TestStandaloneModule", "TestMCPAndCLIUseTheSamePackets", "TestNativeMCPIgnoresDesktopFiles", "TestUnifiedMCPLauncher", "TestMCPToolSurfaceBudget", "TestMCPSourceBoundedAndErrorContract", "TestPreparationChainColdStart"]
+    },
+    {
+      "name": "tanstack-query",
+      "imports": ["@tanstack/react-query", "@tanstack/query-core"],
+      "allowed": ["src/desktop/frontend-react/src/core/feed.ts", "src/desktop/frontend-react/src/core/queryClient.ts",
+        "src/desktop/frontend-react/src/main.tsx"],
+      "official": "https://tanstack.com/query/v5/docs/framework/react/reference/classes/QueryObserver",
+      "do": ["QueryClientProvider 提供共享 QueryClient；feed 通过 QueryObserver 管理请求、重试与轮询"],
+      "dont": ["在面板维护第二份 feed 缓存或轮询器", "持久化前端查询缓存"],
+      "acceptance": ["feed consumers share the TanStack cache and restore the remaining subscription on release"]
+    },
+    {
+      "name": "wails",
+      "imports": ["github.com/wailsapp/wails"],
+      "allowed": ["src/desktop/main.go", "src/desktop/app.go", "src/desktop/app_darwin.go", "src/desktop/app_linux.go",
+        "src/desktop/app_windows.go", "src/desktop/app_market_api_keys.go", "src/desktop/app_stock_kline_activity.go",
+        "src/desktop/window_chrome_", "src/desktop/backend/data/emit.go"],
+      "official": "https://wails.io/docs/reference/runtime/intro",
+      "do": ["Wails 运行时只在根包使用；后端事件统一经 backend/data/emit.go 发出"],
+      "dont": ["backend 包直接 import wails runtime", "自建前后端消息总线替代 Wails 绑定与事件"],
+      "acceptance": []
+    },
+    {
+      "name": "frontend-headless-ui",
+      "imports": ["@tanstack/react-table", "@tanstack/react-virtual", "radix-ui", "cmdk", "@floating-ui/dom"],
+      "allowed": ["src/desktop/frontend-react/src/ui/", "src/desktop/frontend-react/src/panels/screener/"],
+      "official": "https://tanstack.com/table + https://tanstack.com/virtual + https://www.radix-ui.com + https://cmdk.paco.me + https://floating-ui.com",
+      "do": [
+        "表格状态与列显隐使用 @tanstack/react-table (v9 useTable + tableFeatures)",
+        "长列表与网格墙虚拟滚动使用 @tanstack/react-virtual（显式配置 useFlushSync: false 适配 React 19）",
+        "浮层/弹窗/双滑块使用 radix-ui 统一包与 ui/FloatingSurface.tsx（唯一 @floating-ui/dom 门面）并强制 Body Portal + 语义 --z-floating",
+        "字段/形态/板块模糊命令搜索使用 cmdk"
+      ],
+      "dont": [
+        "在 views/ 层导入 ui/ 或第三方浮层组件（遵守 .dependency-cruiser.cjs 四层边界）",
+        "在单元格或 K 线网格墙中批量实例化 lightweight-charts / ECharts"
+      ],
+      "acceptance": []
+    }
+  ],
+  "families": [
+{
+  "id": "F11",
+  "title": "上游事实与领域状态",
+  "rule": "上游可直查事实原样透传禁丢弃反推；停牌等真实领域状态与缺失分离；物理自洽与覆盖率校验不放水",
+  "owner": [
+    "src/marketdata/market/",
+    "src/marketdata/datasets/",
+    "src/marketdata/resolve/"
+  ],
+  "fix": "保留上游事实与状态，DatasetSpec.Validate 检查物理自洽与有效覆盖，StoredSubject 优先读完整定稿并仅向可预览消费方透传可用 partial 同时计入缺口",
+  "rules": [],
+  "detect": [
+    {
+      "id": "F11-SUSP",
+      "kind": "callsite",
+      "title": "停牌推断只在真源",
+      "why": "防止下游散落平行停牌推断",
+      "allow": [
+        "src/marketdata/market/",
+        "src/desktop/app_workbench.go"
+      ],
+      "include": [
+        "src/desktop/", "src/marketdata/"
+      ],
+      "calls": [
+        {
+          "func": "github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/market#SnapshotRowSuspended"
+        }
+      ]
+    }
+  ]
+},
+    {
+      "id": "F1",
+      "title": "时间与交易日",
+      "rule": "「现在几点、今天算哪天、在不在交易时段」只能有一处",
+      "owner": [
+        "src/marketdata/resolve/clock.go",
+        "src/marketdata/market/trading_calendar.go",
+        "src/marketdata/contracts/vectors/trading_window.json",
+        "src/desktop/frontend-react/src/lib/tradingWindow.ts"
+      ],
+      "fix": "业务代码用注入的 resolve.Clock（Today / LatestDay / PhaseAt / SettlementOf）；时段边界只读 market.TradingSessionBounds()；前端边界只读 trading_window.json 向量；不新建阶段枚举、不写时间字面量",
+      "rules": [
+        "DS2"
+      ],
+      "detect": [
+        {
+          "id": "F1-TZ",
+          "kind": "callsite",
+          "title": "上海时区只在真源构造",
+          "why": "每处自己 FixedZone(\"CST\") / LoadLocation(\"Asia/Shanghai\") 就是又一个时钟入口；EST 机器错日源于此",
+          "allow": [
+            "src/marketdata/market/trading_calendar.go"
+          ],
+          "include": [
+            "src/desktop/", "src/marketdata/"
+          ],
+          "exclude": [
+            "src/marketdata/resolve/testkit/"
+          ],
+          "calls": [
+            {
+              "func": "time#FixedZone"
+            },
+            {
+              "func": "time#LoadLocation",
+              "arg": "^\"Asia/Shanghai\"$"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "代码与标的分类",
+      "rule": "代码归一、市场 / 品种判定只能有一处",
+      "owner": [
+        "src/marketdata/contract/code.go",
+        "src/marketdata/contracts/vectors/code.json",
+        "src/desktop/frontend-react/src/lib/contract.ts"
+      ],
+      "fix": "交易所是数据字段：上游给了市场 / 前缀 / 后缀（名单 Market、东财 SECUCODE、通达信包的市场号、来源本身就是深交所）就原样带下来，不剥成裸码再猜；只有用户输入与不给市场的上游才用 contract 号段表（NormalizeCode），发请求时用 contract 的格式函数；「是否现役」看名单字段（Ignore），不看号段；删除平行实现，不新起号段表",
+      "rules": []
+    },
+    {
+      "id": "F3",
+      "title": "上游访问",
+      "rule": "HTTP 客户端、限流、熔断、超时只能有一处",
+      "owner": [
+        "src/marketdata/market/source_helpers.go",
+        "src/marketdata/market/egress/egress.go",
+        "src/desktop/backend/data/httpclient.go",
+        "src/marketdata/resolve/breaker.go",
+        "src/marketdata/resolve/hedged.go"
+      ],
+      "fix": "Provider 内用 market.SourceJSONGet；行情出口（market-egress.json 代理、物理网卡回退、按主机限流表）只在 market/egress，market 默认经它取数，入口只调用 egress.Configure，不再往 market 注入传输；桌面自有的海外 / AI 客户端在 data/httpclient.go，克隆 egress.Base()；单源超时写 Capability.Timeout、总预算写 DatasetSpec.Budget；熔断只用 resolve.DefaultBreaker；网络中转走系统代理，不进代码",
+      "rules": [
+        "DS3",
+        "DS4",
+        "DS7"
+      ],
+      "detect": [
+        {
+          "id": "F3-CS",
+          "kind": "callsite",
+          "hard": true,
+          "title": "熔断器、限流器、HTTP Transport 只在真源构造",
+          "why": "P0 删了 sharedDailyKlineBreaker（按名字修），第二个熔断器仍以 resolve.NewBreaker() 在两处存在；各自的限流器在并发下互不知情，会被东财封 IP",
+          "allow": [
+            "src/marketdata/market/source_helpers.go",
+            "src/marketdata/market/egress/egress.go",
+            "src/marketdata/resolve/breaker.go"
+          ],
+          "include": [
+            "src/desktop/", "src/marketdata/"
+          ],
+          "calls": [
+            {
+              "func": "github.com/hbizydvqdhqxw26-code/investment-workbench-go/src/marketdata/resolve#NewBreaker"
+            },
+            {
+              "func": "golang.org/x/time/rate#NewLimiter"
+            }
+          ],
+          "composites": [
+            "net/http#Transport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "存储形态",
+      "rule": "存在线源原始返回 + 结果记公式版本；不存「算好的结果」再一路修",
+      "owner": [
+        "src/marketdata/resolve/rawcache.go",
+        "src/marketdata/resolve/store.go",
+        "src/marketdata/datasets/sources/"
+      ],
+      "fix": "输入列存在线源原始返回（resolve.RawCache），公式列存结果并记公式版本（Spec.Basis），公式变了用本地输入重算；不新开库文件 / 表、不读外部归档、不为结果加「更好才覆盖 / 修复」",
+      "rules": [
+        "DS1"
+      ]
+    },
+    {
+      "id": "F5",
+      "title": "计算位置",
+      "rule": "指标与派生值只在后端算一份",
+      "owner": [
+        "src/marketdata/screener/",
+        "src/marketdata/contract/quote_derive.go",
+        "src/marketdata/contracts/indicators.json"
+      ],
+      "fix": "指标在 backend/screener 算、行派生用 contract.DeriveQuoteRow，前端只画不重算；Go 不模拟前端舍入",
+      "rules": []
+    },
+    {
+      "id": "F6",
+      "title": "数据形状",
+      "rule": "一个概念一种结构，前后端共用生成的类型",
+      "owner": [
+        "src/desktop/frontend-react/wailsjs/go/models.ts",
+        "src/marketdata/contract/"
+      ],
+      "fix": "前端用 wailsjs 生成的类型，不手抄后端 DTO；同一概念只留一个结构体，其它嵌入或删除；不做字段 1:1 互拷",
+      "rules": []
+    },
+    {
+      "id": "F7",
+      "title": "依赖方向",
+      "rule": "层次单向，不靠 init() 反向注入",
+      "owner": [
+        "src/desktop/main.go"
+      ],
+      "fix": "共享逻辑下沉到下层包（contract / market / resolve / datasets），由上层直接 import；装配在 main 显式完成；datasets 只声明 Spec 与 Provider；不在 init() 注入钩子",
+      "rules": [
+        "DS8",
+        "DS9"
+      ]
+    },
+    {
+      "id": "F8",
+      "title": "加载与订阅",
+      "rule": "服务端数据只有一份前端缓存，按声明订阅",
+      "owner": [
+        "src/desktop/frontend-react/src/core/queryClient.ts",
+        "src/desktop/frontend-react/src/core/feed.ts",
+        "src/desktop/frontend-react/src/core/datasetSync.ts"
+      ],
+      "fix": "服务端数据只放 TanStack Query 缓存，按 key 取；面板声明依赖的数据集，由提交事件唤醒；不另建 createStore 存服务端数据，不在中心 switch 里写面板 key",
+      "rules": []
+    },
+    {
+      "id": "F9",
+      "title": "状态与缺失",
+      "rule": "五态结构化；缺失是 null 不是 0；失败不伪装成空",
+      "owner": [
+        "src/marketdata/resolve/types.go",
+        "src/marketdata/contract/issue.go",
+        "src/marketdata/contract/num.go",
+        "src/marketdata/contracts/packet.schema.json"
+      ],
+      "fix": "状态进 Envelope.Status（五态），原因进 Issues（contract.Issue）；缺失返回 nil 不是 0；失败不返回空结果冒充成功；前端只读 status / issues",
+      "rules": [
+        "DS5",
+        "DS6"
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "机制增量（惯性）",
+      "rule": "遇到症状先找错的前提，不先加机制",
+      "owner": [],
+      "fix": "新增开关 / 回调 / 缓存 / 表 / 包装层之前，先写出是哪个前提错了，优先删掉错误前提；框架只在允许目录用官方部件；没人调用的函数要么接通要么删",
+      "rules": [
+        "INT1",
+        "INT2",
+        "DEAD1"
+      ]
+    },
+    {
+      "id": "F0",
+      "title": "协作流程",
+      "rule": "交接、文档、工具入口要让下一个模型接得上",
+      "owner": [],
+      "fix": "交接写恢复点与回滚、不设授权关卡；文档只引用存在的路径；工具入口登记到 tools[]",
+      "rules": [
+        "DOC1",
+        "TOOL1"
+      ]
+    }
+  ],
+  "tool_roots": [
+    "src/marketdata/cmd", "src/desktop/cmd", "src/desktop/tools", "src/desktop/scripts", "src/desktop/frontend-react/tools", "src/desktop",
+    "src/research", "src/research/tools", "src/research/replay"
+  ],
+  "tools": [
+    {"path": "src/marketdata/datasets/quotes/main_rank.go", "purpose": "主力字段单页排行 resolve 入口；失败与筛选不足沿用 MainFlow 回退", "use_when": "market_rank main_net / main_net_pct", "areas": ["src/marketdata/capability/", "src/marketdata/market/"]},
+    {"path": "src/desktop/tools/agentcheck", "purpose": "收工门禁（check）/ deadcode 棘轮；按需：按路径列现成工具与框架边界（brief）、自动变更摘要（report）", "use_when": "收工前必跑 check", "areas": ["src/", "docs/"]},
+    {"path": "src/desktop/tools/ast-grep", "purpose": "ast-grep 多语言结构规则集（配合 src/desktop/sgconfig.yml 拦截前端绕过 core/backend.ts 直调 Wails）", "use_when": "改动前端 Wails 接线或跑 CI 扫描", "areas": ["src/desktop/frontend-react/"]},
+    {"path": "src/marketdata/cmd/guanlan-data", "purpose": "取数能力命令行与 MCP 服务；cost-matrix / catalysts 离线复盘聚合（支持 json/md/csv）；pools-probe / breadth-probe / index-probe 逐源核对在线源；独立产品：不打开桌面库、不读桌面数据目录，配置只读系统用户配置目录下 guanlan-data/（market-egress.json、market-api-keys.json）", "use_when": "核对来源、离线复盘、给模型提供取数工具", "areas": ["src/desktop/backend/", "src/marketdata/"]},
+    {"path": "src/desktop/tools/tdx_index_cache.py", "purpose": "维护五大指数的通达信日线缓存", "areas": ["src/desktop/backend/data/"]},
+    {"path": "src/desktop/scripts/source-revision.ps1", "purpose": "生成构建源码版本标记", "areas": ["src/desktop/scripts/"]},
+    {"path": "src/marketdata/scripts/build-release.ps1", "purpose": "构建独立取数 Windows x64 发布物并在桌面复制时校验 SHA256", "areas": ["src/marketdata/", "src/desktop/"]},
+    {"path": "src/desktop/build-react.cmd", "purpose": "构建 React 桌面候选版（不改安装配置）", "use_when": "出候选包"},
+    {"path": "src/desktop/build-react-closeout.cmd", "purpose": "收口构建 React 桌面候选版", "use_when": "出收口包"},
+    {"path": "src/desktop/dev-react.cmd", "purpose": "Wails 开发模式（独立开发配置）"},
+    {"path": "src/desktop/run-react.vbs", "purpose": "启动已安装的桌面程序（带本机环境配置）"},
+    {"path": "src/desktop/frontend-react/tools/standards_gate.mjs", "purpose": "前端工程与视觉标尺门禁（npm run check:standards）", "areas": ["src/desktop/frontend-react/"]},
+    {"path": "src/desktop/frontend-react/tools/geometry_ratchet.mjs", "purpose": "前端几何与层级逐文件只减不增硬棘轮（Gate 8 / npm run ratchet:shrink）", "areas": ["src/desktop/frontend-react/"]},
+    {"path": "src/desktop/frontend-react/tools/component_examples_check.mjs", "purpose": "组件样例门禁", "areas": ["src/desktop/frontend-react/"]},
+    {"path": "src/desktop/frontend-react/tools/contract_packet_check.mjs", "purpose": "G2 前端半：面板数据包契约检查", "areas": ["src/desktop/frontend-react/"]},
+    {"path": "src/desktop/frontend-react/tools/feed_packet_recovery_check.mjs", "purpose": "feed 数据包恢复边界回归", "areas": ["src/desktop/frontend-react/"]},
+    {"path": "src/desktop/frontend-react/tools/feed_recovery_check.mjs", "purpose": "真实 View + feed 的恢复回归（隔离浏览器）", "areas": ["src/desktop/frontend-react/"]},
+    {"path": "src/research/Invoke-DailyUpdate.ps1", "purpose": "研究底座日更总入口（日线 → 指数 → 广度）", "areas": ["src/research/"]},
+    {"path": "src/research/Register-DailyUpdateTask.ps1", "purpose": "注册日更计划任务", "areas": ["src/research/"]},
+    {"path": "src/research/tools/api_keys.py", "purpose": "读取行情 API Key", "areas": ["src/research/"]},
+    {"path": "src/research/tools/dev_reading.py", "purpose": "开发读取的公共呈现", "areas": ["src/research/"]},
+    {"path": "src/research/tools/dispatch_log.py", "purpose": "调度日志", "areas": ["src/research/"]},
+    {"path": "src/research/tools/intraday_price_volume.py", "purpose": "单个盘中区间的量价描述证据", "areas": ["src/research/"]},
+    {"path": "src/research/tools/validate_review_contract.py", "purpose": "观澜复盘与策略研究契约严格语义校验器（校 contracts/review/ 词典、指标单位、经验卡/复盘单/结算单与 5 项验收）", "use_when": "改动 contracts/review/ 或新增经验卡/每日复盘/结算记录后", "areas": ["src/marketdata/contracts/", "src/research/"]},
+    {"path": "src/research/replay/acquire.py", "purpose": "TickFlow 历史 K 线采集（可续传 Parquet）", "areas": ["src/research/"]},
+    {"path": "src/research/replay/archive_inputs.py", "purpose": "只读归档适配", "areas": ["src/research/"]},
+    {"path": "src/research/replay/bars.py", "purpose": "读固定原始 K 线并聚合交易时段区间", "areas": ["src/research/"]},
+    {"path": "src/research/replay/breadth_daily.py", "purpose": "每日全市场广度（260 日）落库", "areas": ["src/research/"]},
+    {"path": "src/research/replay/daily_update.py", "purpose": "可重复的每日采集与发布", "areas": ["src/research/"]},
+    {"path": "src/research/replay/historical_bars.py", "purpose": "读本地 TickFlow 不复权单票 K 线", "areas": ["src/research/"]},
+    {"path": "src/research/replay/index_daily.py", "purpose": "六大指数日线与成交额落库", "areas": ["src/research/"]},
+    {"path": "src/research/replay/indexed_inputs.py", "purpose": "读补充 K 线", "areas": ["src/research/"]},
+    {"path": "src/research/replay/market_observation.py", "purpose": "冻结窗口内候选观测评估", "areas": ["src/research/"]},
+    {"path": "src/research/replay/market_snapshot.py", "purpose": "读取与比较冻结的历史市场事实", "areas": ["src/research/"]},
+    {"path": "src/research/replay/published_inputs.py", "purpose": "已发布日修订叠加历史", "areas": ["src/research/"]},
+    {"path": "src/research/replay/reconcile.py", "purpose": "日线 / 5 分钟自洽校验", "areas": ["src/research/"]},
+    {"path": "src/research/replay/reconstruct.py", "purpose": "从单一原始价格源重建日期事实", "areas": ["src/research/"]},
+    {"path": "~/.claude/skills/a-stock-data-pro", "purpose": "A 股取数技能：146 个端点命令行（astock.py）+ 在线冒烟（smoke_online.py），用于实网确认来源字段与单位", "use_when": "写或修 Provider 之前", "areas": ["src/desktop/backend/", "src/research/"]}
+  ],
+  "guards": [
+    {"name": "TestStandaloneModule", "family": "F6", "where": "src/marketdata/cmd/guanlan-data/standalone_module_test.go", "covers": "无桌面源码的独立跨平台构建、外部 Go 消费者及原生 stdio 冷启动", "run": "go -C src/marketdata test ./cmd/guanlan-data -run TestStandaloneModule"},
+{"name": "F11 上游事实与物理自洽守卫", "family": "F11", "where": "src/marketdata/market/f11_upstream_contract_guard_test.go", "covers": "跨源静PE、科创量额、停牌与估值独立字段", "run": "go -C src/marketdata test -count=1 -run '^TestF11' ./market/..."},
+    {"name": "TestTradingWindowLiteralRatchet", "family": "F1", "where": "src/desktop/wb_trading_window_guard_test.go", "covers": "桌面与市场数据模块的交易时段字面量只许出现在 trading_calendar.go", "run": "go -C src/desktop test -run TestTradingWindowLiteralRatchet ."},
+    {"name": "C02 代码归一守卫", "family": "F2", "where": "wb_boundary_code_guard_test.go", "covers": "证券代码归一只有 contract.NormalizeCode 一处", "run": "go test -run TestWBGoBoundaryCodeGuard ."},
+    {"name": "测试卫生守卫", "family": "F0", "where": "wb_test_hygiene_guard_test.go", "covers": "默认测试不碰真实网络 / 真实库 / 机器路径", "run": "go test -run Hygiene ."},
+    {"name": "G2 Go 半棘轮", "family": "F9", "where": "src/marketdata/contracts/baseline/go.json", "covers": "工具输出过 packet.schema.json", "run": "go -C src/marketdata test ./capability/..."},
+    {"name": "TestMCPToolSurfaceBudget", "family": "F6", "where": "src/marketdata/capability/mcpserver/contract_test.go", "covers": "MCP 工具面：Instructions、Title/Annotations、枚举、Resources、tools/list 字节预算与 Schema 快照", "run": "go -C src/marketdata test -run TestMCPToolSurfaceBudget ./capability/mcpserver/"},
+    {"name": "TestMCPSourceBoundedAndErrorContract", "family": "F9", "where": "src/marketdata/capability/mcpserver/contract_test.go", "covers": "默认包源头有界、大整数保真、isError 三层语义、每帧同时过 OutputSchema 与 C06", "run": "go -C src/marketdata test -run TestMCPSourceBoundedAndErrorContract ./capability/mcpserver/"},
+    {"name": "前端标尺门禁", "family": "F0", "where": "frontend-react/tools/standards_gate.mjs", "covers": "对比度、组件、Hook 安全、注释", "run": "npm run check:standards"}
+  ]
+}

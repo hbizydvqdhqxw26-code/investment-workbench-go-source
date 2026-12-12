@@ -1,0 +1,58 @@
+{
+  "rule": "A 股交易日与交易时段（R-WB-226）。唯一实现：backend/data/trading_calendar.go 的 TradingDayAt / IsTradingDay / TradingPhaseAt / InTradingWindow。用例给的是「时刻」（带偏移的 RFC3339），实现内部强制按 Asia/Shanghai 换算，同一个时刻用任何偏移表达，结论都相同；调用方不转时区、不判钟点。",
+  "maintainer": "Router（工作台口径契约）；执行会话发现样例错，在回执里给反例，不直接改",
+  "conventions": {
+    "time_zone": "Asia/Shanghai",
+    "granularity": "minute",
+    "bounds": "两端都含；秒不参与判定（09:14:59 按 09:14，09:15:00 按 09:15）",
+    "phases": {
+      "closed": "非交易日、09:15 前、11:30 之后到 13:00 之前、15:00 之后",
+      "pre_open": "09:15–09:29 盘前活动窗：集合竞价申报与撮合，盘口在变、尚无连续竞价成交",
+      "continuous": "连续竞价 09:30–11:30、13:00–15:00"
+    },
+    "half_day": "A 股没有半天交易日：不设半天档，也不把半天的结论写成 closed 之外的任何值"
+  },
+  "calendar_fixture": {
+    "note": "样例自带固定日程，不是真实 2026 年表；真实年表来自 holiday_cache.go 的 timor.tech 年表 + 单日降级。Go 测试用它替换 tradingDayLookup，默认套件不联网。",
+    "weekend": "closed",
+    "closed_dates": ["2026-11-11"],
+    "closed_dates_reason": "样例·法定节假日",
+    "makeup_workday_dates": ["2026-11-14"],
+    "makeup_workday_note": "调休上班的周六仍不是交易日：交易所周末休市，与「单位上班」无关"
+  },
+  "failure_policy": {
+    "when_calendar_unavailable": {
+      "trading_day": true,
+      "known": false,
+      "reason_prefix": "节假日日历不可用",
+      "why": "查不到节假日不等于休市；宁可多取一次数、多盯一次盘，也不把「取不到日历」说成「今天休市」"
+    }
+  },
+  "cases": [
+    {"at": "2026-11-10T09:14:00+08:00", "trading_day": true, "phase": "closed", "label": "盘前活动窗前一分"},
+    {"at": "2026-11-10T09:15:00+08:00", "trading_day": true, "phase": "pre_open", "label": "集合竞价开始"},
+    {"at": "2026-11-10T09:16:00+08:00", "trading_day": true, "phase": "pre_open", "label": "集合竞价中"},
+    {"at": "2026-11-10T09:29:00+08:00", "trading_day": true, "phase": "pre_open", "label": "连续竞价前一分钟"},
+    {"at": "2026-11-10T09:30:00+08:00", "trading_day": true, "phase": "continuous", "label": "连续竞价开始"},
+    {"at": "2026-11-10T11:29:00+08:00", "trading_day": true, "phase": "continuous", "label": "上午收盘前一分钟"},
+    {"at": "2026-11-10T11:30:00+08:00", "trading_day": true, "phase": "continuous", "label": "上午收盘（含）"},
+    {"at": "2026-11-10T11:31:00+08:00", "trading_day": true, "phase": "closed", "label": "午休"},
+    {"at": "2026-11-10T12:59:00+08:00", "trading_day": true, "phase": "closed", "label": "下午开盘前一分钟"},
+    {"at": "2026-11-10T13:00:00+08:00", "trading_day": true, "phase": "continuous", "label": "下午开盘（含）"},
+    {"at": "2026-11-10T14:59:00+08:00", "trading_day": true, "phase": "continuous", "label": "收盘集合竞价中"},
+    {"at": "2026-11-10T15:00:00+08:00", "trading_day": true, "phase": "continuous", "label": "收盘（含）"},
+    {"at": "2026-11-10T15:01:00+08:00", "trading_day": true, "phase": "closed", "label": "收盘后"},
+    {"at": "2026-11-10T00:30:00+08:00", "trading_day": true, "phase": "closed", "label": "交易日零点后"},
+    {"at": "2026-11-13T10:00:00+08:00", "trading_day": true, "phase": "continuous", "label": "周五盘中"},
+    {"at": "2026-11-14T10:00:00+08:00", "trading_day": false, "phase": "closed", "label": "周六盘中（样例调休上班日，仍休市）"},
+    {"at": "2026-11-15T10:00:00+08:00", "trading_day": false, "phase": "closed", "label": "周日盘中"},
+    {"at": "2026-11-11T09:15:00+08:00", "trading_day": false, "phase": "closed", "label": "样例假期·集合竞价时刻"},
+    {"at": "2026-11-11T10:00:00+08:00", "trading_day": false, "phase": "closed", "label": "样例假期·盘中时刻"},
+    {"at": "2026-11-10T01:15:00Z", "trading_day": true, "phase": "pre_open", "label": "同一时刻写成 UTC"},
+    {"at": "2026-11-10T10:15:00+09:00", "trading_day": true, "phase": "pre_open", "label": "同一时刻写成东京时间"},
+    {"at": "2026-11-09T20:15:00-05:00", "trading_day": true, "phase": "pre_open", "label": "美东前一晚，换算后是上海 09:15"},
+    {"at": "2026-11-09T23:30:00-05:00", "trading_day": true, "phase": "closed", "label": "美东前一晚，换算后是上海 11-10 12:30（午休）"},
+    {"at": "2026-11-13T23:30:00-05:00", "trading_day": false, "phase": "closed", "label": "美东周五深夜，换算后是上海 11-14 周六"},
+    {"at": "2026-11-10T16:00:00Z", "trading_day": false, "phase": "closed", "label": "UTC 盘中，换算后是上海 11-11 零点（样例假期）"}
+  ]
+}

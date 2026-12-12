@@ -1,0 +1,137 @@
+{
+  "rule": "池子命名筛选的人机共用样例（R-WB-205/206 SC-04/SC-05）：Go 的 ScreenPool 与前端 mock ScreenPool 跑同一批 query，返回的 status 与命中代码顺序必须一致。快照只含筛选用到的字段；日期按 2026-11-11（周三）取前一交易日 11-10、再前一交易日 11-09。base_date 当天的快照走现取，其余交易日走本地池子历史。",
+  "maintainer": "泳道 D｜契约与指标（WB-STAGE2-POOL-SCREEN-20261111-01，2026-11-11）",
+  "base_date": "20261111",
+  "snapshots": {
+    "20261111": {
+      "date": "20261111",
+      "fetched_at": "15:00:00",
+      "zt": [
+        {"code": "000006", "name": "F股", "price": 12.0, "change_pct": 10.0, "turnover": 8.0, "board_count": 2, "first_seal": "09:31:00", "reason": "机器人+算力"},
+        {"code": "000008", "name": "H股", "price": 9.9, "change_pct": 10.0, "turnover": 3.0, "board_count": 1, "first_seal": "10:20:00", "reason": "消费"}
+      ],
+      "zb": [
+        {"code": "000004", "name": "D股", "first_seal": "09:35:00", "seal_breaks": 1},
+        {"code": "000005", "name": "E股", "first_seal": "10:10:00", "seal_breaks": 2}
+      ],
+      "dt": [
+        {"code": "000007", "name": "G股", "change_pct": -10.0, "turnover": 7.5}
+      ],
+      "yzt": [
+        {"code": "000001", "name": "A股", "price": 10.5, "limit_price": 11.0, "change_pct": 1.2, "prev_board": 1},
+        {"code": "000002", "name": "B股", "price": 11.0, "limit_price": 11.0, "change_pct": 5.0, "prev_board": 3},
+        {"code": "000003", "name": "C股", "price": 10.0, "limit_price": 10.5, "change_pct": -2.0, "prev_board": 2}
+      ]
+    },
+    "20261110": {
+      "date": "20261110",
+      "fetched_at": "15:00:00",
+      "zt": [
+        {"code": "000010", "name": "J股", "change_pct": 10.0, "board_count": 2, "first_seal": "10:00:00", "last_seal": "13:30:00", "seal_breaks": 2},
+        {"code": "000011", "name": "K股", "change_pct": 10.0, "board_count": 1, "first_seal": "09:40:00", "last_seal": "13:20:00", "seal_breaks": 0}
+      ],
+      "zb": [
+        {"code": "000012", "name": "L股", "first_seal": "09:40:00", "seal_breaks": 1},
+        {"code": "000013", "name": "M股", "first_seal": "10:05:00", "seal_breaks": 3}
+      ],
+      "dt": [],
+      "yzt": []
+    },
+    "20261109": {
+      "date": "20261109",
+      "fetched_at": "15:00:00",
+      "zt": [
+        {"code": "000020", "name": "N股", "change_pct": 10.0, "board_count": 1, "first_seal": "09:50:00"}
+      ],
+      "zb": [
+        {"code": "000021", "name": "O股", "first_seal": "11:00:00", "seal_breaks": 1}
+      ],
+      "dt": [],
+      "yzt": []
+    }
+  },
+  "ladder": {
+    "fetched_at": "15:00:00",
+    "days": [
+      {
+        "date": "20261111",
+        "total": 2,
+        "steps": [
+          {"boards": 3, "count": 1, "names": ["C股"], "codes": ["000003"]},
+          {"boards": 1, "count": 1, "names": ["A股"], "codes": ["000001"]}
+        ]
+      },
+      {
+        "date": "20261110",
+        "total": 3,
+        "steps": [
+          {"boards": 3, "count": 1, "names": ["C股"], "codes": ["000003"]},
+          {"boards": 2, "count": 1, "names": ["B股"], "codes": ["000002"]},
+          {"boards": 1, "count": 1, "names": ["F股"], "codes": ["000006"]}
+        ]
+      },
+      {"date": "20261109", "total": 0, "steps": []},
+      {"date": "20261106", "total": 0, "steps": []},
+      {"date": "20261105", "total": 0, "steps": []}
+    ]
+  },
+  "cases": [
+    {"preset": "昨日涨停", "query": {"preset": "昨日涨停", "date": "2026-11-11"}, "status": "ok", "total": 3, "codes": ["000002", "000003", "000001"]},
+    {"preset": "昨日首板", "query": {"preset": "昨日首板", "date": "2026-11-11"}, "status": "ok", "total": 3, "codes": ["000001"]},
+    {"preset": "昨日连板", "query": {"preset": "昨日连板", "date": "2026-11-11"}, "status": "ok", "total": 3, "codes": ["000002", "000003"]},
+    {"preset": "昨日断板", "query": {"preset": "昨日断板", "date": "2026-11-11"}, "status": "ok", "total": 3, "codes": ["000003", "000001"]},
+    {"preset": "今日炸板", "query": {"preset": "今日炸板", "date": "2026-11-11"}, "status": "ok", "total": 2, "codes": ["000004", "000005"]},
+    {"preset": "最近多板", "query": {"preset": "最近多板", "date": "2026-11-11"}, "status": "ok", "total": 4, "codes": ["000003", "000002"]},
+    {"preset": "昨日炸板", "query": {"preset": "昨日炸板", "date": "2026-11-11"}, "status": "ok", "total": 2, "codes": ["000012", "000013"]},
+    {"preset": "昨日烂板", "query": {"preset": "昨日烂板", "date": "2026-11-11"}, "status": "ok", "total": 2, "codes": ["000010"]},
+    {"preset": "近期炸板", "query": {"preset": "近期炸板", "date": "2026-11-11"}, "status": "ok", "total": 5, "codes": ["000004", "000005", "000012", "000013", "000021"]},
+    {
+      "preset": "昨日涨停",
+      "note": "预设结果再按数字条件收紧",
+      "query": {"preset": "昨日涨停", "date": "2026-11-11", "filters": [{"field": "prev_board", "op": ">=", "value": 2}]},
+      "status": "ok",
+      "total": 3,
+      "codes": ["000002", "000003"]
+    },
+    {
+      "preset": "今日炸板",
+      "note": "时刻条件",
+      "query": {"preset": "今日炸板", "date": "2026-11-11", "filters": [{"field": "first_seal", "op": ">=", "value": "10:00:00"}]},
+      "status": "ok",
+      "total": 2,
+      "codes": ["000005"]
+    },
+    {
+      "preset": "",
+      "note": "无预设，按池子取数再过滤",
+      "query": {"preset": "", "pool": "dt", "date": "2026-11-11", "filters": [{"field": "turnover", "op": ">=", "value": 5}]},
+      "status": "ok",
+      "total": 1,
+      "codes": ["000007"]
+    },
+    {
+      "preset": "",
+      "note": "文本 in",
+      "query": {"preset": "", "pool": "zt", "date": "2026-11-11", "filters": [{"field": "reason", "op": "in", "value": ["机器人+算力", "消费"]}]},
+      "status": "ok",
+      "total": 2,
+      "codes": ["000006", "000008"]
+    },
+    {
+      "preset": "",
+      "note": "数字 in",
+      "query": {"preset": "", "pool": "zt", "date": "2026-11-11", "filters": [{"field": "board_count", "op": "in", "value": [2, 3]}]},
+      "status": "ok",
+      "total": 2,
+      "codes": ["000006"]
+    },
+    {
+      "preset": "昨日涨停",
+      "note": "条件命中 0 家是 empty，不是 unavailable",
+      "query": {"preset": "昨日涨停", "date": "2026-11-11", "filters": [{"field": "change_pct", "op": ">=", "value": 999}]},
+      "status": "empty",
+      "total": 3,
+      "codes": []
+    }
+  ]
+}

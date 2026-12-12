@@ -1,0 +1,35 @@
+// 注册全部组件（按组件库分组与组内阅读顺序排列；新增组件在对应分组下加一行 import）。
+// 大盘与资金
+import './markettemp'
+import './breadth'
+import './sentiment'
+import './fundflow'
+import './anomaly'
+import './flowbars' // 隐藏兼容别名：旧布局继续渲染合并后的 FundFlowView
+// 板块与连板
+import './board'
+import './boardctx'
+import './constituents'
+import './ladder'
+import './pool'
+import './anomaly/uplimit'
+// 行情
+import './watchlist'
+import './orderbook'
+import './ranking'
+import './fund'
+import './futures'
+// 图表
+import './minute'
+import './dayk'
+import './superchart'
+// 资讯
+import './news'
+import './notice'
+import './research'
+// 研究与复盘
+import './screener'
+import './lhb'
+import './review'
+import './timeline'
+import './trades'

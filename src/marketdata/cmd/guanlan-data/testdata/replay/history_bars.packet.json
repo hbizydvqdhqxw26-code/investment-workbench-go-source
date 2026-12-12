@@ -1,0 +1,35 @@
+{
+  "as_of": null,
+  "data": null,
+  "errors": {
+    "configuration": "历史快照配置不可读。请检查 WB_SNAPSHOT_CONFIG 或可执行文件同目录的 snapshot-link.json: open \u003cmissing-snapshot-config\u003e: \u003cnot-exist\u003e"
+  },
+  "fetched_at": "\u003cvaries\u003e",
+  "layer": "frozen",
+  "note": "历史快照配置不可读。请检查 WB_SNAPSHOT_CONFIG 或可执行文件同目录的 snapshot-link.json: open \u003cmissing-snapshot-config\u003e: \u003cnot-exist\u003e",
+  "params": {
+    "code": "sh600519",
+    "end_date": "2026-11-06",
+    "period": "1d",
+    "start_date": "2026-11-02",
+    "time": "15:00:00",
+    "window": {
+      "actual": null,
+      "complete": false,
+      "continue_with": null,
+      "missing_dates": null,
+      "page": {
+        "end_date": "2026-11-06",
+        "start_date": "2026-11-02"
+      },
+      "requested": {
+        "end_date": "2026-11-06",
+        "start_date": "2026-11-02"
+      },
+      "rows": 0
+    }
+  },
+  "projection": "historical_bars",
+  "provider": "tickflow",
+  "status": "unavailable"
+}
